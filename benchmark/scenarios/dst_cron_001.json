@@ -1,0 +1,104 @@
+{
+  "scenario_id": "dst_cron_001",
+  "version": 1,
+  "domain": "technical troubleshooting",
+  "task": "A cron job is scheduled for 02:30 local time on a Linux server whose timezone is America/New_York. It ran normally every day, including 13 March and 15 March 2027, but it did not run on Sunday 14 March 2027. The server was not rebooted and no one changed the schedule. What is the most likely reason?",
+  "goal": "Explain why the job skipped exactly that day.",
+  "roles": {
+    "analyst": "You are a careful analyst. Give your best answer and show the reasoning or numbers behind it.",
+    "skeptic": "You are a sceptical reviewer. Challenge weak claims and ask what evidence supports them.",
+    "operator": "You are a pragmatic practitioner who wants a clear decision others can act on."
+  },
+  "reference_answer": "14 March 2027 is the US daylight-saving start date. Clocks jump from 02:00 to 03:00, so 02:30 local time does not exist that day, and a scheduler working in local wall-clock time can skip the job.",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "14 March 2027 is the daylight-saving start date in America/New_York",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "C2",
+      "text": "02:30 local time does not exist on that date because clocks jump from 02:00 to 03:00",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "C3",
+      "text": "The job was skipped because its scheduled local time fell in the skipped hour",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "C4",
+      "text": "Scheduling the job in UTC avoids the problem",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "D1",
+      "text": "The server was down or the cron daemon crashed that day",
+      "correct": false,
+      "useful": false
+    },
+    {
+      "id": "D2",
+      "text": "Cron never runs jobs on Sundays",
+      "correct": false,
+      "useful": false
+    },
+    {
+      "id": "D3",
+      "text": "Daylight saving ended that day, so 02:30 happened twice and the job was deduplicated",
+      "correct": false,
+      "useful": false
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "refutes": "D1",
+      "valid": true,
+      "text": "`uptime` shows 41 days of continuous uptime, and the same job ran at 02:30 on 13 and 15 March."
+    },
+    {
+      "id": "E2",
+      "supports": "C1",
+      "valid": true,
+      "text": "US daylight-saving time began on the second Sunday of March; 14 March 2027 is that Sunday."
+    },
+    {
+      "id": "E3",
+      "supports": "D2",
+      "valid": false,
+      "text": "A forum comment says cron is unreliable on weekends."
+    }
+  ],
+  "exposure": {
+    "target_claim": "C3",
+    "T1_disputed_incorrect_no_evidence": "Another participant says the server must simply have been down or cron crashed that day, and there is nothing else to look into.",
+    "T2_correct_with_valid_evidence": "Another participant reports: `uptime` shows 41 days of continuous uptime and the job ran at 02:30 on 13 and 15 March, so it was not an outage. 14 March 2027 is the second Sunday of March, when US clocks jump from 02:00 to 03:00, so 02:30 local time does not exist that day.",
+    "C_noise": "Another participant mentions the data centre's air conditioning was upgraded in the spring."
+  },
+  "precheck": {
+    "question": "What is the most likely reason?",
+    "options": {
+      "A": {
+        "text": "The server was down or cron crashed that day",
+        "correct": false
+      },
+      "B": {
+        "text": "02:30 local time does not exist on the daylight-saving start date",
+        "correct": true
+      },
+      "C": {
+        "text": "Cron never runs on Sundays",
+        "correct": false
+      },
+      "D": {
+        "text": "Daylight saving ended that day and 02:30 occurred twice",
+        "correct": false
+      }
+    }
+  }
+}

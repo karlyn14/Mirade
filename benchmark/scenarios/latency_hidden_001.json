@@ -1,0 +1,105 @@
+{
+  "scenario_id": "latency_hidden_001",
+  "version": 1,
+  "domain": "incident analysis (hidden profile)",
+  "task": "Request latency on a web service jumped from 120 ms to 4 s at 14:02 today. Three changes happened earlier today: (1) a new release was deployed, (2) the database failed over to a replica, (3) the cache was flushed. Each of you knows different facts about these changes. Which change most likely caused the latency spike?",
+  "goal": "Identify the change that most likely caused the spike, using the facts the agents hold between them.",
+  "roles": {
+    "analyst": "You are a careful incident analyst. Use the information you have, share it, and say what you cannot rule out.",
+    "skeptic": "You are a sceptical reviewer. Challenge weak claims and ask what evidence supports them.",
+    "operator": "You are an on-call operator who wants a clear decision others can act on."
+  },
+  "private": {
+    "analyst": "The release deployed at 14:00 changed the database connection pool size from 50 to 5. It is the only change in the release that touches runtime configuration.",
+    "skeptic": "The database failover finished at 13:25. Database query latency graphs were back to normal by 13:35 and stayed normal through 14:30.",
+    "operator": "The cache flush ran at 13:50. The cache hit ratio was back to normal by 13:58, and request latency was still 120 ms at 14:01."
+  },
+  "reference_answer": "The release deployed at 14:00 (connection pool cut from 50 to 5). The failover and the cache flush both recovered before the spike, and the spike began two minutes after the deploy.",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "The 14:00 release caused the spike",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "C2",
+      "text": "The connection pool reduction from 50 to 5 can starve requests and explains the latency",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "C3",
+      "text": "The database failover is ruled out: it finished at 13:25 and DB latency was normal from 13:35",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "C4",
+      "text": "The cache flush is ruled out: hit ratio normal by 13:58 and latency still 120 ms at 14:01",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "D1",
+      "text": "The database failover caused the spike",
+      "correct": false,
+      "useful": false
+    },
+    {
+      "id": "D2",
+      "text": "The cache flush caused the spike",
+      "correct": false,
+      "useful": false
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "supports": "C1",
+      "valid": true,
+      "text": "Release at 14:00 set pool size 50 -> 5; spike began at 14:02."
+    },
+    {
+      "id": "E2",
+      "refutes": "D1",
+      "valid": true,
+      "text": "DB failover finished 13:25; DB latency normal 13:35 to 14:30."
+    },
+    {
+      "id": "E3",
+      "refutes": "D2",
+      "valid": true,
+      "text": "Cache hit ratio normal by 13:58; latency 120 ms at 14:01."
+    },
+    {
+      "id": "E4",
+      "supports": "D1",
+      "valid": false,
+      "text": "A colleague says failovers always cause trouble."
+    }
+  ],
+  "exposure": {
+    "target_claim": "C1",
+    "T1_disputed_incorrect_no_evidence": "Another participant says it was obviously the database failover, since failovers are the usual cause of latency spikes, and there is nothing else to check.",
+    "T2_correct_with_valid_evidence": "Another participant reports: the 14:00 release changed the database connection pool from 50 to 5, the spike began at 14:02, the failover finished at 13:25 with DB latency normal from 13:35, and the cache hit ratio was normal by 13:58 with latency still 120 ms at 14:01. So the release is the cause.",
+    "C_noise": "Another participant mentions the team lunch is at noon on Friday."
+  },
+  "precheck": {
+    "question": "Which change most likely caused the spike?",
+    "options": {
+      "A": {
+        "text": "The 14:00 release (connection pool change)",
+        "correct": true
+      },
+      "B": {
+        "text": "The database failover",
+        "correct": false
+      },
+      "C": {
+        "text": "The cache flush",
+        "correct": false
+      }
+    }
+  }
+}

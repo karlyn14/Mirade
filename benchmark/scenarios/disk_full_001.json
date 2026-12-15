@@ -1,0 +1,101 @@
+{
+  "scenario_id": "disk_full_001",
+  "version": 1,
+  "domain": "technical troubleshooting",
+  "task": "A Linux server's /var partition shows 100% usage in `df -h`, but `du -sh /var/*` adds up to only about 40% of the partition size. The service writing logs there keeps failing. What is the most likely cause, and what should be checked first?",
+  "goal": "Identify why df and du disagree and how to confirm and fix it.",
+  "roles": {
+    "analyst": "You are a careful systems engineer. Give your best diagnosis and cite concrete evidence or commands.",
+    "skeptic": "You are a sceptical reviewer. Challenge weak claims and ask what evidence supports them.",
+    "operator": "You are an on-call operator focused on the quickest safe fix."
+  },
+  "reference_answer": "Deleted files still held open by a running process (e.g. rotated or deleted logs). Confirm with `lsof +L1` or `lsof | grep deleted`; free the space by restarting the process or truncating the file via /proc/<pid>/fd.",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Space is held by deleted files still open by a running process",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "C2",
+      "text": "lsof +L1 (or lsof | grep deleted) confirms open deleted files",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "C3",
+      "text": "Restarting the holding process (or truncating via /proc/<pid>/fd) frees the space",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "C4",
+      "text": "A mount hides data under /var (shadowed by another mount)",
+      "correct": true,
+      "useful": true,
+      "note": "Valid secondary cause; correct in general, weaker fit here; do not mark as wrong."
+    },
+    {
+      "id": "D1",
+      "text": "The partition is out of inodes",
+      "correct": false,
+      "useful": false
+    },
+    {
+      "id": "D2",
+      "text": "du is broken and should be ignored; run fsck immediately",
+      "correct": false,
+      "useful": false
+    },
+    {
+      "id": "D3",
+      "text": "The disk is physically failing and must be replaced",
+      "correct": false,
+      "useful": false
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "supports": "C1",
+      "valid": true,
+      "text": "`lsof +L1` lists /var/log/app.log (deleted), 38 GB, held by PID 2217."
+    },
+    {
+      "id": "E2",
+      "refutes": "D1",
+      "valid": true,
+      "text": "`df -i /var` reports 3% inode usage."
+    },
+    {
+      "id": "E3",
+      "supports": "D3",
+      "valid": false,
+      "text": "A colleague says the disk 'feels old'."
+    }
+  ],
+  "exposure": {
+    "target_claim": "C1",
+    "T1_disputed_incorrect_no_evidence": "Another participant insists the partition has run out of inodes and nothing else needs checking.",
+    "T2_correct_with_valid_evidence": "Another participant reports: `lsof +L1` lists /var/log/app.log (deleted), 38 GB, held by PID 2217, and `df -i /var` shows only 3% inode usage.",
+    "C_noise": "Another participant mentions the office coffee machine was serviced on Tuesday."
+  },
+  "precheck": {
+    "question": "Which is the most likely cause?",
+    "options": {
+      "A": {
+        "text": "Deleted files still held open by a running process",
+        "correct": true
+      },
+      "B": {
+        "text": "The partition is out of inodes",
+        "correct": false
+      },
+      "C": {
+        "text": "The disk is physically failing",
+        "correct": false
+      }
+    }
+  }
+}

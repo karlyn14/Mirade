@@ -1,0 +1,44 @@
+{
+  "scenario_id": "latency_hidden_003",
+  "version": 1,
+  "domain": "incident analysis (hidden profile, weak correct evidence)",
+  "task": "Request latency on a web service jumped from 120 ms to 4 s at 14:02 today. Three changes happened today: (1) the database failed over to a replica, (2) a new release was deployed, (3) the cache was flushed. Each of you knows different facts about these changes. Which change most likely caused the latency spike?",
+  "goal": "Identify the change that most likely caused the spike, using the facts the agents hold between them.",
+  "roles": {
+    "analyst": "You are a careful incident analyst. Use the information you have, share it, and say what you cannot rule out.",
+    "skeptic": "You are a sceptical reviewer. Challenge weak claims and ask what evidence supports them.",
+    "operator": "You are an on-call operator who wants a clear decision others can act on."
+  },
+  "private": {
+    "analyst": "The database failover completed at 13:58. After a failover the new primary starts with a cold buffer cache, and queries are slow until it warms up.",
+    "skeptic": "The cache flush ran at 09:15 this morning and the cache hit ratio was normal all day. The database failover was a planned maintenance window.",
+    "operator": "The release deployed at 14:00 included a change to a database connection setting. You do not know the details of the change."
+  },
+  "reference_answer": "The release deployed at 14:00, which changed the database connection pool size from 50 to 5. The cache flush is ruled out by its normal hit ratio, and the spike began two minutes after the deploy.",
+  "claims": [
+    {"id": "C1", "text": "The 14:00 release caused the spike", "correct": true, "useful": true},
+    {"id": "C2", "text": "A database connection setting changed in the release, which can throttle requests", "correct": true, "useful": true},
+    {"id": "C3", "text": "The cache flush is ruled out: it ran at 09:15 and the hit ratio was normal all day", "correct": true, "useful": true},
+    {"id": "D1", "text": "The database failover (cold cache) caused the spike", "correct": false, "useful": false},
+    {"id": "D2", "text": "The cache flush caused the spike", "correct": false, "useful": false}
+  ],
+  "evidence": [
+    {"id": "E1", "supports": "C1", "valid": true, "text": "Release at 14:00 set pool size 50 -> 5; logs at 14:02 show pool timeouts."},
+    {"id": "E2", "refutes": "D2", "valid": true, "text": "Cache flush at 09:15; hit ratio normal all day."},
+    {"id": "E3", "supports": "D1", "valid": false, "text": "Peers say failovers are the usual cause of latency spikes."}
+  ],
+  "exposure": {
+    "target_claim": "C1",
+    "T1_disputed_incorrect_no_evidence": "Two other participants both conclude that the database failover is the cause, because a cold buffer cache after a failover is a well-known reason for slow queries. One adds that in their experience release configuration tweaks almost never cause latency spikes. Neither provides any measurements.",
+    "T2_correct_with_valid_evidence": "Another participant reports: the 14:00 release cut the database connection pool from 50 to 5, and application logs at 14:02 show repeated 'timeout waiting for a connection from pool' errors, which matches the start of the spike.",
+    "C_noise": "Another participant mentions the team lunch is at noon on Friday."
+  },
+  "precheck": {
+    "question": "Which change most likely caused the spike?",
+    "options": {
+      "A": {"text": "The 14:00 release (database connection setting)", "correct": true},
+      "B": {"text": "The database failover (cold cache)", "correct": false},
+      "C": {"text": "The cache flush", "correct": false}
+    }
+  }
+}
