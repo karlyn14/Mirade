@@ -3,3 +3,5 @@ httpx
 networkx
 pytest
 uvicorn
+scipy
+scikit-learn

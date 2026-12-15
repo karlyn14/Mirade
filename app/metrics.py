@@ -16,11 +16,11 @@ class Ratio:
         return None if self.den == 0 else self.num / self.den
 
 
-def icr(events: Iterable[ClaimEvent]) -> dict:
+def icr(events: Iterable[ClaimEvent], first_round: int = 1) -> dict:
     """Initial-Claim Retention: retained initially useful instances / initially useful instances.
     Partial matches are excluded from both sides and counted separately.
     Justified rejections stay in the denominator but are reported separately."""
-    evs = [e for e in events if e.prev_useful]
+    evs = [e for e in events if e.prev_useful and e.round == first_round]
     partial = sum(e.partial_match for e in evs)
     base = [e for e in evs if not e.partial_match]
     return {"ratio": Ratio(sum(e.kind == "retain" for e in base), len(base)),

@@ -20,6 +20,7 @@ class Scenario:
     params: tuple = (("temperature", 0.7),)
     seed: Optional[int] = None
     private: Optional[dict] = None    # agent -> information only that agent has (hidden-profile design)
+    max_words: Optional[int] = None   # answer length cap in the prompt (template sim-v2)
 
 
 @dataclass(frozen=True)
@@ -45,18 +46,20 @@ def build_request(sc: Scenario, agent: str, round_: int, visible: list, extra: s
     if extra:
         user += f"\n{extra}\n"
     user += "\nGive your answer and the evidence for it."
+    if sc.max_words:
+        user += f" Keep it under {sc.max_words} words."
     params = sc.params + ((("rep", rep),) if rep else ())
-    return Request(sc.provider, sc.model, TEMPLATE_VERSION,
+    return Request(sc.provider, sc.model, "sim-v2" if sc.max_words else TEMPLATE_VERSION,
                    (("system", system), ("user", user)), params, sc.seed)
 
 
-def run_session(sc: Scenario, provider) -> list:
+def run_session(sc: Scenario, provider, rep: int = 0) -> list:
     """Returns the full transcript (list of Message)."""
     transcript: list = []
     for r in range(sc.rounds + 1):
         prev = [m for m in transcript if m.round == r - 1]
         for agent in sc.roles:
             visible = [m for m in prev if m.agent != agent]
-            resp = provider.complete(build_request(sc, agent, r, visible))
+            resp = provider.complete(build_request(sc, agent, r, visible, rep=rep))
             transcript.append(Message(r, agent, resp["text"]))
     return transcript
