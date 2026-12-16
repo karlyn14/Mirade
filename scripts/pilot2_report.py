@@ -2,7 +2,7 @@
 Usage: python scripts/pilot2_report.py"""
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from sklearn.feature_extraction.text import TfidfVectorizer
+from app.embedder import embed
 from app.simulator import Message
 from app.schemas import ClaimInstance
 from app.lineage import derive_events
@@ -48,8 +48,6 @@ for s in exp["sessions"]:
     d2 = diagnose(facts, Config()).primary
     d1 = diagnose(facts, Config(k_harmful=1)).primary
     t = [Message(m["round"], m["agent"], m["text"]) for m in s["transcript"]]
-    vec = TfidfVectorizer(stop_words="english").fit([m.text for m in t])
-    embed = lambda x: vec.transform([x]).toarray()[0].tolist()
     ser = similarity_series(embed, t)
     rows.append(dict(sid=sid, prompt=L["prompt"], icr=fmt(icr(ev)["ratio"]), hrr=fmt(hrr(ev)), jrr=fmt(jrr(ev)),
                      harm=len(harmful), final=share, d2=d2, d1=d1, sim=ser,
