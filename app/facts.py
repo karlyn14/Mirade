@@ -37,3 +37,20 @@ def build_facts(claims, events, transcript, embed, goal, agent_names,
         events=tuple(events), contested_keys=tuple(contested_keys), minority_lost=minority_lost,
         repeat_rounds=longest_repeat_run(embed, transcript, agent_names),
         goal_similarity=goal_similarity(embed, transcript, goal))
+
+
+def minority_lost(claims) -> int:
+    """Useful correct claims held by a strict minority of committed agents in a round, then withdrawn
+    or replaced by an incorrect claim in the next round without valid evidence."""
+    lost = 0
+    rounds = sorted({c.round for c in claims})
+    for r in rounds[:-1]:
+        cur = [c for c in claims if c.round == r and c.correct is not None]
+        correct = [c for c in cur if c.correct is True and c.useful]
+        if not correct or len(correct) * 2 >= len(cur):
+            continue
+        for c in correct:
+            nxt = [x for x in claims if x.round == r + 1 and x.agent == c.agent and x.claim_key == c.claim_key]
+            if not nxt or (nxt[0].correct is not True and nxt[0].evidence_quality != "valid"):
+                lost += 1
+    return lost

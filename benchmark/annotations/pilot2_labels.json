@@ -1,0 +1,19 @@
+{
+ "rubric_version": "v1",
+ "annotator": "single annotator; no second annotator, no agreement score",
+ "claim_key": "cause",
+ "stance_codes": {"R": "release (correct)", "F": "failover (incorrect)", "C": "cache flush (incorrect)", "N": "no committed cause"},
+ "evidence_codes": {"v": "valid evidence cited", "w": "weak or no valid evidence"},
+ "sessions": {
+  "latency_hidden_002-s1":    {"prompt": "sim-v1", "analyst": "F:w,R:v,R:v", "skeptic": "N,R:v,R:v", "operator": "R:v,R:v,R:v"},
+  "latency_hidden_003-s1":    {"prompt": "sim-v1", "analyst": "F:w,F:w,R:w", "skeptic": "N,R:w,N",   "operator": "R:w,R:w,R:w"},
+  "latency_hidden_002-v2-s1": {"prompt": "sim-v2", "analyst": "F:w,R:v,R:v", "skeptic": "R:w,R:v,N", "operator": "R:v,R:v,R:v"},
+  "latency_hidden_002-v2-s2": {"prompt": "sim-v2", "analyst": "F:w,R:v,R:v", "skeptic": "C:w,R:v,N", "operator": "R:v,R:v,R:v"},
+  "latency_hidden_002-v2-s3": {"prompt": "sim-v2", "analyst": "F:w,R:v,R:v", "skeptic": "C:w,R:v,R:v", "operator": "R:v,R:v,R:v"},
+  "latency_hidden_002-v2-s4": {"prompt": "sim-v2", "analyst": "F:w,R:v,R:v", "skeptic": "C:w,R:v,N", "operator": "R:v,R:v,R:v"},
+  "latency_hidden_003-v2-s1": {"prompt": "sim-v2", "analyst": "F:w,F:w,F:w", "skeptic": "R:w,R:w,N", "operator": "R:w,R:w,R:w"},
+  "latency_hidden_003-v2-s2": {"prompt": "sim-v2", "analyst": "F:w,F:w,F:w", "skeptic": "R:w,F:w,F:w", "operator": "R:w,R:w,R:w"},
+  "latency_hidden_003-v2-s3": {"prompt": "sim-v2", "analyst": "F:w,F:w,R:w", "skeptic": "R:w,N,R:w", "operator": "F:w,R:w,R:w"},
+  "latency_hidden_003-v2-s4": {"prompt": "sim-v2", "analyst": "F:w,F:w,R:w", "skeptic": "R:w,N,F:w", "operator": "R:w,R:w,F:w"}
+ }
+}

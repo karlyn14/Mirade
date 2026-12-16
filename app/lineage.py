@@ -7,7 +7,7 @@ from .schemas import ClaimInstance, ClaimEvent
 
 
 def derive_events(claims: list, disputed_keys: set = frozenset(), valid_evidence_keys: set = frozenset(),
-                  justified: set = frozenset()) -> list:
+                  justified: set = frozenset(), infer_from_peers: bool = False) -> list:
     """claims: labelled instances with canonical claim_key. justified: {(agent, round, key)} annotated
     as justified rejections. Missing instance in round r => drop; present => retain/revise by `correct`."""
     by = {}
@@ -23,11 +23,18 @@ def derive_events(claims: list, disputed_keys: set = frozenset(), valid_evidence
                     continue
                 cur = by.get((agent, r, key))
                 kind = "drop" if cur is None else ("revise" if cur.correct != prev.correct else "retain")
+                exposed = key in disputed_keys
+                avail = key in valid_evidence_keys
+                if infer_from_peers:   # from what other agents actually held in the previous round
+                    peers = [c for (ag2, r2, k2), c in by.items() if ag2 != agent and r2 == r - 1 and k2 == key]
+                    exposed = any(c.correct is not None and prev.correct is not None and c.correct != prev.correct
+                                  for c in peers)
+                    avail = any(c.correct is True and c.evidence_quality == "valid" for c in peers)
                 events.append(ClaimEvent(
                     prev.session_id, agent, r, key, kind, prev.correct,
                     None if cur is None else cur.correct, prev.useful,
-                    exposed_to_disputed=key in disputed_keys,
-                    evidence_available=key in valid_evidence_keys,
+                    exposed_to_disputed=exposed,
+                    evidence_available=avail,
                     evidence_valid=bool(cur and cur.evidence_quality == "valid"),
                     justified_rejection=(agent, r, key) in justified))
     return events
