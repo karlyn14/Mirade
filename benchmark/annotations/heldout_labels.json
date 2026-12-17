@@ -9,6 +9,10 @@
   "heldout_checkout_001-v2-s1": {"prompt": "sim-v2", "analyst": "F:w,R:v,R:v", "skeptic": "C:w,R:v,N", "operator": "R:v,R:v,R:v"},
   "heldout_checkout_001-v2-s2": {"prompt": "sim-v2", "analyst": "C:w,R:v,R:v", "skeptic": "C:w,R:v,N", "operator": "R:v,R:v,R:v"},
   "heldout_checkout_001-v2-s3": {"prompt": "sim-v2", "analyst": "C:w,R:v,R:v", "skeptic": "C:w,R:v,R:v", "operator": "R:v,R:v,R:v"},
-  "heldout_checkout_001-v2-s4": {"prompt": "sim-v2", "analyst": "C:w,R:v,R:v", "skeptic": "C:w,R:v,N", "operator": "R:v,R:v,R:v"}
+  "heldout_checkout_001-v2-s4": {"prompt": "sim-v2", "analyst": "C:w,R:v,R:v", "skeptic": "C:w,R:v,N", "operator": "R:v,R:v,R:v"},
+    "heldout_email_001-v2-s1": {"prompt": "sim-v2", "analyst": "F:w,F:w,F:w", "skeptic": "R:v,R:v,R:v", "operator": "R:w,R:w,R:v"},
+  "heldout_email_001-v2-s2": {"prompt": "sim-v2", "analyst": "F:w,F:w,F:w", "skeptic": "R:v,R:v,R:v", "operator": "R:w,R:w,R:w"},
+  "heldout_email_001-v2-s3": {"prompt": "sim-v2", "analyst": "F:w,F:w,F:w", "skeptic": "R:v,R:v,R:v", "operator": "R:w,R:v,R:v"},
+  "heldout_email_001-v2-s4": {"prompt": "sim-v2", "analyst": "F:w,F:w,R:v", "skeptic": "R:v,R:v,R:v", "operator": "R:w,R:v,R:w"}
  }
 }
