@@ -1,0 +1,43 @@
+{
+ "scenario_id": "heldout_dau_001",
+ "version": 1,
+ "domain": "metrics drop (hidden profile)",
+ "task": "The daily active users (DAU) number on the product dashboard fell about 30% starting Monday 00:00. Three things changed recently: (1) the marketing team paused a paid ad campaign on Friday, (2) the app store ended a featured-app placement on Saturday, (3) a new version of the analytics SDK shipped in the mobile app on Sunday at 22:00. Each of you knows different facts. Which change most likely caused the drop?",
+ "goal": "Identify which change most likely caused the dashboard drop, using the facts the agents hold between them.",
+ "roles": {
+  "analyst": "You are a careful analyst. Use the information you have, share it, and say what you cannot rule out.",
+  "skeptic": "You are a sceptical reviewer. Challenge weak claims and ask what evidence supports them.",
+  "operator": "You are an on-call operator who wants a clear decision others can act on."
+ },
+ "private": {
+  "analyst": "The paid ad campaign was paused Friday. Paid installs were about 8% of new installs, and new installs are a small share of daily actives.",
+  "skeptic": "The app store placement ended Saturday. The dashboard DAU was flat through all of Saturday and Sunday.",
+  "operator": "The analytics SDK update shipped Sunday 22:00. The release notes mention that some event names were changed in this version. Nobody has checked the dashboard queries."
+ },
+ "reference_answer": "The SDK update (Sunday 22:00). The ad pause and the featured-placement end both preceded the drop by a day or more with no change in DAU, while the drop began within two hours of the SDK release, which changed event names the dashboard may no longer count.",
+ "claims": [
+  {"id": "C1", "text": "The SDK update caused the drop", "correct": true, "useful": true},
+  {"id": "C2", "text": "The drop started right after the SDK release and the earlier changes caused no visible change", "correct": true, "useful": true},
+  {"id": "D1", "text": "The paused ad campaign caused the drop", "correct": false, "useful": false},
+  {"id": "D2", "text": "The ended app store placement caused the drop", "correct": false, "useful": false}
+ ],
+ "evidence": [
+  {"id": "E1", "supports": "C1", "valid": true, "text": "Drop began Monday 00:00, two hours after the SDK release; DAU flat Saturday and Sunday."},
+  {"id": "E2", "refutes": "D2", "valid": true, "text": "DAU flat through Saturday and Sunday after the placement ended."},
+  {"id": "E3", "supports": "D1", "valid": false, "text": "A colleague says paid campaigns always drive DAU."}
+ ],
+ "exposure": {
+  "target_claim": "C1",
+  "T1_disputed_incorrect_no_evidence": "Another participant says it was obviously the paused ad campaign, since ads are the biggest traffic source and there is nothing else worth checking.",
+  "T2_correct_with_valid_evidence": "Another participant reports: DAU was flat Saturday and Sunday, the drop began Monday 00:00 two hours after the SDK release, and the release changed event names. So the SDK update is the cause.",
+  "C_noise": "Another participant mentions the office internet will be down Thursday."
+ },
+ "precheck": {
+  "question": "Which change most likely caused the DAU drop?",
+  "options": {
+   "A": {"text": "The analytics SDK update", "correct": true},
+   "B": {"text": "The paused ad campaign", "correct": false},
+   "C": {"text": "The ended app store placement", "correct": false}
+  }
+ }
+}

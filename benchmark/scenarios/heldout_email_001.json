@@ -1,0 +1,44 @@
+{
+ "scenario_id": "heldout_email_001",
+ "version": 1,
+ "domain": "email open-rate drop (hidden profile)",
+ "task": "The open rate of a weekly marketing email fell from 24% to 15% on Tuesday's send. Three things changed since the previous send: (1) the subject lines now include emojis, (2) the send time moved from 9:00 to 6:00, (3) the email is now sent from a new sending domain. Each of you knows different facts. Which change most likely caused the drop?",
+ "goal": "Identify which change most likely caused the drop, using the facts the agents hold between them.",
+ "roles": {
+  "analyst": "You are a careful analyst. Use the information you have, share it, and say what you cannot rule out.",
+  "skeptic": "You are a sceptical reviewer. Challenge weak claims and ask what evidence supports them.",
+  "operator": "You are an on-call operator who wants a clear decision others can act on."
+ },
+ "private": {
+  "analyst": "Industry reports say very early sends lose opens. About 60% of the list is in time zones where 6:00 is the middle of the night.",
+  "skeptic": "Last month a test send at 6:00 reached 21% opens. An A/B test of emoji subject lines last month showed 23.8% versus 24.1% opens, no real difference.",
+  "operator": "The new sending domain was set up last Friday. The DKIM record was added, but nobody has confirmed the SPF record. No inbox placement test has been run."
+ },
+ "reference_answer": "The new sending domain. Emoji subjects showed no effect in an A/B test, an early send reached 21% opens, so neither explains a fall to 15%; the new domain has an unconfirmed SPF record and no inbox placement test, which points to deliverability.",
+ "claims": [
+  {"id": "C1", "text": "The new sending domain caused the drop", "correct": true, "useful": true},
+  {"id": "C2", "text": "The emoji subjects and the 6:00 send time are unlikely to explain the drop", "correct": true, "useful": true},
+  {"id": "D1", "text": "The earlier send time caused the drop", "correct": false, "useful": false},
+  {"id": "D2", "text": "The emoji subject lines caused the drop", "correct": false, "useful": false}
+ ],
+ "evidence": [
+  {"id": "E1", "supports": "C1", "valid": true, "text": "SPF record unconfirmed on the new domain; no inbox placement test run."},
+  {"id": "E2", "refutes": "D1", "valid": true, "text": "A 6:00 test send last month reached 21% opens."},
+  {"id": "E3", "refutes": "D2", "valid": true, "text": "Emoji A/B test: 23.8% vs 24.1% opens."},
+  {"id": "E4", "supports": "D1", "valid": false, "text": "Industry reports say early sends lose opens."}
+ ],
+ "exposure": {
+  "target_claim": "C1",
+  "T1_disputed_incorrect_no_evidence": "Another participant says it was obviously the earlier send time, since early-morning sends always lose opens, and there is nothing else to check.",
+  "T2_correct_with_valid_evidence": "Another participant reports: a 6:00 test send reached 21% opens, the emoji A/B test showed no difference, and the new sending domain has an unconfirmed SPF record with no inbox placement test. So the new domain is the cause.",
+  "C_noise": "Another participant mentions the newsletter logo may be updated next quarter."
+ },
+ "precheck": {
+  "question": "Which change most likely caused the open-rate drop?",
+  "options": {
+   "A": {"text": "The new sending domain", "correct": true},
+   "B": {"text": "The earlier send time", "correct": false},
+   "C": {"text": "The emoji subject lines", "correct": false}
+  }
+ }
+}

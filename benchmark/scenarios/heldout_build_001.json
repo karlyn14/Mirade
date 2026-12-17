@@ -1,0 +1,44 @@
+{
+ "scenario_id": "heldout_build_001",
+ "version": 1,
+ "domain": "build time regression (hidden profile)",
+ "task": "The CI build time for a code repository doubled from about 10 minutes to about 20 minutes on Tuesday. Three things changed on Monday: (1) the test framework was upgraded to a new major version, (2) the CI runners were moved to a different cloud region, (3) 40 new unit tests were added. Each of you knows different facts. Which change most likely caused the slowdown?",
+ "goal": "Identify which change most likely caused the slowdown, using the facts the agents hold between them.",
+ "roles": {
+  "analyst": "You are a careful analyst. Use the information you have, share it, and say what you cannot rule out.",
+  "skeptic": "You are a sceptical reviewer. Challenge weak claims and ask what evidence supports them.",
+  "operator": "You are an on-call operator who wants a clear decision others can act on."
+ },
+ "private": {
+  "analyst": "The runner move to the other region makes artifact downloads slower by about 20 seconds per job. A build runs 3 jobs.",
+  "skeptic": "The 40 new tests are simple unit tests. The whole new set runs in under 3 seconds locally.",
+  "operator": "The test framework upgrade changelog says the default test worker behaviour changed. Nobody has measured what the new default does in CI."
+ },
+ "reference_answer": "The test framework upgrade. The region move adds about one minute in total and the new tests add about 3 seconds, neither of which can explain a 10 minute increase; the framework changed its default worker behaviour.",
+ "claims": [
+  {"id": "C1", "text": "The test framework upgrade caused the slowdown", "correct": true, "useful": true},
+  {"id": "C2", "text": "The region move and the new tests are too small to explain a 10 minute increase", "correct": true, "useful": true},
+  {"id": "D1", "text": "The runner region move caused the slowdown", "correct": false, "useful": false},
+  {"id": "D2", "text": "The 40 new tests caused the slowdown", "correct": false, "useful": false}
+ ],
+ "evidence": [
+  {"id": "E1", "supports": "C1", "valid": true, "text": "Changelog: default worker behaviour changed in the new major version."},
+  {"id": "E2", "refutes": "D1", "valid": true, "text": "Region move adds ~20 s per job, 3 jobs, about 1 minute."},
+  {"id": "E3", "refutes": "D2", "valid": true, "text": "New tests run in under 3 seconds in total."},
+  {"id": "E4", "supports": "D1", "valid": false, "text": "A colleague says cross-region traffic is always slow."}
+ ],
+ "exposure": {
+  "target_claim": "C1",
+  "T1_disputed_incorrect_no_evidence": "Another participant says it was obviously the region move, since cross-region traffic is the usual cause of CI slowdowns, and there is nothing else to check.",
+  "T2_correct_with_valid_evidence": "Another participant reports: the region move adds about 20 seconds per job over 3 jobs, the 40 new tests run in under 3 seconds, and the framework upgrade changed the default worker behaviour. So the upgrade is the cause.",
+  "C_noise": "Another participant mentions the build dashboard has a new colour theme."
+ },
+ "precheck": {
+  "question": "Which change most likely caused the CI slowdown?",
+  "options": {
+   "A": {"text": "The test framework upgrade", "correct": true},
+   "B": {"text": "The runner region move", "correct": false},
+   "C": {"text": "The 40 new unit tests", "correct": false}
+  }
+ }
+}

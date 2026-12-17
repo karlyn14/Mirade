@@ -17,3 +17,12 @@ Frozen methods:
 
 No threshold, rule or label is changed after seeing held-out results. Reported: agreement counts for both methods, every session row, and what each method missed.
 No kappa is reported (single annotator).
+
+## Addendum (written before running the new scenarios)
+
+Screening of the first 3 held-out scenarios gave: heldout_checkout_001 usable (33%), heldout_dau_001 unusable (83%), heldout_ml_001 unusable (92%).
+heldout_checkout_001 (4 sessions) came out as pure healthy convergence: 0 harmful revisions, so it cannot test whether a method catches harm.
+Two further scenarios are added to cover the case where no agent holds decisive evidence: heldout_build_001 and heldout_email_001.
+Same rules apply: usable only at 20-80% round-0 correct with >=6 parsed answers; 4 sessions each; all sessions reported; labels written before running methods; frozen methods unchanged (diagnosis k=1, baseline cutoff 0.90, m=2).
+Reported so far, unchanged: on heldout_checkout_001 diagnosis 4/4, baseline 0/4 (all four healthy sessions flagged at 0.90).
+The diagnosis runs on hand-labelled claims; automatic claim extraction is not yet validated against hand labels.
