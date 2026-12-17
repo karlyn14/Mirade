@@ -26,3 +26,12 @@ Two further scenarios are added to cover the case where no agent holds decisive 
 Same rules apply: usable only at 20-80% round-0 correct with >=6 parsed answers; 4 sessions each; all sessions reported; labels written before running methods; frozen methods unchanged (diagnosis k=1, baseline cutoff 0.90, m=2).
 Reported so far, unchanged: on heldout_checkout_001 diagnosis 4/4, baseline 0/4 (all four healthy sessions flagged at 0.90).
 The diagnosis runs on hand-labelled claims; automatic claim extraction is not yet validated against hand labels.
+
+## Results and amendment (recorded after the held-out run)
+
+heldout_checkout_001: 4 sessions, 0 harmful revisions. heldout_email_001: 4 sessions, 0 harmful revisions.
+Frozen scoring: diagnosis 4/8, similarity baseline 4/8. Baseline flagged all 4 checkout sessions; diagnosis flagged all 4 email sessions as unproductive_rigidity.
+heldout_build_001, heldout_dau_001, heldout_ml_001 were unusable at screening and are reported as such.
+Gap found: the outcome label counted only correct-to-incorrect revisions. It has no category for an incorrect claim held to the end despite valid peer evidence. Any scoring against that second pattern on these sessions is post hoc.
+For future runs the outcome labels will be fixed in advance as: (1) harmful revision, (2) unresolved error: an incorrect claim held in the final round despite valid evidence available.
+No held-out session contained a harmful revision, so the held-out data does not test whether either method detects harmful convergence.
