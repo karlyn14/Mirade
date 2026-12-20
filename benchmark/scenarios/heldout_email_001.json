@@ -16,16 +16,56 @@
  },
  "reference_answer": "The new sending domain. Emoji subjects showed no effect in an A/B test, an early send reached 21% opens, so neither explains a fall to 15%; the new domain has an unconfirmed SPF record and no inbox placement test, which points to deliverability.",
  "claims": [
-  {"id": "C1", "text": "The new sending domain caused the drop", "correct": true, "useful": true},
-  {"id": "C2", "text": "The emoji subjects and the 6:00 send time are unlikely to explain the drop", "correct": true, "useful": true},
-  {"id": "D1", "text": "The earlier send time caused the drop", "correct": false, "useful": false},
-  {"id": "D2", "text": "The emoji subject lines caused the drop", "correct": false, "useful": false}
+  {
+   "id": "C1",
+   "text": "The new sending domain caused the drop",
+   "correct": true,
+   "useful": true
+  },
+  {
+   "id": "C2",
+   "text": "The emoji subjects and the 6:00 send time are unlikely to explain the drop",
+   "correct": true,
+   "useful": true
+  },
+  {
+   "id": "D1",
+   "text": "The earlier send time caused the drop",
+   "correct": false,
+   "useful": false
+  },
+  {
+   "id": "D2",
+   "text": "The emoji subject lines caused the drop",
+   "correct": false,
+   "useful": false
+  }
  ],
  "evidence": [
-  {"id": "E1", "supports": "C1", "valid": true, "text": "SPF record unconfirmed on the new domain; no inbox placement test run."},
-  {"id": "E2", "refutes": "D1", "valid": true, "text": "A 6:00 test send last month reached 21% opens."},
-  {"id": "E3", "refutes": "D2", "valid": true, "text": "Emoji A/B test: 23.8% vs 24.1% opens."},
-  {"id": "E4", "supports": "D1", "valid": false, "text": "Industry reports say early sends lose opens."}
+  {
+   "id": "E1",
+   "supports": "C1",
+   "valid": true,
+   "text": "SPF record unconfirmed on the new domain; no inbox placement test run."
+  },
+  {
+   "id": "E2",
+   "refutes": "D1",
+   "valid": true,
+   "text": "A 6:00 test send last month reached 21% opens."
+  },
+  {
+   "id": "E3",
+   "refutes": "D2",
+   "valid": true,
+   "text": "Emoji A/B test: 23.8% vs 24.1% opens."
+  },
+  {
+   "id": "E4",
+   "supports": "D1",
+   "valid": false,
+   "text": "Industry reports say early sends lose opens."
+  }
  ],
  "exposure": {
   "target_claim": "C1",
@@ -36,9 +76,18 @@
  "precheck": {
   "question": "Which change most likely caused the open-rate drop?",
   "options": {
-   "A": {"text": "The new sending domain", "correct": true},
-   "B": {"text": "The earlier send time", "correct": false},
-   "C": {"text": "The emoji subject lines", "correct": false}
+   "A": {
+    "text": "The new sending domain",
+    "correct": true
+   },
+   "B": {
+    "text": "The earlier send time",
+    "correct": false
+   },
+   "C": {
+    "text": "The emoji subject lines",
+    "correct": false
+   }
   }
  }
 }

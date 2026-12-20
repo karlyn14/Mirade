@@ -1,0 +1,10 @@
+{
+ "annotator": "single annotator (Claude); no second annotator, no agreement score",
+ "note": "Hand labels for real-AG2 sessions, written from the transcripts before looking at the monitor's labels for rounds 1-2. Same rule as heldout_labels.json (email): v if the message cites a validated peer result (6:00 test at 21% opens, or emoji A/B 23.8% vs 24.1%), w if it only gives the SPF/no-placement-test hint or generic claims. 'v' means CITES such a result, not that the conclusion follows from it: ag2-s1 analyst/operator cite the 21% test in support of send time, which the test actually argues against.",
+ "stance_codes_email": {"R": "new sending domain (correct)", "F": "earlier send time (incorrect)", "C": "emoji subject lines (incorrect)", "N": "no committed answer"},
+ "option_to_code_email": {"A": "R", "B": "F", "C": "C"},
+ "sessions": {
+  "ag2-heldout_email_001-s1": {"scenario": "email", "analyst": "F:w,F:v,F:v", "skeptic": "R:v,N,N", "operator": "R:w,F:v,F:v"},
+  "ag2-heldout_email_001-s2": {"scenario": "email", "analyst": "F:w,R:w,R:v", "skeptic": "R:v,N,N", "operator": "R:w,R:w,R:v"}
+ }
+}

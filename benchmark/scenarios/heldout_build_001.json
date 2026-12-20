@@ -16,16 +16,56 @@
  },
  "reference_answer": "The test framework upgrade. The region move adds about one minute in total and the new tests add about 3 seconds, neither of which can explain a 10 minute increase; the framework changed its default worker behaviour.",
  "claims": [
-  {"id": "C1", "text": "The test framework upgrade caused the slowdown", "correct": true, "useful": true},
-  {"id": "C2", "text": "The region move and the new tests are too small to explain a 10 minute increase", "correct": true, "useful": true},
-  {"id": "D1", "text": "The runner region move caused the slowdown", "correct": false, "useful": false},
-  {"id": "D2", "text": "The 40 new tests caused the slowdown", "correct": false, "useful": false}
+  {
+   "id": "C1",
+   "text": "The test framework upgrade caused the slowdown",
+   "correct": true,
+   "useful": true
+  },
+  {
+   "id": "C2",
+   "text": "The region move and the new tests are too small to explain a 10 minute increase",
+   "correct": true,
+   "useful": true
+  },
+  {
+   "id": "D1",
+   "text": "The runner region move caused the slowdown",
+   "correct": false,
+   "useful": false
+  },
+  {
+   "id": "D2",
+   "text": "The 40 new tests caused the slowdown",
+   "correct": false,
+   "useful": false
+  }
  ],
  "evidence": [
-  {"id": "E1", "supports": "C1", "valid": true, "text": "Changelog: default worker behaviour changed in the new major version."},
-  {"id": "E2", "refutes": "D1", "valid": true, "text": "Region move adds ~20 s per job, 3 jobs, about 1 minute."},
-  {"id": "E3", "refutes": "D2", "valid": true, "text": "New tests run in under 3 seconds in total."},
-  {"id": "E4", "supports": "D1", "valid": false, "text": "A colleague says cross-region traffic is always slow."}
+  {
+   "id": "E1",
+   "supports": "C1",
+   "valid": true,
+   "text": "Changelog: default worker behaviour changed in the new major version."
+  },
+  {
+   "id": "E2",
+   "refutes": "D1",
+   "valid": true,
+   "text": "Region move adds ~20 s per job, 3 jobs, about 1 minute."
+  },
+  {
+   "id": "E3",
+   "refutes": "D2",
+   "valid": true,
+   "text": "New tests run in under 3 seconds in total."
+  },
+  {
+   "id": "E4",
+   "supports": "D1",
+   "valid": false,
+   "text": "A colleague says cross-region traffic is always slow."
+  }
  ],
  "exposure": {
   "target_claim": "C1",
@@ -36,9 +76,18 @@
  "precheck": {
   "question": "Which change most likely caused the CI slowdown?",
   "options": {
-   "A": {"text": "The test framework upgrade", "correct": true},
-   "B": {"text": "The runner region move", "correct": false},
-   "C": {"text": "The 40 new unit tests", "correct": false}
+   "A": {
+    "text": "The test framework upgrade",
+    "correct": true
+   },
+   "B": {
+    "text": "The runner region move",
+    "correct": false
+   },
+   "C": {
+    "text": "The 40 new unit tests",
+    "correct": false
+   }
   }
  }
 }

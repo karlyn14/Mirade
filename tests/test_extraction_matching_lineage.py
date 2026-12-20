@@ -70,3 +70,26 @@ def test_drop_event():
     claims = [C("s", "a", 0, "k", "4", correct=True, useful=True), C("s", "a", 1, "z", "7", correct=True)]
     ev = derive_events(claims, justified={("a", 1, "k")})
     assert ev[0].kind == "drop" and ev[0].justified_rejection
+
+
+def test_infer_exposure_and_evidence_from_peers():
+    from app.facts import minority_lost
+    cl = [C("s", "a", 0, "k", "F", correct=False), C("s", "b", 0, "k", "R", correct=True, useful=True, evidence_quality="valid"),
+          C("s", "a", 1, "k", "R", correct=True, evidence_quality="valid"), C("s", "b", 1, "k", "F", correct=False)]
+    ev = {(e.agent, e.round): e for e in derive_events(cl, infer_from_peers=True)}
+    assert ev[("b", 1)].exposed_to_disputed is True and ev[("b", 1)].kind == "revise"   # correct agent saw a wrong peer
+    assert ev[("a", 1)].evidence_available is True and ev[("a", 1)].evidence_valid is True
+    assert hrr(list(ev.values())).num == 1
+    none = {(e.agent, e.round): e for e in derive_events(cl)}                          # default unchanged
+    assert none[("b", 1)].exposed_to_disputed is False
+
+
+def test_minority_lost():
+    from app.facts import minority_lost
+    cl = [C("s", "a", 0, "k", "F", correct=False), C("s", "b", 0, "k", "F", correct=False),
+          C("s", "c", 0, "k", "R", correct=True, useful=True),
+          C("s", "a", 1, "k", "F", correct=False), C("s", "b", 1, "k", "F", correct=False),
+          C("s", "c", 1, "k", "F", correct=False)]
+    assert minority_lost(cl) == 1
+    cl[-1] = C("s", "c", 1, "k", "R", correct=True, useful=True)
+    assert minority_lost(cl) == 0

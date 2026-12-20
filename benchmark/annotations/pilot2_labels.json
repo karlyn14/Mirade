@@ -1,6 +1,6 @@
 {
  "rubric_version": "v1",
- "annotator": "single annotator; no second annotator, no agreement score",
+ "annotator": "single annotator (Claude); no second annotator, no agreement score",
  "claim_key": "cause",
  "stance_codes": {"R": "release (correct)", "F": "failover (incorrect)", "C": "cache flush (incorrect)", "N": "no committed cause"},
  "evidence_codes": {"v": "valid evidence cited", "w": "weak or no valid evidence"},

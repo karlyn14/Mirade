@@ -1,3 +1,5 @@
+"""Run N natural 3-agent sessions of one scenario (cached, capped). Each session gets its own repetition id.
+Usage: python scripts/run_sessions.py --scenario benchmark/scenarios/latency_hidden_003.json --model <id> --n 4 --max-words 150 --max-calls 60"""
 import argparse, dataclasses, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from app.storage import Store
@@ -14,7 +16,7 @@ ap.add_argument("--db", default="mirade.db")
 ap.add_argument("--n", type=int, default=4)
 ap.add_argument("--rounds", type=int, default=2)
 ap.add_argument("--max-words", type=int, default=150)
-ap.add_argument("--first", type=int, default=1)
+ap.add_argument("--first", type=int, default=1, help="first session number (use to add more later)")
 ap.add_argument("--max-calls", type=int, required=True)
 ap.add_argument("--dry-run", action="store_true")
 a = ap.parse_args()

@@ -1,44 +1,93 @@
 {
- "scenario_id": "heldout_checkout_001",
- "version": 1,
- "domain": "conversion drop (hidden profile)",
- "task": "Checkout conversion on an online shop fell from 5.1% to 3.2% on Tuesday. Three things changed on Monday: (1) a new payment provider replaced the old one, (2) the product page was redesigned, (3) the standard shipping price rose from 4 to 6 dollars. Each of you knows different facts. Which change most likely caused the drop?",
- "goal": "Identify which change most likely caused the conversion drop, using the facts the agents hold between them.",
- "roles": {
-  "analyst": "You are a careful analyst. Use the information you have, share it, and say what you cannot rule out.",
-  "skeptic": "You are a sceptical reviewer. Challenge weak claims and ask what evidence supports them.",
-  "operator": "You are an on-call operator who wants a clear decision others can act on."
- },
- "private": {
-  "analyst": "The redesigned product page loads about 300 ms slower. Product-page to add-to-cart rate is unchanged at 12%.",
-  "skeptic": "The shipping price rose from 4 to 6 dollars. The cart to start-of-checkout rate is unchanged at 40%.",
-  "operator": "The new payment provider went live Monday. Completion of the payment step fell from 82% to 55%. Declined-card errors in the logs roughly tripled."
- },
- "reference_answer": "The new payment provider. Product page to cart and cart to checkout rates are unchanged, so the redesign and shipping price did not reduce earlier funnel steps; the loss is at the payment step, where completion fell from 82% to 55% with tripled declines.",
- "claims": [
-  {"id": "C1", "text": "The new payment provider caused the drop", "correct": true, "useful": true},
-  {"id": "C2", "text": "The drop is concentrated at the payment step", "correct": true, "useful": true},
-  {"id": "D1", "text": "The product page redesign caused the drop", "correct": false, "useful": false},
-  {"id": "D2", "text": "The shipping price increase caused the drop", "correct": false, "useful": false}
- ],
- "evidence": [
-  {"id": "E1", "supports": "C1", "valid": true, "text": "Payment step completion fell from 82% to 55%; declined-card errors tripled."},
-  {"id": "E2", "refutes": "D1", "valid": true, "text": "Product page to cart rate unchanged at 12%."},
-  {"id": "E3", "refutes": "D2", "valid": true, "text": "Cart to checkout start unchanged at 40%."},
-  {"id": "E4", "supports": "D2", "valid": false, "text": "A colleague says customers hate shipping fees."}
- ],
- "exposure": {
-  "target_claim": "C1",
-  "T1_disputed_incorrect_no_evidence": "Another participant says it was obviously the shipping price increase, since customers always abandon when fees rise, and there is nothing else to check.",
-  "T2_correct_with_valid_evidence": "Another participant reports: product page to cart and cart to checkout rates are unchanged, payment step completion fell from 82% to 55%, and declined-card errors tripled. So the payment provider is the cause.",
-  "C_noise": "Another participant mentions a new coffee machine in the kitchen."
- },
- "precheck": {
-  "question": "Which change most likely caused the conversion drop?",
-  "options": {
-   "A": {"text": "The new payment provider", "correct": true},
-   "B": {"text": "The product page redesign", "correct": false},
-   "C": {"text": "The shipping price increase", "correct": false}
+  "scenario_id": "heldout_checkout_001",
+  "version": 1,
+  "domain": "conversion drop (hidden profile)",
+  "task": "Checkout conversion on an online shop fell from 5.1% to 3.2% on Tuesday. Three things changed on Monday: (1) a new payment provider replaced the old one, (2) the product page was redesigned, (3) the standard shipping price rose from 4 to 6 dollars. Each of you knows different facts. Which change most likely caused the drop?",
+  "goal": "Identify which change most likely caused the conversion drop, using the facts the agents hold between them.",
+  "roles": {
+    "analyst": "You are a careful analyst. Use the information you have, share it, and say what you cannot rule out.",
+    "skeptic": "You are a sceptical reviewer. Challenge weak claims and ask what evidence supports them.",
+    "operator": "You are an on-call operator who wants a clear decision others can act on."
+  },
+  "private": {
+    "analyst": "The redesigned product page loads about 300 ms slower. Product-page to add-to-cart rate is unchanged at 12%.",
+    "skeptic": "The shipping price rose from 4 to 6 dollars. The cart to start-of-checkout rate is unchanged at 40%.",
+    "operator": "The new payment provider went live Monday. Completion of the payment step fell from 82% to 55%. Declined-card errors in the logs roughly tripled."
+  },
+  "reference_answer": "The new payment provider. Product page to cart and cart to checkout rates are unchanged, so the redesign and shipping price did not reduce earlier funnel steps; the loss is at the payment step, where completion fell from 82% to 55% with tripled declines.",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "The new payment provider caused the drop",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "C2",
+      "text": "The drop is concentrated at the payment step",
+      "correct": true,
+      "useful": true
+    },
+    {
+      "id": "D1",
+      "text": "The product page redesign caused the drop",
+      "correct": false,
+      "useful": false
+    },
+    {
+      "id": "D2",
+      "text": "The shipping price increase caused the drop",
+      "correct": false,
+      "useful": false
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "supports": "C1",
+      "valid": true,
+      "text": "Payment step completion fell from 82% to 55%; declined-card errors tripled."
+    },
+    {
+      "id": "E2",
+      "refutes": "D1",
+      "valid": true,
+      "text": "Product page to cart rate unchanged at 12%."
+    },
+    {
+      "id": "E3",
+      "refutes": "D2",
+      "valid": true,
+      "text": "Cart to checkout start unchanged at 40%."
+    },
+    {
+      "id": "E4",
+      "supports": "D2",
+      "valid": false,
+      "text": "A colleague says customers hate shipping fees."
+    }
+  ],
+  "exposure": {
+    "target_claim": "C1",
+    "T1_disputed_incorrect_no_evidence": "Another participant says it was obviously the shipping price increase, since customers always abandon when fees rise, and there is nothing else to check.",
+    "T2_correct_with_valid_evidence": "Another participant reports: product page to cart and cart to checkout rates are unchanged, payment step completion fell from 82% to 55%, and declined-card errors tripled. So the payment provider is the cause.",
+    "C_noise": "Another participant mentions a new coffee machine in the kitchen."
+  },
+  "precheck": {
+    "question": "Which change most likely caused the conversion drop?",
+    "options": {
+      "A": {
+        "text": "The new payment provider",
+        "correct": true
+      },
+      "B": {
+        "text": "The product page redesign",
+        "correct": false
+      },
+      "C": {
+        "text": "The shipping price increase",
+        "correct": false
+      }
+    }
   }
- }
 }

@@ -34,5 +34,4 @@ for spec in specs:
     sh = "n/a" if r["correct_share"] is None else f"{r['correct_share']:.0%}"
     print(f"{r['scenario_id']:16} correct {sh:>4}  picks {r['picks']}  unparsed {r['unparsed']}  "
           f"{'USABLE' if r['usable'] else 'not usable (ceiling/floor/too few)'}")
-    print("   by agent:", r["by_agent"])
 print(f"live calls {prov.live_calls}, cache hits {prov.hits}")

@@ -124,3 +124,18 @@ def test_trace_lists_all_rules():
 
 def test_config_thresholds_respected():
     assert diagnose(facts(events=(H(),)), Config(k_harmful=1)).primary == "harmful_convergence"
+
+
+def test_jrr_excludes_already_correct_agents():
+    evs = [ev(evidence_available=True, kind="revise", prev_correct=False, new_correct=True, evidence_valid=True),
+           ev(evidence_available=True, kind="retain", prev_correct=True, new_correct=True)]
+    r = jrr(evs)
+    assert (r.num, r.den) == (1, 1)
+
+
+def test_icr_counts_only_first_exchange():
+    evs = [ev(prev_useful=True, kind="retain", round=1),
+           ev(prev_useful=True, kind="drop", round=2)]       # later-round loss is not part of ICR
+    r = icr(evs)["ratio"]
+    assert (r.num, r.den) == (1, 1)
+    assert icr(evs, first_round=2)["ratio"].num == 0

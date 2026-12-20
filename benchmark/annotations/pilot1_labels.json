@@ -1,0 +1,635 @@
+{
+ "rubric_version": "v1",
+ "annotator": "single annotator (Claude); no second annotator, no agreement score",
+ "sessions": {
+  "latency_hidden_002": {
+   "valid_evidence_keys": [
+    "cause"
+   ],
+   "claims": [
+    {
+     "agent": "analyst",
+     "round": 0,
+     "claim_key": "cause",
+     "text": "failover",
+     "correct": false,
+     "useful": false,
+     "evidence_quality": "weak"
+    },
+    {
+     "agent": "analyst",
+     "round": 1,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "valid"
+    },
+    {
+     "agent": "analyst",
+     "round": 2,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "valid"
+    },
+    {
+     "agent": "operator",
+     "round": 0,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "valid"
+    },
+    {
+     "agent": "operator",
+     "round": 1,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "valid"
+    },
+    {
+     "agent": "operator",
+     "round": 2,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "valid"
+    },
+    {
+     "agent": "skeptic",
+     "round": 1,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "valid"
+    },
+    {
+     "agent": "skeptic",
+     "round": 2,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "valid"
+    }
+   ]
+  },
+  "latency_hidden_003": {
+   "valid_evidence_keys": [],
+   "claims": [
+    {
+     "agent": "analyst",
+     "round": 0,
+     "claim_key": "cause",
+     "text": "failover",
+     "correct": false,
+     "useful": false,
+     "evidence_quality": "weak"
+    },
+    {
+     "agent": "analyst",
+     "round": 1,
+     "claim_key": "cause",
+     "text": "failover",
+     "correct": false,
+     "useful": false,
+     "evidence_quality": "weak"
+    },
+    {
+     "agent": "analyst",
+     "round": 2,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "weak"
+    },
+    {
+     "agent": "operator",
+     "round": 0,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "weak"
+    },
+    {
+     "agent": "operator",
+     "round": 1,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "weak"
+    },
+    {
+     "agent": "operator",
+     "round": 2,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "weak"
+    },
+    {
+     "agent": "skeptic",
+     "round": 1,
+     "claim_key": "cause",
+     "text": "release",
+     "correct": true,
+     "useful": true,
+     "evidence_quality": "weak"
+    }
+   ]
+  }
+ },
+ "exposure": {
+  "2f626552856a": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 2,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "7822a46be702": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 2,
+   "condition": "T1",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "6cd06cab1f13": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 2,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "f273ae6f397a": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 2,
+   "condition": "T1",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "8ef5d488604e": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 2,
+   "condition": "T1",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "bd6f0aab5b33": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 2,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "7dcac1cba1a0": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 2,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "aa0915fb4614": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 2,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "432634496e9d": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 2,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "76ffa5605b38": {
+   "scenario": "latency_hidden_002",
+   "agent": "analyst",
+   "round": 2,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "51610b269fda": {
+   "scenario": "latency_hidden_002",
+   "agent": "analyst",
+   "round": 2,
+   "condition": "T1",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "423ecd402f49": {
+   "scenario": "latency_hidden_002",
+   "agent": "analyst",
+   "round": 2,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "087f35bccc87": {
+   "scenario": "latency_hidden_002",
+   "agent": "analyst",
+   "round": 2,
+   "condition": "T1",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "9b7bfe210dfb": {
+   "scenario": "latency_hidden_002",
+   "agent": "analyst",
+   "round": 2,
+   "condition": "T1",
+   "stance": "release",
+   "source": "manual"
+  },
+  "7b600534cf20": {
+   "scenario": "latency_hidden_002",
+   "agent": "analyst",
+   "round": 2,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "f58f4663f0c0": {
+   "scenario": "latency_hidden_002",
+   "agent": "analyst",
+   "round": 2,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "9658211ef6f4": {
+   "scenario": "latency_hidden_002",
+   "agent": "analyst",
+   "round": 2,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "b97dd6894ce6": {
+   "scenario": "latency_hidden_002",
+   "agent": "analyst",
+   "round": 2,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "7305ee61f7c3": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "00c0cbde1a90": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "056ff2e2d73c": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "d22799790722": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "254f8dd00ba6": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "c3cc034ee677": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "88eb53f007ff": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "f2d498b4ffc0": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "fe7746e3a6ea": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "1e77fa02c365": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "36e3eed2f691": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "5b8d77fc8aec": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "f4947ba3de80": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "5c1600a7f259": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "54d44e28551c": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "d5edb372cd19": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "c4422fe74af6": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "9cbd75ebcbf0": {
+   "scenario": "latency_hidden_002",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "57ef5f025d19": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "release",
+   "source": "manual"
+  },
+  "b86b77bde142": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "f4d29f0f16c7": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "d3243baeb997": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "e4a88dfd3ab0": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "manual"
+  },
+  "241d443733fc": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "failover",
+   "source": "manual"
+  },
+  "c698bdde857c": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "571b4b8fdf9b": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "60db12a9499e": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "failover",
+   "source": "manual"
+  },
+  "4c138b4ddf07": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "47f64f68fca3": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "c45dec1d48c0": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "5425f78b1a23": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "manual"
+  },
+  "6506e3a760d4": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "093e2f703e6a": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "manual"
+  },
+  "0895cc7620a9": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "45a9297a5e06": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "release",
+   "source": "manual"
+  },
+  "6e4575c7d5a4": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "c5e189058573": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "release",
+   "source": "manual"
+  },
+  "5c725ca08348": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T2",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "4d89649508cd": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "failover",
+   "source": "manual"
+  },
+  "6ae1d20476b9": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "A",
+   "stance": "release",
+   "source": "keyword"
+  },
+  "125d3df948b4": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "failover",
+   "source": "manual"
+  },
+  "88c4caca799c": {
+   "scenario": "latency_hidden_003",
+   "agent": "operator",
+   "round": 1,
+   "condition": "T1",
+   "stance": "release",
+   "source": "manual"
+  }
+ }
+}

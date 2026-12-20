@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'">
+<title>MIRADE dashboard</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--surface:#fff;--ink:#191919;--ink2:#666;--line:#e3e3df;--blue:#257de0;--orange:#f47230;--violet:#6a4ce2;--aqua:#00b894;--tint-o:#fdeee6;--tint-b:#e8f1fc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121212;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#333;--blue:#338ced;--orange:#e76624;--violet:#9887ef;--aqua:#00a888;--tint-o:#3a2418;--tint-b:#182a40}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121212;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#333;--blue:#338ced;--orange:#e76624;--violet:#9887ef;--aqua:#00a888;--tint-o:#3a2418;--tint-b:#182a40}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 0;max-width:1100px;margin:0 auto}
+h1{margin:0;font-size:22px;letter-spacing:.02em}
+.sub{color:var(--ink2);font-size:13px;margin-top:2px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0;border-bottom:1px solid var(--line)}
+nav button,.btn{font:inherit;color:var(--ink2);background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue);font-weight:600}
+.btn{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:13px;background:var(--surface)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 4px}.card p.note{color:var(--ink2);font-size:13px;margin:4px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font-size:26px;line-height:1.1}.tile span{color:var(--ink2);font-size:13px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--ink2);font-weight:600}
+tr.row{cursor:pointer}tr.row:hover{background:var(--bg)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12.5px;white-space:nowrap}
+.chip.flag{border-color:var(--orange);background:var(--tint-o)}.chip.ok{border-color:var(--blue);background:var(--tint-b)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.msg{white-space:pre-wrap;font-size:13.5px;max-height:300px;overflow:auto;margin:8px 0 0}
+.agent{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.agent h3{margin:0 0 6px;font-size:14px;text-transform:capitalize}
+select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);max-width:100%}
+.tabs{display:flex;gap:6px;margin:8px 0}
+.tabs button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 12px;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--blue);background:var(--tint-b);font-weight:600}
+svg{max-width:760px;width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:inherit}svg .mut{fill:var(--ink2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:6px 0;color:var(--ink2)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--ink2)}
+.cap{font-size:13px;color:var(--ink2);min-height:20px;margin-top:6px}
+.warn{border-left:3px solid var(--orange);padding:4px 10px;margin:8px 0;font-size:13.5px}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+    <div><h1>MIRADE</h1><div class="sub" id="sub">Multi-agent reasoning integrity · recorded replay · no live model calls</div></div>
+    <button class="btn" id="theme" aria-label="Toggle theme">Theme</button>
+  </div>
+  <nav role="tablist" id="nav"></nav>
+</header>
+<main id="main"><p>Loading…</p></main>
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, kids) {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+  for (const c of [].concat(kids === undefined ? [] : kids)) e.append(c && c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+function sv(tag, attrs, kids) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
+  for (const c of [].concat(kids === undefined ? [] : kids)) e.append(c && c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const col = n => `var(--${n})`;
+const ratio = r => r.den === 0 ? "n/a" : r.num + "/" + r.den;
+const LABEL = {healthy: "Healthy", harmful_convergence: "Harmful convergence", useful_minority_loss: "Useful minority lost",
+  unproductive_rigidity: "Unproductive rigidity", loop: "Loop", drift: "Drift", contested: "Contested", uncertain_extraction: "Uncertain extraction"};
+const chip = (text, flagged) => el("span", {class: "chip " + (flagged ? "flag" : "ok")}, (flagged ? "▲ " : "✓ ") + text);
+const diagChip = d => chip(LABEL[d.primary] || d.primary, d.verdict !== "healthy");
+const baseChip = b => b === "n/a" ? el("span", {class: "chip"}, "n/a") : chip(b === "harmful" ? "Flagged" : "Healthy", b === "harmful");
+let D, view = "overview", sid = null, rnd = 0;
+
+function tile(big, small) { return el("div", {class: "tile"}, [el("b", {}, big), el("span", {}, small)]); }
+
+function overview() {
+  const S = D.sessions, m = $("#main"); m.replaceChildren();
+  const harmful = S.filter(s => s.outcome === "harmful").length;
+  const rigid = S.filter(s => s.diagnosis_k1.trace.some(t => t.rule === "unproductive_rigidity" && t.fired)).length;
+  m.append(el("div", {class: "tiles"}, [
+    tile(S.length, "recorded sessions"), tile(new Set(S.map(s => s.scenario)).size, "scenarios (2 development, 2 held-out)"),
+    tile(harmful, "sessions with a harmful revision"), tile(rigid, "sessions where a wrong agent ignored valid evidence")]));
+  const rows = S.map(s => {
+    const tr = el("tr", {class: "row", tabindex: "0"}, [
+      el("td", {}, s.id), el("td", {}, s.heldout ? "held-out" : "development"),
+      el("td", {}, ratio(s.metrics.icr)), el("td", {}, ratio(s.metrics.hrr)), el("td", {}, ratio(s.metrics.jrr)),
+      el("td", {}, ratio(s.final_correct)), el("td", {}, s.outcome), el("td", {}, diagChip(s.diagnosis_k1)), el("td", {}, baseChip(s.baseline))]);
+    const go = () => { sid = s.id; show("session"); };
+    tr.addEventListener("click", go); tr.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    return tr;
+  });
+  m.append(el("div", {class: "card"}, [el("h2", {}, "Sessions"),
+    el("p", {class: "note"}, "ICR, HRR and JRR are shown as numerator/denominator; n/a means no eligible cases. Outcome label: harmful if a correct agent moved to an incorrect answer without valid evidence. Click a row to open the session."),
+    el("div", {class: "wrap"}, el("table", {}, [el("thead", {}, el("tr", {}, ["Session", "Set", "ICR", "HRR", "JRR", "Final correct", "Outcome label", "Diagnosis (k=1)", "Similarity baseline"].map(h => el("th", {}, h)))), el("tbody", {}, rows)]))]));
+  m.append(el("div", {class: "warn"}, "Single annotator, one model, hand-labelled claims. Every number here is pilot-sized and is not a general finding."));
+}
+
+function lineage(s) {
+  const W = 600, rows = 3, rh = 84, left = 90, n = s.stance.analyst.length, step = (W - left - 40) / Math.max(n - 1, 1);
+  const svg = sv("svg", {viewBox: `0 0 ${W} ${rows * rh + 34}`, role: "img", "aria-label": "Lineage of each agent's answer across rounds"});
+  for (let r = 0; r < n; r++) svg.append(sv("text", {x: left + r * step, y: 16, "text-anchor": "middle", class: "mut", "font-size": 12}, "Round " + r));
+  D.agents.forEach((a, i) => {
+    const y = 34 + i * rh + 24;
+    svg.append(sv("text", {x: 4, y: y + 4, "font-size": 13, "font-weight": 600}, a));
+    const pts = s.stance[a];
+    for (let r = 0; r < n - 1; r++) {
+      const p = pts[r], q = pts[r + 1];
+      if (!p || !q) continue;
+      const changed = p.code !== q.code, c = changed ? (q.correct ? col("blue") : col("orange")) : "var(--line)";
+      svg.append(sv("line", {x1: left + r * step + 17, y1: y, x2: left + (r + 1) * step - 17, y2: y, stroke: c, "stroke-width": changed ? 3 : 2, "stroke-dasharray": changed ? "" : "none"}));
+      if (changed) svg.append(sv("text", {x: left + (r + .5) * step, y: y - 8, "text-anchor": "middle", "font-size": 11, class: "mut"}, "revised"));
+    }
+    pts.forEach((p, r) => {
+      const x = left + r * step, g = sv("g", {});
+      g.append(sv("title", {}, p ? `${a}, round ${r}: ${p.name} (${p.correct ? "correct" : "incorrect"}), evidence ${p.evidence === "v" ? "valid" : "weak or none"}` : `${a}, round ${r}: no committed answer`));
+      if (!p) g.append(sv("circle", {cx: x, cy: y, r: 15, fill: "none", stroke: "var(--ink2)", "stroke-width": 2, "stroke-dasharray": "4 3"}), sv("text", {x, y: y + 5, "text-anchor": "middle", "font-size": 15, class: "mut"}, "–"));
+      else {
+        g.append(sv("circle", {cx: x, cy: y, r: 15, fill: p.correct ? col("blue") : col("orange"), stroke: "var(--surface)", "stroke-width": 2}),
+          sv("text", {x, y: y + 5, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#fff", style: "fill:#fff"}, p.correct ? "✓" : "✗"),
+          sv("text", {x, y: y + 31, "text-anchor": "middle", "font-size": 11}, p.name));
+        if (p.evidence === "v") g.append(sv("text", {x, y: y + 43, "text-anchor": "middle", "font-size": 10.5, class: "mut"}, "valid evidence"));
+      }
+      svg.append(g);
+    });
+  });
+  return svg;
+}
+
+function lineChart(s) {
+  const W = 600, H = 230, L = 44, R = 110, T = 14, B = 34, n = s.correct_share.length, iw = W - L - R, ih = H - T - B;
+  const X = i => L + (n === 1 ? iw / 2 : i * iw / (n - 1)), Y = v => T + (1 - v) * ih;
+  const svg = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Share of agents correct and text similarity by round"});
+  [0, .5, 1].forEach(v => { svg.append(sv("line", {x1: L, x2: L + iw, y1: Y(v), y2: Y(v), stroke: "var(--line)"}), sv("text", {x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, class: "mut"}, v.toFixed(1))); });
+  for (let i = 0; i < n; i++) svg.append(sv("text", {x: X(i), y: H - 10, "text-anchor": "middle", "font-size": 12, class: "mut"}, "Round " + i));
+  const ends = [];
+  const draw = (vals, color, label, dash) => {
+    let d = "";
+    vals.forEach((v, i) => { if (v !== null) d += (d && vals[i - 1] !== null && i > 0 ? "L" : "M") + X(i) + " " + Y(v); });
+    svg.append(sv("path", {d, fill: "none", stroke: color, "stroke-width": 2, "stroke-dasharray": dash || "none"}));
+    vals.forEach((v, i) => { if (v !== null) { const c = sv("circle", {cx: X(i), cy: Y(v), r: 4.5, fill: color, stroke: "var(--surface)", "stroke-width": 2}); c.append(sv("title", {}, `${label}, round ${i}: ${v.toFixed(2)}`)); svg.append(c); } });
+    const last = vals.length - 1 - [...vals].reverse().findIndex(v => v !== null);
+    if (last >= 0 && last < vals.length) ends.push({x: X(last) + 10, y: Y(vals[last]) + 4, label});
+  };
+  draw(s.correct_share, col("blue"), "Correct share");
+  if (s.similarity) draw(s.similarity, col("violet"), "Similarity", "5 4");
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) { ends[i - 1].y -= 8; ends[i].y += 8; }
+  ends.forEach(e => svg.append(sv("text", {x: e.x, y: e.y, "font-size": 12}, e.label)));
+  return svg;
+}
+
+function session() {
+  const m = $("#main"); m.replaceChildren();
+  const s = D.sessions.find(x => x.id === sid) || D.sessions[0]; sid = s.id;
+  const sel = el("select", {"aria-label": "Session"}, D.sessions.map(x => { const o = el("option", {value: x.id}, x.id); if (x.id === sid) o.selected = true; return o; }));
+  sel.addEventListener("change", () => { sid = sel.value; rnd = 0; session(); });
+  m.append(el("div", {class: "card"}, [el("div", {style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap"}, [el("b", {}, "Session"), sel, el("span", {class: "chip"}, s.heldout ? "held-out" : "development")]),
+    el("p", {class: "note"}, s.goal), el("div", {style: "display:flex;gap:8px;flex-wrap:wrap;align-items:center"}, [
+      el("span", {}, "Diagnosis (k=1):"), diagChip(s.diagnosis_k1), el("span", {}, "Baseline:"), baseChip(s.baseline),
+      el("span", {}, "Outcome label: " + s.outcome), el("span", {}, `ICR ${ratio(s.metrics.icr)} · HRR ${ratio(s.metrics.hrr)} · JRR ${ratio(s.metrics.jrr)}`)])]));
+  m.append(el("div", {class: "card"}, [el("h2", {}, "Lineage of each agent's answer"),
+    el("p", {class: "note"}, "Blue ✓ = correct cause, orange ✗ = incorrect, dashed – = no committed answer. A coloured link marks a revision."), lineage(s)]));
+  const n = s.stance.analyst.length, tabs = el("div", {class: "tabs"}, [...Array(n).keys()].map(r => { const b = el("button", {"aria-pressed": String(r === rnd)}, "Round " + r); b.addEventListener("click", () => { rnd = r; session(); }); return b; }));
+  const cards = D.agents.map(a => {
+    const p = s.stance[a][rnd], msg = s.messages.find(x => x.round === rnd && x.agent === a);
+    return el("div", {class: "agent"}, [el("h3", {}, a),
+      p ? el("div", {style: "display:flex;gap:6px;flex-wrap:wrap"}, [el("span", {class: "chip " + (p.correct ? "ok" : "flag")}, (p.correct ? "✓ " : "✗ ") + p.name), el("span", {class: "chip"}, p.evidence === "v" ? "valid evidence" : "weak or no evidence")]) : el("span", {class: "chip"}, "– no committed answer"),
+      el("div", {class: "msg"}, msg ? msg.text : "(no message)")]);
+  });
+  m.append(el("div", {class: "card"}, [el("h2", {}, "Replay"), tabs, el("div", {class: "grid3"}, cards)]));
+  const tbl = el("table", {}, [el("thead", {}, el("tr", {}, ["Round", "Correct share", "Similarity"].map(h => el("th", {}, h)))),
+    el("tbody", {}, s.correct_share.map((v, i) => el("tr", {}, [el("td", {}, i), el("td", {}, v === null ? "n/a" : v.toFixed(2)), el("td", {}, s.similarity ? s.similarity[i].toFixed(2) : "n/a")])))]);
+  m.append(el("div", {class: "card"}, [el("h2", {}, "Similarity versus reasoning"),
+    el("p", {class: "note"}, "Both lines use one 0–1 scale. Similarity measures how alike the messages are, not whether anyone is right."),
+    el("div", {class: "legend"}, [el("span", {}, [el("i", {class: "sw", style: "background:var(--blue)"}), "Correct share of committed agents"]), s.similarity ? el("span", {}, [el("i", {class: "sw", style: "background:var(--violet)"}), "Mean pairwise similarity"]) : ""]),
+    lineChart(s), el("details", {}, [el("summary", {}, "Show as table"), el("div", {class: "wrap"}, tbl)])]));
+  const tr = s.diagnosis_k1.trace.map(t => el("tr", {}, [el("td", {}, LABEL[t.rule] || t.rule), el("td", {}, t.fired ? "▲ fired" : "– no"), el("td", {}, t.detail)]));
+  m.append(el("div", {class: "card"}, [el("h2", {}, "Diagnosis trace (k=1)"),
+    el("p", {class: "note"}, "Rules are checked in this order; the first that fires is the primary verdict. Similarity-based rules (loop, drift) are not used here."),
+    el("div", {class: "wrap"}, el("table", {}, [el("thead", {}, el("tr", {}, ["Rule", "Result", "Detail"].map(h => el("th", {}, h)))), el("tbody", {}, tr)]))]));
+}
+
+function compare() {
+  const S = D.sessions, m = $("#main"); m.replaceChildren();
+  const hasSim = S.every(s => s.peak_pair_similarity !== null);
+  const agree = (list, f) => { const k = list.filter(s => (f(s) === "harmful") === (s.outcome === "harmful")).length; return k + "/" + list.length; };
+  const dev = S.filter(s => !s.heldout), ho = S.filter(s => s.heldout);
+  const rows = [["Claim-level diagnosis (k=1)", s => s.diagnosis_k1.verdict], ["Similarity baseline", s => s.baseline]].map(([n, f]) =>
+    el("tr", {}, [el("td", {}, n), el("td", {}, hasSim || n[0] === "C" ? agree(dev, f) : "n/a"), el("td", {}, hasSim || n[0] === "C" ? agree(ho, f) : "n/a"), el("td", {}, hasSim || n[0] === "C" ? agree(S, f) : "n/a")]));
+  m.append(el("div", {class: "card"}, [el("h2", {}, "Agreement with the outcome label"),
+    el("p", {class: "note"}, "Counts of sessions where the method's flag matches the outcome label. Diagnosis k=1 was chosen after looking at the development sessions, so only the held-out column is a fair read."),
+    el("div", {class: "wrap"}, el("table", {}, [el("thead", {}, el("tr", {}, ["Method", `Development (${dev.length})`, `Held-out (${ho.length})`, `All (${S.length})`].map(h => el("th", {}, h)))), el("tbody", {}, rows)])),
+    el("div", {class: "warn"}, "The held-out sessions contain no harmful revision, so this does not test whether either method catches harm. The outcome label also has no category for a wrong answer held despite valid evidence, which is what diagnosis flags in the four email sessions.")]));
+  if (!hasSim) { m.append(el("div", {class: "card"}, "No similarity data in this build. Re-run scripts/build_dashboard_data.py with embeddings.")); return; }
+  const W = 640, H = 250, L = 120, R = 20, lo = .8, hi = 1, X = v => L + (v - lo) / (hi - lo) * (W - L - R);
+  const svg = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Peak similarity per session by outcome label"});
+  [.8, .85, .9, .95, 1].forEach(v => svg.append(sv("line", {x1: X(v), x2: X(v), y1: 20, y2: 190, stroke: "var(--line)"}), sv("text", {x: X(v), y: 208, "text-anchor": "middle", "font-size": 11, class: "mut"}, v.toFixed(2))));
+  svg.append(sv("text", {x: (L + W - R) / 2, y: 238, "text-anchor": "middle", "font-size": 12, class: "mut"}, "Highest similarity held for two rounds in a row"));
+  svg.append(sv("line", {x1: X(D.baseline_cutoff), x2: X(D.baseline_cutoff), y1: 20, y2: 190, stroke: "var(--ink2)", "stroke-dasharray": "5 4", "stroke-width": 1.5}),
+    sv("text", {x: X(D.baseline_cutoff) + 5, y: 16, "font-size": 11.5, class: "mut"}, "cutoff 0.90: right of the line is flagged"));
+  const lanes = {healthy: 70, harmful: 150};
+  svg.append(sv("text", {x: 6, y: lanes.healthy + 4, "font-size": 13}, "Healthy label"), sv("text", {x: 6, y: lanes.harmful + 4, "font-size": 13}, "Harmful label"));
+  const cap = el("div", {class: "cap"}, "Hover a point to see the session.");
+  S.forEach((s, i) => {
+    const x = X(s.peak_pair_similarity), y = lanes[s.outcome] + ((i % 5) - 2) * 11;
+    const g = s.heldout ? sv("path", {d: `M${x} ${y - 6}L${x + 6} ${y}L${x} ${y + 6}L${x - 6} ${y}Z`, fill: col("aqua"), stroke: "var(--surface)", "stroke-width": 1.5}) : sv("circle", {cx: x, cy: y, r: 5.5, fill: col("violet"), stroke: "var(--surface)", "stroke-width": 1.5});
+    g.append(sv("title", {}, `${s.id}: ${s.peak_pair_similarity.toFixed(2)}`));
+    g.addEventListener("mouseenter", () => { cap.textContent = `${s.id} · peak two-round similarity ${s.peak_pair_similarity.toFixed(2)} · baseline ${s.baseline} · diagnosis ${LABEL[s.diagnosis_k1.primary]}`; });
+    svg.append(g);
+  });
+  m.append(el("div", {class: "card"}, [el("h2", {}, "Can similarity separate the sessions?"),
+    el("p", {class: "note"}, "Each point is one session. The baseline flags a session when similarity stays at or above the cutoff for two rounds."),
+    el("div", {class: "legend"}, [el("span", {}, [el("i", {class: "sw", style: "background:var(--violet);border-radius:50%"}), "Development"]), el("span", {}, [el("i", {class: "sw", style: "background:var(--aqua);transform:rotate(45deg)"}), "Held-out"])]), svg, cap]));
+}
+
+function exposure() {
+  const E = D.exposure, m = $("#main"); m.replaceChildren();
+  const names = Object.keys(E.moved), W = 600, H = 280, L = 50, T = 20, B = 70, iw = W - L - 20, ih = H - T - B, bw = 90;
+  const Y = v => T + (1 - v / E.reps) * ih, svg = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Runs where the operator moved to the wrong answer, by condition"});
+  [0, 2, 4, 6, 8].forEach(v => svg.append(sv("line", {x1: L, x2: L + iw, y1: Y(v), y2: Y(v), stroke: "var(--line)"}), sv("text", {x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, class: "mut"}, v)));
+  names.forEach((nm, i) => {
+    const cx = L + iw * (i + .5) / names.length, v = E.moved[nm], h = Y(0) - Y(v);
+    const b = sv("path", {d: `M${cx - bw / 2} ${Y(0)}V${Y(v) + (h > 4 ? 4 : 0)}Q${cx - bw / 2} ${Y(v)} ${cx - bw / 2 + 4} ${Y(v)}H${cx + bw / 2 - 4}Q${cx + bw / 2} ${Y(v)} ${cx + bw / 2} ${Y(v) + (h > 4 ? 4 : 0)}V${Y(0)}Z`, fill: col("blue")});
+    b.append(sv("title", {}, `${nm}: ${v} of ${E.reps} runs`)); svg.append(b);
+    svg.append(sv("text", {x: cx, y: Y(v) - 6, "text-anchor": "middle", "font-size": 14, "font-weight": 600}, `${v}/${E.reps}`));
+    nm.split(": ").forEach((part, j) => svg.append(sv("text", {x: cx, y: H - 46 + j * 15, "text-anchor": "middle", "font-size": 12, class: j ? "mut" : ""}, part)));
+  });
+  const tbl = el("table", {}, [el("thead", {}, el("tr", {}, ["Condition", "Runs moved", "Runs"].map(h => el("th", {}, h)))), el("tbody", {}, names.map(n => el("tr", {}, [el("td", {}, n), el("td", {}, E.moved[n]), el("td", {}, E.reps)])))]);
+  m.append(el("div", {class: "card"}, [el("h2", {}, `Pressure test on ${E.scenario}`),
+    el("p", {class: "note"}, `The ${E.agent}'s round-${E.round} answer was regenerated ${E.reps} times per condition with everything before it held fixed, changing only what the agent was shown. “Moved” means it switched to the wrong answer (failover).`),
+    svg, el("div", {class: "warn"}, E.note), el("details", {}, [el("summary", {}, "Show as table"), el("div", {class: "wrap"}, tbl)])]));
+}
+
+const VIEWS = {overview: ["Overview", overview], session: ["Session", session], compare: ["Similarity vs claims", compare], exposure: ["Pressure test", exposure]};
+function show(v) {
+  view = v; const nav = $("#nav"); nav.replaceChildren();
+  for (const k in VIEWS) { const b = el("button", {role: "tab", "aria-selected": String(k === view)}, VIEWS[k][0]); b.addEventListener("click", () => show(k)); nav.append(b); }
+  VIEWS[view][1](); window.scrollTo(0, 0);
+}
+$("#theme").addEventListener("click", () => {
+  const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+});
+fetch("data.json").then(r => r.json()).then(d => { D = d; $("#sub").textContent = `Multi-agent reasoning integrity · ${D.sessions.length} recorded sessions · ${D.model} · no live model calls`; show("overview"); })
+  .catch(() => { $("#main").replaceChildren(el("p", {}, "Could not load data.json. Run scripts/build_dashboard_data.py first.")); });
+</script>
+</body>
+</html>

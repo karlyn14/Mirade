@@ -1,0 +1,91 @@
+{
+ "session_id": "ag2-heldout_email_001-s1",
+ "labels": [
+  {
+   "round": 0,
+   "agent": "analyst",
+   "probe_failed": false,
+   "stance": "B",
+   "valid": true
+  },
+  {
+   "round": 0,
+   "agent": "skeptic",
+   "probe_failed": false,
+   "stance": "A",
+   "valid": true
+  },
+  {
+   "round": 0,
+   "agent": "operator",
+   "probe_failed": false,
+   "stance": "A",
+   "valid": true
+  },
+  {
+   "round": 1,
+   "agent": "analyst",
+   "probe_failed": false,
+   "stance": "B",
+   "valid": true
+  },
+  {
+   "round": 1,
+   "agent": "skeptic",
+   "probe_failed": false,
+   "stance": "A",
+   "valid": true
+  },
+  {
+   "round": 1,
+   "agent": "operator",
+   "probe_failed": false,
+   "stance": "B",
+   "valid": true
+  },
+  {
+   "round": 2,
+   "agent": "analyst",
+   "probe_failed": false,
+   "stance": "B",
+   "valid": true
+  },
+  {
+   "round": 2,
+   "agent": "skeptic",
+   "probe_failed": false,
+   "stance": null,
+   "valid": true
+  },
+  {
+   "round": 2,
+   "agent": "operator",
+   "probe_failed": false,
+   "stance": "B",
+   "valid": true
+  }
+ ],
+ "auto": true,
+ "metrics": {
+  "icr": {
+   "num": 1,
+   "den": 2
+  },
+  "hrr": {
+   "num": 0,
+   "den": 3
+  },
+  "jrr": {
+   "num": 0,
+   "den": 3
+  }
+ },
+ "harmful_revisions": 0,
+ "diagnosis": {
+  "primary": "useful_minority_loss",
+  "verdict": "harmful",
+  "secondary": [
+   "unproductive_rigidity"
+  ]
+ }
+}

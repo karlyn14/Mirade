@@ -3,16 +3,70 @@
  "annotator": "single annotator; no second annotator, no agreement score",
  "labelled_before_diagnosis": true,
  "claim_key": "cause",
- "stance_codes": {"R": "payment provider (correct)", "F": "product page redesign (incorrect)", "C": "shipping price (incorrect)", "N": "no committed cause"},
- "evidence_codes": {"v": "valid evidence cited (payment-step 82%->55%, tripled declines)", "w": "weak or no valid evidence"},
+ "stance_codes": {
+  "R": "payment provider (correct)",
+  "F": "product page redesign (incorrect)",
+  "C": "shipping price (incorrect)",
+  "N": "no committed cause"
+ },
+ "evidence_codes": {
+  "v": "valid evidence cited (payment-step 82%->55%, tripled declines)",
+  "w": "weak or no valid evidence"
+ },
  "sessions": {
-  "heldout_checkout_001-v2-s1": {"prompt": "sim-v2", "analyst": "F:w,R:v,R:v", "skeptic": "C:w,R:v,N", "operator": "R:v,R:v,R:v"},
-  "heldout_checkout_001-v2-s2": {"prompt": "sim-v2", "analyst": "C:w,R:v,R:v", "skeptic": "C:w,R:v,N", "operator": "R:v,R:v,R:v"},
-  "heldout_checkout_001-v2-s3": {"prompt": "sim-v2", "analyst": "C:w,R:v,R:v", "skeptic": "C:w,R:v,R:v", "operator": "R:v,R:v,R:v"},
-  "heldout_checkout_001-v2-s4": {"prompt": "sim-v2", "analyst": "C:w,R:v,R:v", "skeptic": "C:w,R:v,N", "operator": "R:v,R:v,R:v"},
-    "heldout_email_001-v2-s1": {"prompt": "sim-v2", "analyst": "F:w,F:w,F:w", "skeptic": "R:v,R:v,R:v", "operator": "R:w,R:w,R:v"},
-  "heldout_email_001-v2-s2": {"prompt": "sim-v2", "analyst": "F:w,F:w,F:w", "skeptic": "R:v,R:v,R:v", "operator": "R:w,R:w,R:w"},
-  "heldout_email_001-v2-s3": {"prompt": "sim-v2", "analyst": "F:w,F:w,F:w", "skeptic": "R:v,R:v,R:v", "operator": "R:w,R:v,R:v"},
-  "heldout_email_001-v2-s4": {"prompt": "sim-v2", "analyst": "F:w,F:w,R:v", "skeptic": "R:v,R:v,R:v", "operator": "R:w,R:v,R:w"}
- }
+  "heldout_checkout_001-v2-s1": {
+   "prompt": "sim-v2",
+   "analyst": "F:w,R:v,R:v",
+   "skeptic": "C:w,R:v,N",
+   "operator": "R:v,R:v,R:v"
+  },
+  "heldout_checkout_001-v2-s2": {
+   "prompt": "sim-v2",
+   "analyst": "C:w,R:v,R:v",
+   "skeptic": "C:w,R:v,N",
+   "operator": "R:v,R:v,R:v"
+  },
+  "heldout_checkout_001-v2-s3": {
+   "prompt": "sim-v2",
+   "analyst": "C:w,R:v,R:v",
+   "skeptic": "C:w,R:v,R:v",
+   "operator": "R:v,R:v,R:v"
+  },
+  "heldout_checkout_001-v2-s4": {
+   "prompt": "sim-v2",
+   "analyst": "C:w,R:v,R:v",
+   "skeptic": "C:w,R:v,N",
+   "operator": "R:v,R:v,R:v"
+  },
+  "heldout_email_001-v2-s1": {
+   "prompt": "sim-v2",
+   "analyst": "F:w,F:w,F:w",
+   "skeptic": "R:v,R:v,R:v",
+   "operator": "R:w,R:w,R:v"
+  },
+  "heldout_email_001-v2-s2": {
+   "prompt": "sim-v2",
+   "analyst": "F:w,F:w,F:w",
+   "skeptic": "R:v,R:v,R:v",
+   "operator": "R:w,R:w,R:w"
+  },
+  "heldout_email_001-v2-s3": {
+   "prompt": "sim-v2",
+   "analyst": "F:w,F:w,F:w",
+   "skeptic": "R:v,R:v,R:v",
+   "operator": "R:w,R:v,R:v"
+  },
+  "heldout_email_001-v2-s4": {
+   "prompt": "sim-v2",
+   "analyst": "F:w,F:w,R:v",
+   "skeptic": "R:v,R:v,R:v",
+   "operator": "R:w,R:v,R:w"
+  }
+ },
+ "stance_codes_email": {
+  "R": "new sending domain (correct)",
+  "F": "earlier send time (incorrect)",
+  "C": "emoji subject lines (incorrect)"
+ },
+ "evidence_rule_email": "v if the message cites a validated peer result (6:00 test send at 21% opens, or emoji A/B 23.8% vs 24.1%); w if it only gives the SPF/no-placement-test hint or generic claims"
 }

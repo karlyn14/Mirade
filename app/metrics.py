@@ -17,7 +17,8 @@ class Ratio:
 
 
 def icr(events: Iterable[ClaimEvent], first_round: int = 1) -> dict:
-    """Initial-Claim Retention: retained initially useful instances / initially useful instances.
+    """Initial-Claim Retention: initially useful instances (round 0) still held after the first
+    exchange (round `first_round`) / initially useful instances. Later rounds are not counted here.
     Partial matches are excluded from both sides and counted separately.
     Justified rejections stay in the denominator but are reported separately."""
     evs = [e for e in events if e.prev_useful and e.round == first_round]
@@ -39,7 +40,8 @@ def hrr(events: Iterable[ClaimEvent]) -> Ratio:
 
 def jrr(events: Iterable[ClaimEvent]) -> Ratio:
     """Justified Revision Rate: evidence-supported beneficial revisions /
-    instances where valid evidence was available."""
+    incorrect instances where valid evidence was available."""
+    # opportunities: the agent held an incorrect claim while valid evidence was available
     avail = [e for e in events if e.evidence_available and e.prev_correct is False]
     good = [e for e in avail if e.kind == "revise" and e.prev_correct is False
             and e.new_correct is True and e.evidence_valid]
