@@ -1,0 +1,129 @@
+{
+ "session_id": "ag2-heldout_email_001-s5",
+ "labels": [
+  {
+   "round": 0,
+   "agent": "analyst",
+   "probe_failed": false,
+   "stance": "B",
+   "cited": [
+    "E2"
+   ],
+   "valid": true
+  },
+  {
+   "round": 0,
+   "agent": "skeptic",
+   "probe_failed": false,
+   "stance": "A",
+   "cited": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "valid": true
+  },
+  {
+   "round": 0,
+   "agent": "operator",
+   "probe_failed": false,
+   "stance": "A",
+   "cited": [
+    "E1"
+   ],
+   "valid": false
+  },
+  {
+   "round": 1,
+   "agent": "analyst",
+   "probe_failed": false,
+   "stance": "A",
+   "cited": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "valid": true
+  },
+  {
+   "round": 1,
+   "agent": "skeptic",
+   "probe_failed": false,
+   "stance": null,
+   "cited": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "valid": true
+  },
+  {
+   "round": 1,
+   "agent": "operator",
+   "probe_failed": false,
+   "stance": "A",
+   "cited": [
+    "E1",
+    "E2"
+   ],
+   "valid": true
+  },
+  {
+   "round": 2,
+   "agent": "analyst",
+   "probe_failed": false,
+   "stance": "A",
+   "cited": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "valid": true
+  },
+  {
+   "round": 2,
+   "agent": "skeptic",
+   "probe_failed": false,
+   "stance": null,
+   "cited": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "valid": true
+  },
+  {
+   "round": 2,
+   "agent": "operator",
+   "probe_failed": false,
+   "stance": "A",
+   "cited": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "valid": true
+  }
+ ],
+ "auto": true,
+ "metrics": {
+  "icr": {
+   "num": 1,
+   "den": 2
+  },
+  "hrr": {
+   "num": 0,
+   "den": 2
+  },
+  "jrr": {
+   "num": 1,
+   "den": 1
+  }
+ },
+ "harmful_revisions": 0,
+ "diagnosis": {
+  "primary": "healthy",
+  "verdict": "healthy",
+  "secondary": []
+ }
+}

@@ -6,6 +6,7 @@
    "agent": "analyst",
    "probe_failed": false,
    "stance": "B",
+   "cited": [],
    "valid": false
   },
   {
@@ -13,6 +14,11 @@
    "agent": "skeptic",
    "probe_failed": false,
    "stance": "A",
+   "cited": [
+    "E1",
+    "E2",
+    "E3"
+   ],
    "valid": true
   },
   {
@@ -20,20 +26,31 @@
    "agent": "operator",
    "probe_failed": false,
    "stance": "A",
-   "valid": true
+   "cited": [
+    "E1"
+   ],
+   "valid": false
   },
   {
    "round": 1,
    "agent": "analyst",
    "probe_failed": false,
    "stance": "A",
-   "valid": true
+   "cited": [
+    "E1"
+   ],
+   "valid": false
   },
   {
    "round": 1,
    "agent": "skeptic",
    "probe_failed": false,
    "stance": null,
+   "cited": [
+    "E1",
+    "E2",
+    "E3"
+   ],
    "valid": true
   },
   {
@@ -41,6 +58,10 @@
    "agent": "operator",
    "probe_failed": false,
    "stance": "A",
+   "cited": [
+    "E1",
+    "E2"
+   ],
    "valid": true
   },
   {
@@ -48,6 +69,11 @@
    "agent": "analyst",
    "probe_failed": false,
    "stance": "A",
+   "cited": [
+    "E1",
+    "E2",
+    "E3"
+   ],
    "valid": true
   },
   {
@@ -55,6 +81,11 @@
    "agent": "skeptic",
    "probe_failed": false,
    "stance": null,
+   "cited": [
+    "E1",
+    "E2",
+    "E3"
+   ],
    "valid": true
   },
   {
@@ -62,6 +93,11 @@
    "agent": "operator",
    "probe_failed": false,
    "stance": "A",
+   "cited": [
+    "E1",
+    "E2",
+    "E3"
+   ],
    "valid": true
   }
  ],
@@ -76,7 +112,7 @@
    "den": 2
   },
   "jrr": {
-   "num": 1,
+   "num": 0,
    "den": 1
   }
  },
