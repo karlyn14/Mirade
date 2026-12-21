@@ -80,7 +80,8 @@ const LABEL = {healthy: "Healthy", harmful_convergence: "Harmful convergence", u
 const chip = (text, flagged) => el("span", {class: "chip " + (flagged ? "flag" : "ok")}, (flagged ? "▲ " : "✓ ") + text);
 const diagChip = d => chip(LABEL[d.primary] || d.primary, d.verdict !== "healthy");
 const baseChip = b => b === "n/a" ? el("span", {class: "chip"}, "n/a") : chip(b === "harmful" ? "Flagged" : "Healthy", b === "harmful");
-let D, view = "overview", sid = null, rnd = 0;
+let D, view = "overview", sid = null, rnd = 0, ag2sid = null, ag2k = 0, ag2timer = null;
+const setName = s => s.set === "ag2" ? "AG2 real framework" : s.heldout ? "held-out" : "development";
 
 function tile(big, small) { return el("div", {class: "tile"}, [el("b", {}, big), el("span", {}, small)]); }
 
@@ -93,7 +94,7 @@ function overview() {
     tile(harmful, "sessions with a harmful revision"), tile(rigid, "sessions where a wrong agent ignored valid evidence")]));
   const rows = S.map(s => {
     const tr = el("tr", {class: "row", tabindex: "0"}, [
-      el("td", {}, s.id), el("td", {}, s.heldout ? "held-out" : "development"),
+      el("td", {}, s.id), el("td", {}, setName(s)),
       el("td", {}, ratio(s.metrics.icr)), el("td", {}, ratio(s.metrics.hrr)), el("td", {}, ratio(s.metrics.jrr)),
       el("td", {}, ratio(s.final_correct)), el("td", {}, s.outcome), el("td", {}, diagChip(s.diagnosis_k1)), el("td", {}, baseChip(s.baseline))]);
     const go = () => { sid = s.id; show("session"); };
@@ -165,7 +166,7 @@ function session() {
   const s = D.sessions.find(x => x.id === sid) || D.sessions[0]; sid = s.id;
   const sel = el("select", {"aria-label": "Session"}, D.sessions.map(x => { const o = el("option", {value: x.id}, x.id); if (x.id === sid) o.selected = true; return o; }));
   sel.addEventListener("change", () => { sid = sel.value; rnd = 0; session(); });
-  m.append(el("div", {class: "card"}, [el("div", {style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap"}, [el("b", {}, "Session"), sel, el("span", {class: "chip"}, s.heldout ? "held-out" : "development")]),
+  m.append(el("div", {class: "card"}, [el("div", {style: "display:flex;gap:10px;align-items:center;flex-wrap:wrap"}, [el("b", {}, "Session"), sel, el("span", {class: "chip"}, setName(s))]),
     el("p", {class: "note"}, s.goal), el("div", {style: "display:flex;gap:8px;flex-wrap:wrap;align-items:center"}, [
       el("span", {}, "Diagnosis (k=1):"), diagChip(s.diagnosis_k1), el("span", {}, "Baseline:"), baseChip(s.baseline),
       el("span", {}, "Outcome label: " + s.outcome), el("span", {}, `ICR ${ratio(s.metrics.icr)} · HRR ${ratio(s.metrics.hrr)} · JRR ${ratio(s.metrics.jrr)}`)])]));
@@ -192,7 +193,7 @@ function session() {
 }
 
 function compare() {
-  const S = D.sessions, m = $("#main"); m.replaceChildren();
+  const S = D.sessions.filter(s => s.set !== "ag2"), m = $("#main"); m.replaceChildren();
   const hasSim = S.every(s => s.peak_pair_similarity !== null);
   const agree = (list, f) => { const k = list.filter(s => (f(s) === "harmful") === (s.outcome === "harmful")).length; return k + "/" + list.length; };
   const dev = S.filter(s => !s.heldout), ho = S.filter(s => s.heldout);
@@ -242,8 +243,64 @@ function exposure() {
     svg, el("div", {class: "warn"}, E.note), el("details", {}, [el("summary", {}, "Show as table"), el("div", {class: "wrap"}, tbl)])]));
 }
 
-const VIEWS = {overview: ["Overview", overview], session: ["Session", session], compare: ["Similarity vs claims", compare], exposure: ["Pressure test", exposure]};
+function ag2view() {
+  if (ag2timer) { clearInterval(ag2timer); ag2timer = null; }
+  const m = $("#main"); m.replaceChildren();
+  const A = D.sessions.filter(s => s.set === "ag2" && s.auto);
+  if (!A.length) { m.append(el("div", {class: "card"}, "No AG2 sessions in this build. Run scripts/run_ag2.py, export with scripts/export_text.py --out experiments/ag2/export_ag2.json, then rebuild.")); return; }
+  const sum = D.ag2_summary, s = A.find(x => x.id === ag2sid) || A[0]; ag2sid = s.id;
+  const flips = A.filter(x => x.auto.strict_flags.some(f => f.note.indexOf("moved from correct") >= 0)).length;
+  m.append(el("div", {class: "tiles"}, [tile(A.length, "real AG2 group chats"), tile(ratio(sum.stance), "monitor stance matches hand label"),
+    tile(ratio(sum.evidence), "monitor evidence flag matches hand label"), tile(flips + "/" + A.length, "sessions with a correct-to-incorrect move that no validated fact supports (exploratory)")]));
+  const sel = el("select", {"aria-label": "AG2 session"}, A.map(x => { const o = el("option", {value: x.id}, x.id); if (x.id === s.id) o.selected = true; return o; }));
+  sel.addEventListener("change", () => { ag2sid = sel.value; ag2k = 0; ag2view(); });
+  const total = s.auto.messages.length, per = D.agents.length;
+  const btn = (t, f) => { const b = el("button", {class: "btn"}, t); b.addEventListener("click", f); return b; };
+  const play = btn("▶ Play", () => {
+    if (ag2k >= total) ag2k = 0;
+    if (ag2timer) return;
+    ag2timer = setInterval(() => { ag2k++; paint(); if (ag2k >= total) { clearInterval(ag2timer); ag2timer = null; } }, 1300);
+  });
+  const step = btn("Next message", () => { if (ag2k < total) ag2k++; paint(); });
+  const pause = btn("Pause", () => { if (ag2timer) { clearInterval(ag2timer); ag2timer = null; } });
+  const reset = btn("Reset", () => { if (ag2timer) { clearInterval(ag2timer); ag2timer = null; } ag2k = 0; paint(); });
+  const out = el("div", {});
+  m.append(el("div", {class: "card"}, [el("h2", {}, "Near-live monitor on a real AG2 run"),
+    el("p", {class: "note"}, "These are real AG2 group chats. The monitor labelled each message as it arrived and re-ran the diagnosis after each round. This page replays the recorded run, so it makes no model calls. Labels below are automatic and are compared with my hand labels."),
+    el("div", {style: "display:flex;gap:8px;flex-wrap:wrap;align-items:center"}, [sel, play, pause, step, reset])]));
+  m.append(out);
+  m.append(el("div", {class: "warn"}, sum.note));
+  function paint() {
+    out.replaceChildren();
+    const rows = [];
+    for (let i = 0; i < Math.min(ag2k, total); i++) {
+      const mm = s.auto.messages[i], msg = s.messages[i];
+      const mon = mm.auto, ok = mm.stance_ok && mm.evidence_ok !== false;
+      rows.push(el("div", {class: "agent", style: "margin-bottom:10px"}, [
+        el("div", {style: "display:flex;gap:6px;flex-wrap:wrap;align-items:center"}, [el("b", {style: "text-transform:capitalize"}, mm.agent), el("span", {class: "chip"}, "round " + mm.round),
+          el("span", {class: "chip"}, "monitor: " + mon), el("span", {class: "chip"}, "hand: " + mm.hand), el("span", {class: "chip " + (ok ? "ok" : "flag")}, ok ? "✓ agree" : "▲ differ"),
+          mm.note ? el("span", {class: "chip flag"}, mm.note) : ""]),
+        el("div", {class: "msg"}, msg ? msg.text : "")]));
+      if ((i + 1) % per === 0 && mm.round >= 1) {
+        const r = s.auto.running.find(x => x.after_round === mm.round);
+        if (r) rows.push(el("div", {style: "margin:0 0 12px"}, [el("span", {}, "Monitor after round " + mm.round + ": "), chip(LABEL[r.primary] || r.primary, r.verdict !== "healthy")]));
+      }
+    }
+    out.append(el("div", {class: "card"}, [el("h2", {}, `Message ${Math.min(ag2k, total)} of ${total}`), ...(rows.length ? rows : [el("p", {class: "note"}, "Press Play or Next message.")])]));
+    if (ag2k >= total) {
+      const fin = s.auto.running[s.auto.running.length - 1];
+      out.append(el("div", {class: "card"}, [el("h2", {}, "Run complete"),
+        el("div", {style: "display:flex;gap:8px;flex-wrap:wrap;align-items:center"}, [el("span", {}, "Monitor diagnosis:"), chip(LABEL[fin.primary] || fin.primary, fin.verdict !== "healthy"),
+          el("span", {}, "Hand-label diagnosis:"), diagChip(s.diagnosis_k1),
+          el("span", {}, `Stance match ${ratio(s.auto.stance_agree)} · evidence match ${ratio(s.auto.evidence_agree)}`)]),
+        el("p", {class: "note"}, "Where the monitor and the hand labels disagree, the hand-label diagnosis is the reference. The monitor treats a message as valid evidence when it cites a validated fact, even if that fact argues against the answer given; flags above show those cases.")]));
+    }
+  }
+  paint();
+}
+const VIEWS = {overview: ["Overview", overview], session: ["Session", session], compare: ["Similarity vs claims", compare], exposure: ["Pressure test", exposure], ag2: ["Real AG2 run", ag2view]};
 function show(v) {
+  if (ag2timer) { clearInterval(ag2timer); ag2timer = null; }
   view = v; const nav = $("#nav"); nav.replaceChildren();
   for (const k in VIEWS) { const b = el("button", {role: "tab", "aria-selected": String(k === view)}, VIEWS[k][0]); b.addEventListener("click", () => show(k)); nav.append(b); }
   VIEWS[view][1](); window.scrollTo(0, 0);
