@@ -17,13 +17,14 @@ class ProviderError(Exception):
 
 class OpenAICompat:
     def __init__(self, name: str, base_url: str = "", key_env: str = "", transport=None, timeout: float = 60.0,
-                 max_retries: int = 3, sleep=time.sleep):
+                 max_retries: int = 3, sleep=time.sleep, min_interval: float = 0.0):
         if name in PRESETS:
             base_url, key_env = base_url or PRESETS[name][0], key_env or PRESETS[name][1]
         self.name, self.base_url, self.key_env = name, base_url.rstrip("/"), key_env
         self._key = os.environ.get(key_env, "")
         self._client = httpx.Client(transport=transport, timeout=timeout)
         self.max_retries, self._sleep = max_retries, sleep
+        self.min_interval, self._last = min_interval, 0.0     # pacing: min seconds between live requests
 
     def __repr__(self) -> str:
         return f"OpenAICompat({self.name})"
@@ -35,6 +36,11 @@ class OpenAICompat:
     def complete(self, req: Request) -> dict:
         if not self._key:
             raise ProviderError(f"{self.key_env} is not set")
+        if self.min_interval > 0:
+            wait = self._last + self.min_interval - time.monotonic()
+            if wait > 0:
+                self._sleep(wait)
+            self._last = time.monotonic()
         body = {"model": req.model,
                 "messages": [{"role": r, "content": c} for r, c in req.messages]}
         for k, v in req.params:
