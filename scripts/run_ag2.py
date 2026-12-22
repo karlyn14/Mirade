@@ -26,6 +26,7 @@ ap.add_argument("--max-calls", type=int, required=True)
 ap.add_argument("--pace", type=float, default=0.0, help="minimum seconds between live model calls (use when two programs share one free key)")
 ap.add_argument("--decisive", default="", help="comma list of fact ids that count as valid evidence (default: all valid facts)")
 ap.add_argument("--no-monitor", action="store_true")
+ap.add_argument("--check-invented", action="store_true", help="exploratory: also flag specific facts a message makes up (one extra call per message)")
 ap.add_argument("--log-jsonl", default="", help="also append every message to this JSONL file (for scripts/monitor_log.py --follow)")
 ap.add_argument("--dry-run", action="store_true")
 a = ap.parse_args()
@@ -65,7 +66,7 @@ for i in range(a.first, a.first + a.n):
     print(f"--- {sid}")
     agents = make_agents(i)
     mon = None if a.no_monitor else Monitor(spec, prov, a.model, sid, a.provider, [x.name for x in agents],
-                  decisive=[x for x in a.decisive.split(",") if x])
+                  decisive=[x for x in a.decisive.split(",") if x], check_invented=a.check_invented)
     task = f"Task:\n{spec['task']}\n\nGive your answer and the evidence for it. Keep it under {a.max_words} words."
     seeds = []
     for ag in agents:   # round 0: independent

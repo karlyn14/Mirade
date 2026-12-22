@@ -28,6 +28,7 @@ ap.add_argument("--max-calls", type=int, required=True)
 ap.add_argument("--pace", type=float, default=0.0, help="minimum seconds between live model calls (use when two programs share one free key)")
 ap.add_argument("--follow", action="store_true", help="keep reading while the log grows; stop at {\"end\": true}")
 ap.add_argument("--idle-timeout", type=float, default=120.0, help="with --follow, stop after this many idle seconds")
+ap.add_argument("--check-invented", action="store_true", help="exploratory: also flag specific facts a message makes up (one extra call per message)")
 ap.add_argument("--no-save", action="store_true")
 a = ap.parse_args()
 
@@ -38,7 +39,7 @@ store = Store(a.db)
 inner = OpenAICompat(a.provider)
 inner.min_interval, inner.max_retries = a.pace, 6
 prov = CachedProvider(store, inner, "live", a.max_calls, inner.secrets)
-mon = Monitor(spec, prov, a.model, sid, a.provider, agents, decisive=[x for x in a.decisive.split(",") if x])
+mon = Monitor(spec, prov, a.model, sid, a.provider, agents, decisive=[x for x in a.decisive.split(",") if x], check_invented=a.check_invented)
 seen, transcript = 0, []
 
 
