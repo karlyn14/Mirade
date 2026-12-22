@@ -88,4 +88,24 @@ Read these honestly:
   in the checkout scenario the decisive fact E1 counts as valid. "Valid" means the message *cites* a validated fact, not that its conclusion follows.
 - **The probe over-cites.** The monitor's cited fact IDs are not themselves validated.
 - **AG2 differs from the simulator.** A real group chat shows every agent the full history; the simulator does not.
-- Pilot-sized.
+- Pilot-sized. Nothing here is a general finding.
+
+## Safety and privacy
+
+- Agent text is treated as untrusted data and wrapped in `<agent_message>` tags before it is shown to any model.
+- The API is read-only and sends a Content-Security-Policy header; the dashboard talks only to itself.
+- Keys are read from environment variables or a git-ignored `.env`, scrubbed before anything is stored, and `.env.example` stays empty.
+- `mirade.db`, `.env` and virtual environments are git-ignored. Before each commit run `git grep --cached -l "gsk_"`; it must print nothing.
+
+## Repository map
+
+| Path | What is in it |
+|---|---|
+| `app/` | pipeline: simulator, extraction, lineage, metrics, diagnosis, baseline, provider cache, AG2 bridge, monitor, API |
+| `benchmark/scenarios/` | 10 scenarios (5 development, 5 held-out) |
+| `benchmark/annotations/` | hand labels (pilot 1, pilot 2, held-out, AG2) and `RUBRIC.md` |
+| `experiments/` | stored runs, including the AG2 monitor output |
+| `docs/` | pilot and held-out result tables, held-out protocol |
+| `scripts/` | run, report, export and dashboard-build scripts |
+| `dashboard/` | welcome page and the offline dashboard (static files + `data.json`) |
+| `tests/` | 70 tests, all offline |
