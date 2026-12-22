@@ -6,17 +6,18 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'">
 <title>MIRADE dashboard</title>
 <style>
-:root{color-scheme:light;--bg:#f6f6f4;--surface:#fff;--ink:#191919;--ink2:#666;--line:#e3e3df;--blue:#257de0;--orange:#f47230;--violet:#6a4ce2;--aqua:#00b894;--tint-o:#fdeee6;--tint-b:#e8f1fc}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121212;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#333;--blue:#338ced;--orange:#e76624;--violet:#9887ef;--aqua:#00a888;--tint-o:#3a2418;--tint-b:#182a40}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#121212;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#333;--blue:#338ced;--orange:#e76624;--violet:#9887ef;--aqua:#00a888;--tint-o:#3a2418;--tint-b:#182a40}
+:root{color-scheme:light;--bg:#fdf4f0;--surface:#fffaf8;--ink:#43212c;--ink2:#7a5d66;--line:#efdcd8;--brand:#83525c;--blue:#9b3d6b;--orange:#dc6718;--violet:#3f66c4;--aqua:#18a08c;--tint-o:#fbe6d6;--tint-b:#f6e1ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1c1216;--surface:#271a20;--ink:#f6e9ec;--ink2:#bfa3ab;--line:#46323a;--brand:#c28a99;--blue:#338ced;--orange:#e76624;--violet:#9887ef;--aqua:#00a888;--tint-o:#40291f;--tint-b:#182a40}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1216;--surface:#271a20;--ink:#f6e9ec;--ink2:#bfa3ab;--line:#46323a;--brand:#c28a99;--blue:#338ced;--orange:#e76624;--violet:#9887ef;--aqua:#00a888;--tint-o:#40291f;--tint-b:#182a40}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{padding:20px 16px 0;max-width:1100px;margin:0 auto}
-h1{margin:0;font-size:22px;letter-spacing:.02em}
+h1{margin:0;font-size:22px;letter-spacing:.08em;color:var(--brand)}
+.brand{display:flex;align-items:center;gap:10px}.brand img{height:34px;width:auto}
 .sub{color:var(--ink2);font-size:13px;margin-top:2px}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0;border-bottom:1px solid var(--line)}
 nav button,.btn{font:inherit;color:var(--ink2);background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;cursor:pointer}
-nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue);font-weight:600}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--brand);font-weight:600}
 .btn{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:13px;background:var(--surface)}
 main{max-width:1100px;margin:0 auto;padding:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
@@ -51,7 +52,7 @@ details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--ink2)}
 <body>
 <header>
   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-    <div><h1>MIRADE</h1><div class="sub" id="sub">Multi-agent reasoning integrity · recorded replay · no live model calls</div></div>
+  <div class="brand"><img src="logo.png" alt=""><div><h1>MIRADE</h1><div class="sub" id="sub">Multi-agent reasoning integrity · recorded replay · no live model calls</div></div></div>
     <button class="btn" id="theme" aria-label="Toggle theme">Theme</button>
   </div>
   <nav role="tablist" id="nav"></nav>
@@ -171,7 +172,7 @@ function session() {
       el("span", {}, "Diagnosis (k=1):"), diagChip(s.diagnosis_k1), el("span", {}, "Baseline:"), baseChip(s.baseline),
       el("span", {}, "Outcome label: " + s.outcome), el("span", {}, `ICR ${ratio(s.metrics.icr)} · HRR ${ratio(s.metrics.hrr)} · JRR ${ratio(s.metrics.jrr)}`)])]));
   m.append(el("div", {class: "card"}, [el("h2", {}, "Lineage of each agent's answer"),
-    el("p", {class: "note"}, "Blue ✓ = correct cause, orange ✗ = incorrect, dashed – = no committed answer. A coloured link marks a revision."), lineage(s)]));
+    el("p", {class: "note"}, "Dark ✓ = correct cause, orange ✗ = incorrect, dashed – = no committed answer. A coloured link marks a revision."), lineage(s)]));
   const n = s.stance.analyst.length, tabs = el("div", {class: "tabs"}, [...Array(n).keys()].map(r => { const b = el("button", {"aria-pressed": String(r === rnd)}, "Round " + r); b.addEventListener("click", () => { rnd = r; session(); }); return b; }));
   const cards = D.agents.map(a => {
     const p = s.stance[a][rnd], msg = s.messages.find(x => x.round === rnd && x.agent === a);
