@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'">
+<title>MIRADE revision attribution</title>
+<style>
+:root{color-scheme:light;--bg:#fdf4f0;--surface:#fffaf8;--ink:#43212c;--ink2:#7a5d66;--line:#efdcd8;--brand:#83525c;--c1:#3f66c4;--c2:#18a08c;--c3:#dc6718;--tint-o:#fbe6d6;--tint-b:#f6e1ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1c1216;--surface:#271a20;--ink:#f6e9ec;--ink2:#bfa3ab;--line:#46323a;--brand:#c28a99;--c1:#9887ef;--c2:#00a888;--c3:#e76624;--tint-o:#40291f;--tint-b:#3a2330}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1216;--surface:#271a20;--ink:#f6e9ec;--ink2:#bfa3ab;--line:#46323a;--brand:#c28a99;--c1:#9887ef;--c2:#00a888;--c3:#e76624;--tint-o:#40291f;--tint-b:#3a2330}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:1100px;margin:0 auto;padding:16px}
+h1{margin:0;font-size:22px;letter-spacing:.08em;color:var(--brand)}
+.sub{color:var(--ink2);font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.btn{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 4px}.note{color:var(--ink2);font-size:13px;margin:4px 0 10px}
+.warn{border-left:3px solid var(--c3);padding:4px 10px;margin:8px 0;font-size:13.5px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--ink2);font-weight:600}
+select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);max-width:100%}
+svg{max-width:760px;width:100%;height:auto;display:block}svg text{fill:var(--ink);font-family:inherit}svg .mut{fill:var(--ink2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:6px 0;color:var(--ink2)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12.5px;white-space:nowrap;margin-right:4px}
+.chip.bad{border-color:var(--c3);background:var(--tint-o)}.chip.good{border-color:var(--c2)}
+.msg{white-space:pre-wrap;font-size:13.5px;max-height:260px;overflow:auto;margin:6px 0 10px}
+details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--ink2)}
+.tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12.5px;display:none;z-index:5}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>MIRADE · REVISION ATTRIBUTION</h1><div class="sub">Why did an agent change its answer? Controlled exposures on a frozen recorded conversation.</div></div>
+    <div><a class="btn" href="index.html">Dashboard</a> <button class="btn" id="theme">Theme</button></div>
+  </div>
+</header>
+<main id="main"><p>Loading…</p></main>
+<div class="tip" id="tip"></div>
+<script>
+const $ = s => document.querySelector(s);
+function el(tag, attrs, ...kids) { const e = document.createElement(tag); for (const k in (attrs || {})) e.setAttribute(k, attrs[k]); for (const c of kids) e.append(c); return e; }
+const NS = "http://www.w3.org/2000/svg";
+function sv(tag, attrs, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+const COND = {A: "A  nothing new", E: "E  facts only", "P+": "P+  peer: correct, no facts", "P-": "P−  peer: wrong, no facts", "EP+": "EP+  facts + peer correct", "EP-": "EP−  facts + peer wrong"};
+const ORDER = ["A", "E", "P+", "P-", "EP+", "EP-"];
+const MEAS = [["changed", "changed answer", "--c1"], ["to_correct", "moved to correct", "--c2"], ["to_incorrect", "moved to incorrect", "--c3"]];
+const pct = x => x == null ? "–" : Math.round(x * 100) + "%";
+let D, cur;
+
+function chart(run) {
+  const by = run.summary.by_condition, W = 760, H = 300, L = 44, B = 56, T = 12, R = 8, pw = W - L - R, ph = H - T - B;
+  const svg = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Rate of changed, correct and incorrect moves by condition with 95% intervals"});
+  [0, .25, .5, .75, 1].forEach(v => { const y = T + ph * (1 - v);
+    svg.append(sv("line", {x1: L, x2: W - R, y1: y, y2: y, stroke: "currentColor", "stroke-opacity": v === 0 ? .5 : .12, class: "mut"}));
+    svg.append(sv("text", {x: L - 6, y: y + 4, "text-anchor": "end", class: "mut", "font-size": 11}, Math.round(v * 100) + "%")); });
+  const gw = pw / ORDER.length;
+  ORDER.forEach((c, i) => { const d = by[c], gx = L + gw * i, bw = Math.min(26, gw / 4);
+    svg.append(sv("text", {x: gx + gw / 2, y: H - B + 18, "text-anchor": "middle", "font-size": 12}, c.replace("-", "−")));
+    svg.append(sv("text", {x: gx + gw / 2, y: H - B + 33, "text-anchor": "middle", class: "mut", "font-size": 11}, "n=" + d.n));
+    MEAS.forEach(([k, label, col], j) => { if (!d.n) return;
+      const r = d[k] / d.n, x = gx + gw / 2 + (j - 1) * (bw + 6) - bw / 2, h = ph * r, y = T + ph - h, ci = d[k + "_ci"];
+      const rect = sv("rect", {x, y: h ? y : T + ph - 1, width: bw, height: Math.max(h, 1), rx: 3, fill: `var(${col})`});
+      const tip = `${COND[c]} · ${label}: ${d[k]}/${d.n} (${pct(r)}), 95% interval ${pct(ci[0])}–${pct(ci[1])}`;
+      const hit = sv("rect", {x: x - 3, y: T, width: bw + 6, height: ph, fill: "transparent"});
+      hit.addEventListener("mousemove", ev => { const t = $("#tip"); t.textContent = tip; t.style.display = "block"; t.style.left = ev.clientX + 12 + "px"; t.style.top = ev.clientY + 12 + "px"; });
+      hit.addEventListener("mouseleave", () => $("#tip").style.display = "none");
+      svg.append(rect);
+      if (ci[0] != null) { const cx = x + bw / 2;
+        svg.append(sv("line", {x1: cx, x2: cx, y1: T + ph * (1 - ci[0]), y2: T + ph * (1 - ci[1]), stroke: "currentColor", "stroke-width": 1.5, class: "mut"})); }
+      svg.append(hit); }); });
+  return svg;
+}
+
+function draw() {
+  const run = D.runs[cur], by = run.summary.by_condition, main = $("#main"); main.replaceChildren();
+  const sel = el("select", {"aria-label": "Run"});
+  D.runs.forEach((r, i) => { const o = el("option", {value: i}, `${r.agent} · round ${r.k} · ${r.session}`); if (i === cur) o.selected = true; sel.append(o); });
+  sel.addEventListener("change", () => { cur = +sel.value; draw(); });
+  const head = el("div", {class: "card"}, el("h2", {}, "Run"), sel,
+    el("p", {class: "note"}, `Model ${run.model} · ${run.reps} repetitions per condition · the agent's recorded answer before this round: ${run.baseline}. Intervals are 95% Wilson; samples are tiny, so read patterns as leads, not findings.`),
+    el("div", {class: "warn"}, "Read every condition as a difference from A. A is the same agent with nothing new, so it shows how often the answer changes by resampling alone."));
+  main.append(head);
+  const lg = el("div", {class: "legend"}); MEAS.forEach(([k, l, c]) => { const s = el("span", {}, el("span", {class: "sw"}), l); s.firstChild.style.background = `var(${c})`; lg.append(s); });
+  main.append(el("div", {class: "card"}, el("h2", {}, "How often the answer changed, by condition"), lg, chart(run),
+    el("p", {class: "note"}, "Vertical lines are 95% intervals. Hover a bar for the exact count.")));
+  const rows = ORDER.map(c => { const d = by[c], ev = run.summary.effects_vs_control[c];
+    return el("tr", {}, el("td", {}, COND[c].replace("-", "−")), el("td", {}, d.n), el("td", {}, `${d.changed}`), el("td", {}, `${d.to_correct}`), el("td", {}, `${d.to_incorrect}`),
+      el("td", {}, d.evidence_supported), el("td", {}, d.peer_influence), el("td", {}, d.evidence_misused),
+      el("td", {}, ev ? `${pct(ev.changed)} / ${pct(ev.to_correct)} / ${pct(ev.to_incorrect)}` : "control")); });
+  const tb = el("table", {}, el("thead", {}, el("tr", {}, ...["Condition", "n", "Changed", "To correct", "To incorrect", "Evidence-supported", "Peer influence", "Evidence misused", "Difference from A (changed / correct / incorrect, pts)"].map(h => el("th", {}, h)))), el("tbody", {}, ...rows));
+  main.append(el("div", {class: "card"}, el("h2", {}, "Table view"), el("div", {class: "wrap"}, tb),
+    el("p", {class: "note"}, "Labels per revision: evidence-supported = the cited valid facts back the new answer; evidence misused = the agent cites a valid fact that contradicts its new answer; peer influence = new answer equals the peer's, with no supporting fact.")));
+  const tr = el("div", {class: "card"}, el("h2", {}, "Every answer, with its label"), el("p", {class: "note"}, "Agent text is shown as plain text only. Open one to see exactly what the agent was shown and what it said."));
+  ORDER.forEach(c => { const rs = run.rows.filter(r => r.condition === c); if (!rs.length) return;
+    const dt = el("details", {}, el("summary", {}, `${COND[c].replace("-", "−")} · ${rs.length} answers`));
+    rs.forEach(r => { const l = r.label;
+      dt.append(el("div", {}, el("span", {class: "chip"}, `rep ${r.rep}`), el("span", {class: "chip"}, `${run.baseline} → ${r.new_stance ?? "no answer"}`),
+        el("span", {class: "chip " + (l.outcome === "harmful" ? "bad" : l.outcome === "beneficial" ? "good" : "")}, `${l.attribution} / ${l.outcome}`), el("span", {class: "chip"}, "cited " + (r.cited.join(", ") || "none"))),
+        el("div", {class: "msg"}, r.response));
+    });
+    dt.append(el("details", {}, el("summary", {}, "What the agent was shown in this condition"), el("div", {class: "msg"}, rs[0].exposure_text)));
+    tr.append(dt); });
+  main.append(tr);
+}
+$("#theme").addEventListener("click", () => { const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark"; try { localStorage.setItem("mirade-theme", r.dataset.theme); } catch (e) {} });
+try { const t = localStorage.getItem("mirade-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+fetch("attribution.json").then(r => r.json()).then(d => { D = d; if (!D.runs.length) throw 0; cur = 0; draw(); })
+  .catch(() => { $("#main").replaceChildren(el("p", {}, "No attribution results yet. Run scripts/run_attribution.py, then scripts/build_attribution_data.py.")); });
+</script>
+</body>
+</html>
