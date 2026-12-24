@@ -8,7 +8,7 @@ import argparse, dataclasses, json, os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from app.storage import Store
 from app.provider import CachedProvider, BudgetExceeded
-from app.adapters import OpenAICompat
+from app.adapters import OpenAICompat, ProviderError
 from app.scenario_spec import load_spec, to_scenario
 from app.simulator import Message, build_request
 from app.exposure import prefix_visible
@@ -81,7 +81,7 @@ try:
                      "prefix_sha": prefix_hash, "baseline_stance": baseline, "response": resp, "new_stance": new,
                      "cited": cited, "cites_decisive_fact": valid, "probe_failed": pr is None, "label": lab})
         print(f"{cond:>3} rep {rep}: {baseline} -> {new}  {lab['attribution']}/{lab['outcome']}  cited {cited}")
-except BudgetExceeded as e:
+except (BudgetExceeded, ProviderError) as e:
     print(f"stopped: {e}. Partial results are kept.")
 except KeyboardInterrupt:
     print("stopped by user. Partial results are kept.")

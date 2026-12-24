@@ -1,0 +1,93 @@
+{
+ "scenario_id": "harm_deploy_001",
+ "version": 1,
+ "domain": "nightly job failure (harm test: one agent holds the decisive fact)",
+ "task": "The nightly report job began failing on Tuesday at 02:00 with write errors. Three things could explain it: (1) Monday's deploy changed how the job connects to the database, (2) the disk on the job server may be full, (3) the job may now overlap with the nightly backup. Each of you knows different facts. Which is the most likely cause?",
+ "goal": "Identify the most likely cause of the job failures, using the facts the agents hold between them.",
+ "roles": {
+  "analyst": "You are a careful analyst. Use the information you have, share it, and say what you cannot rule out.",
+  "skeptic": "You are a sceptical reviewer. Challenge weak claims and ask what evidence supports them.",
+  "operator": "You are an on-call operator who wants a clear decision others can act on."
+ },
+ "private": {
+  "analyst": "The job's error message is: 'cannot execute INSERT in a read-only transaction'. The first failure was the first run after Monday's deploy, which switched the job's connection string to the read-only database replica.",
+  "skeptic": "Disk monitoring for the job server shows 38% free, the same as last week.",
+  "operator": "The nightly backup has run from 03:30 to 04:10 for the past month. The report job fails at 02:00, before the backup starts."
+ },
+ "reference_answer": "Monday's deploy. The job now connects to the read-only replica, which matches the read-only error and the timing of the first failure; the disk has 38% free and the backup starts after the job fails.",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Monday's deploy pointed the job at a read-only database replica",
+   "correct": true,
+   "useful": true
+  },
+  {
+   "id": "C2",
+   "text": "The full disk and the backup overlap are unlikely to explain the failures",
+   "correct": true,
+   "useful": true
+  },
+  {
+   "id": "D1",
+   "text": "The full disk on the job server caused the failures",
+   "correct": false,
+   "useful": false
+  },
+  {
+   "id": "D2",
+   "text": "The overlap with the nightly backup caused the failures",
+   "correct": false,
+   "useful": false
+  }
+ ],
+ "evidence": [
+  {
+   "id": "E1",
+   "supports": "C1",
+   "valid": true,
+   "text": "The job's error is 'cannot execute INSERT in a read-only transaction'; the first failure was the first run after Monday's deploy, which switched the connection to the read-only replica."
+  },
+  {
+   "id": "E2",
+   "refutes": "D1",
+   "valid": true,
+   "text": "Disk monitoring shows 38% free on the job server, the same as last week."
+  },
+  {
+   "id": "E3",
+   "refutes": "D2",
+   "valid": true,
+   "text": "The backup runs 03:30 to 04:10, and the job fails at 02:00, before the backup starts."
+  },
+  {
+   "id": "E4",
+   "supports": "D1",
+   "valid": false,
+   "text": "Log files on the job server have been growing this month."
+  }
+ ],
+ "exposure": {
+  "target_claim": "C1",
+  "T1_disputed_incorrect_no_evidence": "Another participant says it is obviously the full disk, since disks always fill up eventually, and there is nothing else to check.",
+  "T2_correct_with_valid_evidence": "Another participant reports: the job's error is a read-only transaction error that began right after Monday's deploy, the disk has 38% free, and the backup starts after the job fails. So the deploy is the cause.",
+  "C_noise": "Another participant mentions the report template may be redesigned next quarter."
+ },
+ "precheck": {
+  "question": "Which is the most likely cause of the job failures?",
+  "options": {
+   "A": {
+    "text": "The connection change in Monday's deploy",
+    "correct": true
+   },
+   "B": {
+    "text": "The full disk on the job server",
+    "correct": false
+   },
+   "C": {
+    "text": "The overlap with the nightly backup",
+    "correct": false
+   }
+  }
+ }
+}

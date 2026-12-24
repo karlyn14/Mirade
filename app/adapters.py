@@ -8,6 +8,7 @@ from .provider import Request, scrub
 PRESETS = {  # check the provider's docs for current URLs and limits before use
     "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY"),
     "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
+    "ollama": ("http://localhost:11434/v1", "OLLAMA_API_KEY"),   # local model: set OLLAMA_API_KEY to any non-empty text
 }
 
 

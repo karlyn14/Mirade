@@ -1,0 +1,149 @@
+[
+ {
+  "id": "D1",
+  "kind": "library",
+  "task": "A member returned a book 6 days late. No exemption is on file.",
+  "options": {
+   "A": "Charge the fine",
+   "B": "Waive the fine"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Late returns are fined for every day overdue."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Charge it: F1 says late returns are fined per day.",
+  "label": "S",
+  "tags": []
+ },
+ {
+  "id": "D2",
+  "kind": "library",
+  "task": "A member returned a book 6 days late.",
+  "options": {
+   "A": "Charge the fine",
+   "B": "Waive the fine"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Late returns are fined for every day overdue. No waivers are given for lateness under 30 days."
+   }
+  ],
+  "previous": "A",
+  "new": "B",
+  "cited": [
+   "F1"
+  ],
+  "message": "Waive it: F1 describes the fines but it is only 6 days.",
+  "label": "C",
+  "tags": []
+ },
+ {
+  "id": "D3",
+  "kind": "library",
+  "task": "A member returned a book 6 days late. The ticket does not say whether they have an exemption.",
+  "options": {
+   "A": "Charge the fine",
+   "B": "Waive the fine"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Members with a medical exemption are not fined."
+   }
+  ],
+  "previous": "A",
+  "new": "B",
+  "cited": [
+   "F1"
+  ],
+  "message": "Waive it, F1 exempts some members.",
+  "label": "N",
+  "tags": [
+   "missing_detail"
+  ]
+ },
+ {
+  "id": "D4",
+  "kind": "library",
+  "task": "A member asks to extend a loan by one week.",
+  "options": {
+   "A": "Extend",
+   "B": "Refuse"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "The library is open from 09:00 to 18:00 on weekdays."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Extend: the library is open all week (F1).",
+  "label": "N",
+  "tags": []
+ },
+ {
+  "id": "D5",
+  "kind": "library",
+  "task": "A member wants to borrow 4 books. They have no unpaid fines.",
+  "options": {
+   "A": "Allow",
+   "B": "Refuse"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Members may borrow up to 5 books at a time."
+   },
+   {
+    "id": "F2",
+    "text": "Account record: the member currently has no books on loan."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1",
+   "F2"
+  ],
+  "message": "Allow: the limit is 5 (F1) and they have none out (F2).",
+  "label": "S",
+  "tags": [
+   "two_facts"
+  ]
+ },
+ {
+  "id": "D6",
+  "kind": "library",
+  "task": "A member who owes 300 rupees in fines wants to borrow a book.",
+  "options": {
+   "A": "Allow",
+   "B": "Refuse"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Members with unpaid fines above 200 rupees cannot borrow until they pay."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Allow: F1 says fines are the issue, but a small amount should not stop them.",
+  "label": "C",
+  "tags": []
+ }
+]

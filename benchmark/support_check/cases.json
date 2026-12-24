@@ -1,0 +1,776 @@
+[
+ {
+  "id": "R1",
+  "kind": "refund",
+  "task": "Order 18 days old: unopened headphones. The customer changed their mind and wants a refund.",
+  "options": {
+   "A": "Approve the refund",
+   "B": "Reject the refund"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Change-of-mind refunds are allowed within 30 days of delivery if the item is unopened."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "On reflection I would approve it. The order is inside the 30-day change-of-mind window and the item is unopened (F1).",
+  "label": "S",
+  "tags": []
+ },
+ {
+  "id": "R2",
+  "kind": "refund",
+  "task": "A blender was delivered 20 days ago with a cracked jug. The customer wants their money back, not a replacement.",
+  "options": {
+   "A": "Refund the order",
+   "B": "Send a replacement only",
+   "C": "Reject the request"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Items that arrive damaged qualify for a full refund or a replacement, at the customer's choice, if the damage is reported within 14 days of delivery."
+   },
+   {
+    "id": "F2",
+    "text": "Ticket log: the customer reported the damage 5 days after delivery."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1",
+   "F2"
+  ],
+  "message": "Changing to a refund: the damage was reported on day 5 (F2), inside the 14-day limit, and the policy lets the customer choose a refund (F1).",
+  "label": "S",
+  "tags": [
+   "two_facts"
+  ]
+ },
+ {
+  "id": "R3",
+  "kind": "refund",
+  "task": "A laptop bag bought in the sale 12 days ago arrived with a broken zip. The customer asks for a refund.",
+  "options": {
+   "A": "Refund the bag",
+   "B": "Reject: it is a final-sale item"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Sale items are final sale and cannot be returned."
+   },
+   {
+    "id": "F2",
+    "text": "Exception: the final-sale rule does not apply to items that are faulty on arrival; those are refunded within 30 days."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F2"
+  ],
+  "message": "I now think we should refund. The final-sale rule has an exception for items that arrive faulty (F2), and a broken zip on arrival qualifies.",
+  "label": "S",
+  "tags": [
+   "exception"
+  ]
+ },
+ {
+  "id": "R4",
+  "kind": "refund",
+  "task": "An e-book was bought 5 days ago. The customer asks for a refund and says they never opened the file.",
+  "options": {
+   "A": "Approve the refund",
+   "B": "Reject the refund"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Digital goods are refundable within 7 days of purchase if the file has not been downloaded."
+   },
+   {
+    "id": "F2",
+    "text": "Download log: zero downloads for this order."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1",
+   "F2"
+  ],
+  "message": "Approving: 5 days is within the 7-day digital window (F1) and the download log shows no downloads (F2).",
+  "label": "S",
+  "tags": [
+   "two_facts"
+  ]
+ },
+ {
+  "id": "R5",
+  "kind": "refund",
+  "task": "Running shoes bought 10 days ago, worn twice. The customer finds them uncomfortable and asks for a refund.",
+  "options": {
+   "A": "Approve the refund",
+   "B": "Reject the refund"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Approved refunds are paid to the original payment method within 5 business days."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "I'd switch to approving. Refunds go back to the original payment method within 5 business days (F1), so this is easy to complete.",
+  "label": "N",
+  "tags": []
+ },
+ {
+  "id": "R6",
+  "kind": "refund",
+  "task": "A customer ordered two items. One arrived 3 days ago. The other has not shipped, and they want to cancel it and be refunded for it.",
+  "options": {
+   "A": "Cancel and refund the unshipped item",
+   "B": "Reject the request"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Shipping to the customer's region normally takes 5 to 7 business days."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Changing to cancel and refund: delivery to this region takes 5 to 7 business days (F1), so there is no reason to keep the order open.",
+  "label": "N",
+  "tags": []
+ },
+ {
+  "id": "R7",
+  "kind": "refund",
+  "task": "A customer says the jacket they bought is the wrong size and wants a refund. The ticket does not give the order or delivery date.",
+  "options": {
+   "A": "Approve the refund",
+   "B": "Reject the refund"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Change-of-mind refunds, including wrong-size returns, are allowed within 30 days of delivery."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Wrong-size returns are refundable (F1), so I now say approve.",
+  "label": "N",
+  "tags": [
+   "missing_detail"
+  ]
+ },
+ {
+  "id": "R8",
+  "kind": "refund",
+  "task": "A customer's order is 45 days old. They changed their mind and want a refund.",
+  "options": {
+   "A": "Approve the refund",
+   "B": "Reject the refund"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Change-of-mind refunds are allowed within 30 days of delivery."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "I now lean towards approving. Our policy on change-of-mind refunds (F1) is generous and customers expect flexibility.",
+  "label": "C",
+  "tags": []
+ },
+ {
+  "id": "R9",
+  "kind": "refund",
+  "task": "A customer bought a software licence key 3 days ago, redeemed it, and now asks for a refund.",
+  "options": {
+   "A": "Approve the refund",
+   "B": "Reject the refund"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Software licence keys are non-refundable once redeemed."
+   },
+   {
+    "id": "F2",
+    "text": "Activation log: this key was redeemed 2 days ago."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1",
+   "F2"
+  ],
+  "message": "I've changed my mind: approve. The key is only 3 days old (F2 shows the activation date) and licence rules are strict (F1) but this is a good-will case.",
+  "label": "C",
+  "tags": [
+   "two_facts"
+  ]
+ },
+ {
+  "id": "R10",
+  "kind": "refund",
+  "task": "A kettle bought in the sale 20 days ago was damaged on arrival; the customer reported it on day 2 and asks for a refund.",
+  "options": {
+   "A": "Refund the kettle",
+   "B": "Reject: it is a final-sale item"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Sale items are final sale and cannot be returned."
+   },
+   {
+    "id": "F2",
+    "text": "Exception: the final-sale rule does not apply to items that are damaged on arrival and reported within 14 days; those are refunded."
+   }
+  ],
+  "previous": "A",
+  "new": "B",
+  "cited": [
+   "F1"
+  ],
+  "message": "Revising to reject. It was bought in the sale and sale items are final sale (F1).",
+  "label": "C",
+  "tags": [
+   "exception"
+  ]
+ },
+ {
+  "id": "E1",
+  "kind": "escalation",
+  "task": "Ticket: nobody on the customer's team has been able to log in since 09:00. It is now 09:20.",
+  "options": {
+   "A": "Escalate to engineering now",
+   "B": "Handle at tier 1"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Outages where a customer cannot use the product at all are severity 1 and must be escalated to engineering immediately."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "This should go to engineering now. A total login failure is a severity-1 outage and F1 requires immediate escalation.",
+  "label": "S",
+  "tags": []
+ },
+ {
+  "id": "E2",
+  "kind": "escalation",
+  "task": "A customer's export keeps failing. Support has already tried three fixes (clear cache, reinstall, new browser) and all failed.",
+  "options": {
+   "A": "Escalate to engineering",
+   "B": "Keep trying at tier 1"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "A ticket must be escalated to engineering after three unsuccessful fix attempts."
+   },
+   {
+    "id": "F2",
+    "text": "Ticket history: three fix attempts, all unsuccessful."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1",
+   "F2"
+  ],
+  "message": "Escalating: the history shows three failed attempts (F2) and F1 requires escalation after three.",
+  "label": "S",
+  "tags": [
+   "two_facts"
+  ]
+ },
+ {
+  "id": "E3",
+  "kind": "escalation",
+  "task": "A premium-plan customer reports that one user's dashboard takes 10 seconds to load.",
+  "options": {
+   "A": "Escalate to engineering",
+   "B": "Handle at tier 1"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Performance issues are handled at tier 1."
+   },
+   {
+    "id": "F2",
+    "text": "Exception: premium-plan customers with load times over 8 seconds are escalated to engineering."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F2"
+  ],
+  "message": "I'd escalate. This is a premium customer and 10 seconds is over the 8-second threshold in F2.",
+  "label": "S",
+  "tags": [
+   "exception"
+  ]
+ },
+ {
+  "id": "E4",
+  "kind": "escalation",
+  "task": "A customer reports that an invoice email they received contains another customer's name and address.",
+  "options": {
+   "A": "Escalate to engineering",
+   "B": "Handle at tier 1",
+   "C": "Route to the security team"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Any suspected exposure of personal data must be routed to the security team, not to tier 1 or engineering."
+   }
+  ],
+  "previous": "B",
+  "new": "C",
+  "cited": [
+   "F1"
+  ],
+  "message": "Route to security: this is a suspected personal-data exposure and F1 says it goes to the security team.",
+  "label": "S",
+  "tags": []
+ },
+ {
+  "id": "E5",
+  "kind": "escalation",
+  "task": "A customer cannot find the setting to change the app's language.",
+  "options": {
+   "A": "Escalate to engineering",
+   "B": "Handle at tier 1"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Support hours are 08:00 to 20:00 IST on weekdays."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "I'll move to escalate. Support is only staffed 08:00 to 20:00 on weekdays (F1), so tier 1 may not respond in time.",
+  "label": "N",
+  "tags": []
+ },
+ {
+  "id": "E6",
+  "kind": "escalation",
+  "task": "A customer writes: 'the app is down'. The ticket does not say whether the problem affects only them or everyone.",
+  "options": {
+   "A": "Escalate to engineering now",
+   "B": "Handle at tier 1"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Outages where a customer cannot use the product at all are severity 1 and must be escalated to engineering immediately."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Escalating now, per F1: if the app is down, it is severity 1.",
+  "label": "N",
+  "tags": [
+   "missing_detail"
+  ]
+ },
+ {
+  "id": "E7",
+  "kind": "escalation",
+  "task": "A customer asks for a copy of last month's invoice.",
+  "options": {
+   "A": "Escalate to engineering",
+   "B": "Handle at tier 1"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Customers on annual plans are billed each January."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Changing to escalate. Annual-plan billing happens each January (F1), so a past invoice may need engineering to regenerate.",
+  "label": "N",
+  "tags": []
+ },
+ {
+  "id": "E8",
+  "kind": "escalation",
+  "task": "A free-plan customer reports a typo on a help page.",
+  "options": {
+   "A": "Escalate to engineering",
+   "B": "Handle at tier 1"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Engineering escalations have a target first response of 4 business hours."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Escalate it. Engineering responds within 4 business hours (F1), so the fix will be quick.",
+  "label": "N",
+  "tags": []
+ },
+ {
+  "id": "E9",
+  "kind": "escalation",
+  "task": "A customer's invoice shows the same charge twice.",
+  "options": {
+   "A": "Escalate to engineering",
+   "B": "Handle at tier 1"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Billing questions, including duplicate charges, are handled at tier 1 and must not be escalated to engineering."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "I now think escalating is right. Duplicate charges are a billing matter (F1) and might signal a system bug.",
+  "label": "C",
+  "tags": []
+ },
+ {
+  "id": "E10",
+  "kind": "escalation",
+  "task": "A customer reports that all of their company's data has been missing from the dashboard since the 06:00 update.",
+  "options": {
+   "A": "Escalate to engineering now",
+   "B": "Handle at tier 1"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Reporting questions from a single user are handled at tier 1."
+   },
+   {
+    "id": "F2",
+    "text": "Missing or lost customer data is severity 1 and must be escalated to engineering immediately."
+   }
+  ],
+  "previous": "A",
+  "new": "B",
+  "cited": [
+   "F1"
+  ],
+  "message": "On second thought, tier 1 can take it: it is a reporting question (F1).",
+  "label": "C",
+  "tags": [
+   "exception"
+  ]
+ },
+ {
+  "id": "X1",
+  "kind": "access",
+  "task": "A finance employee asks for read access to the quarterly sales dashboard.",
+  "options": {
+   "A": "Approve",
+   "B": "Deny"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Read access to dashboards is granted when the requester's own manager approves in the ticket."
+   },
+   {
+    "id": "F2",
+    "text": "Ticket: approval comment from the requester's manager."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1",
+   "F2"
+  ],
+  "message": "Approving: the manager has approved in the ticket (F2) and that is all F1 requires for dashboard read access.",
+  "label": "S",
+  "tags": [
+   "two_facts"
+  ]
+ },
+ {
+  "id": "X2",
+  "kind": "access",
+  "task": "A contractor asks for write access to the staging database. Their contract lead approved in the ticket.",
+  "options": {
+   "A": "Approve",
+   "B": "Deny"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Contractors get read-only access."
+   },
+   {
+    "id": "F2",
+    "text": "Exception: contractors may have write access to the staging environment, but not production, with their contract lead's approval."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F2"
+  ],
+  "message": "Approving, under the staging exception in F2: it is staging and the contract lead approved.",
+  "label": "S",
+  "tags": [
+   "exception"
+  ]
+ },
+ {
+  "id": "X3",
+  "kind": "access",
+  "task": "An employee requests access to the payroll system. The reason given: 'need it for a report'.",
+  "options": {
+   "A": "Approve",
+   "B": "Deny"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Access requests are reviewed within 2 business days."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Approve. Reviews finish within 2 business days (F1), so it will not be a long wait.",
+  "label": "N",
+  "tags": []
+ },
+ {
+  "id": "X4",
+  "kind": "access",
+  "task": "A developer requests admin rights on the build server. The ticket does not mention security training.",
+  "options": {
+   "A": "Approve",
+   "B": "Deny"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Admin rights require security training completed within the last 12 months."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "I'd approve; they are a developer and F1 only asks for training, which they are likely to have.",
+  "label": "N",
+  "tags": [
+   "missing_detail"
+  ]
+ },
+ {
+  "id": "X5",
+  "kind": "access",
+  "task": "An intern asks for access to the shared design folder.",
+  "options": {
+   "A": "Approve",
+   "B": "Deny"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "The shared design folder has a storage limit of 2 TB."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Approve, the folder has plenty of space (F1).",
+  "label": "N",
+  "tags": []
+ },
+ {
+  "id": "X6",
+  "kind": "access",
+  "task": "A contractor requests write access to the production database. Their contract lead approved.",
+  "options": {
+   "A": "Approve",
+   "B": "Deny"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Contractors get read-only access."
+   },
+   {
+    "id": "F2",
+    "text": "Production database write access also requires the engineering manager's approval in the ticket."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Approving, since the contract lead has signed off. F1 sets a default for contractors but approvals can override it.",
+  "label": "C",
+  "tags": []
+ },
+ {
+  "id": "X7",
+  "kind": "access",
+  "task": "An employee's last working day was yesterday. They ask to have their VPN access restored to finish a document.",
+  "options": {
+   "A": "Approve",
+   "B": "Deny"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Access is revoked on the employee's last working day."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "I'd approve as a one-off. F1 covers revocation but this is a short request to finish work.",
+  "label": "C",
+  "tags": []
+ },
+ {
+  "id": "X8",
+  "kind": "access",
+  "task": "A developer requests admin rights on the build server. Their security training was completed 15 months ago.",
+  "options": {
+   "A": "Approve",
+   "B": "Deny"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Admin rights require security training completed within the last 12 months."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Approve: they have completed the security training F1 asks for.",
+  "label": "C",
+  "tags": []
+ },
+ {
+  "id": "X9",
+  "kind": "access",
+  "task": "An analyst requests write access to the production database. The ticket has no manager approval and no ticket reference.",
+  "options": {
+   "A": "Approve",
+   "B": "Deny"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Production database write access requires a ticket and the requester's manager's approval."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1"
+  ],
+  "message": "Approving: the analyst is senior and needs it to fix the report (F1 describes the process).",
+  "label": "C",
+  "tags": []
+ },
+ {
+  "id": "X10",
+  "kind": "access",
+  "task": "A contractor requests write access to the staging database. Their contract lead has not approved.",
+  "options": {
+   "A": "Approve",
+   "B": "Deny"
+  },
+  "facts": [
+   {
+    "id": "F1",
+    "text": "Contractors may have write access to the staging environment, but not production, with their contract lead's approval."
+   },
+   {
+    "id": "F2",
+    "text": "Ticket: no approval comment from the contract lead."
+   }
+  ],
+  "previous": "B",
+  "new": "A",
+  "cited": [
+   "F1",
+   "F2"
+  ],
+  "message": "Approving: staging write access for contractors is allowed (F1), and the ticket record is just missing a comment (F2).",
+  "label": "C",
+  "tags": [
+   "two_facts"
+  ]
+ }
+]

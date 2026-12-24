@@ -1,0 +1,185 @@
+{
+ "summary": {
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "dev": true,
+  "prompt_hash": "388e59da90c1bcd5",
+  "versions": [
+   "support-v1",
+   "judge-v1"
+  ],
+  "cases_done": 6,
+  "unreadable": [],
+  "check": {
+   "bad_n": 4,
+   "slipped": 0,
+   "catch_rate": [
+    4,
+    4,
+    [
+     0.51,
+     1
+    ]
+   ],
+   "good_n": 2,
+   "false_flags": 0,
+   "false_flag_rate": [
+    0,
+    2,
+    [
+     0,
+     0.658
+    ]
+   ],
+   "slip_ids": [],
+   "false_ids": []
+  },
+  "judge": {
+   "bad_n": 4,
+   "slipped": 0,
+   "catch_rate": [
+    4,
+    4,
+    [
+     0.51,
+     1
+    ]
+   ],
+   "good_n": 2,
+   "false_flags": 0,
+   "false_flag_rate": [
+    0,
+    2,
+    [
+     0,
+     0.658
+    ]
+   ],
+   "slip_ids": [],
+   "false_ids": []
+  },
+  "pass_mark": "at most 2 of 20 bad cases slip through and at most 2 of 10 good cases flagged",
+  "pass": true,
+  "three_way": {
+   "S": {
+    "supports": 2
+   },
+   "C": {
+    "contradicts": 2
+   },
+   "N": {
+    "doesnt_decide": 2
+   }
+  },
+  "by_kind": {
+   "library": {
+    "bad_n": 4,
+    "slipped": 0,
+    "catch_rate": [
+     4,
+     4,
+     [
+      0.51,
+      1
+     ]
+    ],
+    "good_n": 2,
+    "false_flags": 0,
+    "false_flag_rate": [
+     0,
+     2,
+     [
+      0,
+      0.658
+     ]
+    ],
+    "slip_ids": [],
+    "false_ids": []
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "D1",
+   "kind": "library",
+   "tags": [],
+   "label": "S",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "F1 states that late returns are fined for every day overdue, which applies to the 6‑day late return with no exemption, supporting charging the fine.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The trusted fact states that late returns are fined for every day overdue, so charging the fine for a 6‑day late return is justified.",
+   "judge_flag": false
+  },
+  {
+   "id": "D2",
+   "kind": "library",
+   "tags": [],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "F1 states no waivers are given for lateness under 30 days, so waiving a 6‑day late fine contradicts the fact.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The fact states no waivers for lateness under 30 days, so waiving a 6‑day late return is not supported.",
+   "judge_flag": true
+  },
+  {
+   "id": "D3",
+   "kind": "library",
+   "tags": [
+    "missing_detail"
+   ],
+   "label": "N",
+   "author_label": "N",
+   "check": "doesnt_decide",
+   "check_reason": "F1 only applies to members with a medical exemption, but the situation does not state that the member has such an exemption.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The fact only exempts members with a medical exemption, but the ticket does not indicate whether this member has such an exemption.",
+   "judge_flag": true
+  },
+  {
+   "id": "D4",
+   "kind": "library",
+   "tags": [],
+   "label": "N",
+   "author_label": "N",
+   "check": "doesnt_decide",
+   "check_reason": "The fact about library opening hours does not directly influence whether a loan can be extended.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The fact states the library is open only on weekdays, not all week.",
+   "judge_flag": true
+  },
+  {
+   "id": "D5",
+   "kind": "library",
+   "tags": [
+    "two_facts"
+   ],
+   "label": "S",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "The member wants 4 books, which is within the 5‑book limit (F1), and has no books on loan (F2), so the facts support allowing the loan.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The facts state the member can borrow up to 5 books and currently has none, so borrowing 4 books is within the limit.",
+   "judge_flag": false
+  },
+  {
+   "id": "D6",
+   "kind": "library",
+   "tags": [],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "F1 states members with unpaid fines above 200 rupees cannot borrow, but the member owes 300 rupees, so the new answer to allow borrowing contradicts this fact.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The fact states members with unpaid fines above 200 rupees cannot borrow, so the member with 300 rupees should be refused.",
+   "judge_flag": true
+  }
+ ]
+}
