@@ -7,7 +7,7 @@ H = json.load(open("benchmark/annotations/ag2_labels.json", encoding="utf-8"))
 st_tot = st_ok = ev_tot = ev_ok = 0
 for path in sorted(glob.glob("experiments/ag2/*.json")):
     m = json.load(open(path, encoding="utf-8"))
-    h = H["sessions"].get(m["session_id"])
+    h = H["sessions"].get(m.get("session_id"))
     if not h:
         continue
     mp = H["option_to_code_" + h["scenario"]]
