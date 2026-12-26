@@ -80,3 +80,16 @@ def test_claim_event_roundtrip():
     e = ClaimEvent("s", "a", 1, "k", "retain", prev_correct=True)
     s.add_claims([c]); s.add_events([e])
     assert s.claims("s") == [c] and s.events("s") == [e]
+
+
+def test_pacing_spaces_live_calls():
+    import httpx, os
+    from app.adapters import OpenAICompat
+    from app.provider import Request
+    os.environ["GROQ_API_KEY"] = "test-key-not-real-0000"
+    ok = lambda r: httpx.Response(200, json={"choices": [{"message": {"content": "x"}}], "usage": {}})
+    waits = []
+    c = OpenAICompat("groq", transport=httpx.MockTransport(ok), sleep=waits.append, min_interval=5.0)
+    req = Request("groq", "m", "t", (("user", "hi"),), (), None)
+    c.complete(req); c.complete(req)
+    assert len(waits) == 1 and 0 < waits[0] <= 5.0     # first call is free, second waits

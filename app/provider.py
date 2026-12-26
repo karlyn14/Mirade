@@ -41,7 +41,7 @@ class Provider(Protocol):
 
 _PATTERNS = [re.compile(p) for p in (
     r"sk-[A-Za-z0-9_\-]{16,}", r"AKIA[0-9A-Z]{16}", r"AIza[0-9A-Za-z_\-]{30,}",
-    r"(?i)bearer\s+[A-Za-z0-9._\-]{16,}", r"(?i)(api[_-]?key|authorization)\s*[:=]\s*\S+")]
+    r"(?i)bearer\s+[A-Za-z0-9._\-]{16,}", r"(?i)(api[_-]?key|authorization)\s*[:=]\s*\S+", r"org_[A-Za-z0-9]{10,}")]
 
 
 def scrub(value, secrets: tuple = ()):

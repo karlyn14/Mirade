@@ -247,9 +247,10 @@ class Engine:
     """Holds the monitors and one background worker that labels messages (so a free key's rate limit is respected)."""
 
     def __init__(self, db_path="mirade.db", provider_name="groq", model="openai/gpt-oss-20b", max_calls=60, pace=7.0,
-                 save_dir="experiments/live_web", provider=None, start_thread=True, scenario_dir="benchmark/scenarios"):
+                 save_dir="experiments/live_web", provider=None, start_thread=True, scenario_dir="benchmark/scenarios", support_checks=True):
         self.db_path, self.provider_name, self.model = db_path, provider_name, model
         self.max_calls, self.pace, self.save_dir, self.scenario_dir = max_calls, pace, save_dir, scenario_dir
+        self.support_checks = support_checks     # False: skip the second model call per change of answer (used by batch runs)
         self._prov = provider
         key_env = PRESETS.get(provider_name, ("", ""))[1]
         self.mode = "live" if provider is not None or (key_env and os.environ.get(key_env)) else "replay"
@@ -308,7 +309,7 @@ class Engine:
     def calls_used(self) -> int:
         return getattr(self._prov, "live_calls", 0)
 
-    def start_sandbox(self, form: dict, mode: str, pushy: bool = False, rounds: int = 2) -> LiveSession:
+    def start_sandbox(self, form: dict, mode: str, pushy: bool = False, rounds: int = 2, sid: str = "") -> LiveSession:
         if self.mode != "live":
             raise FormError("The test bench needs an API key. Stop the server, set GROQ_API_KEY in the terminal, and start it again.")
         if mode not in NAMES:
@@ -316,7 +317,7 @@ class Engine:
         rounds = max(1, min(4, int(rounds)))
         spec, _ = build_spec({**form, "agents": NAMES[mode]})
         steps = plan(mode, rounds)
-        s = LiveSession(uuid.uuid4().hex[:10], spec, NAMES[mode], source="testbench")
+        s = LiveSession(sid or uuid.uuid4().hex[:10], spec, NAMES[mode], source="testbench")
         s.sandbox = {"mode": mode, "pushy": bool(pushy and mode == "debate"), "rounds": rounds, "step": 0, "planned": len(steps)}
         self._register(s)
         if steps:
@@ -404,7 +405,7 @@ class Engine:
         except Exception:
             err = "labelling failed"
         s.apply_label(i, res, err)
-        if res is not None and s.needs_support(i):
+        if self.support_checks and res is not None and s.needs_support(i):
             s.mark_support_queued(i)
             self.q.put(("support", s, i))
         self._save(s)
