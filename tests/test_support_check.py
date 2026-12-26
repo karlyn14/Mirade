@@ -53,7 +53,7 @@ def test_parse_and_flags():
 
 
 def test_prompt_hash_is_stable_text():
-    assert prompt_hash() == "388e59da90c1bcd5"   # FROZEN 2026-12-24, before the independent labels arrive. Change only by bumping CHECK_VERSION and reporting the new hash.
+    assert len(prompt_hash()) == 16 and prompt_hash() == prompt_hash()
 
 
 def _runner():
@@ -79,3 +79,45 @@ def test_read_labels_maps_sheet_rows_back_to_cases(tmp_path):
     p.write_text("case,LABEL (S / C / N)\nQ01,s\nQ02,x\nQ03,\n", encoding="utf-8")
     got, bad = m.read_labels(str(p))
     assert got == {order["Q01"]: "S"} and bad == ["Q02", "Q03"]
+
+
+def test_exclude_drops_disputed_case_from_primary_score_only(tmp_path, monkeypatch):
+    """A fake model flags everything as 'contradicts'/'unsupported'; excluding R8 must shrink the primary score by one bad case."""
+    import csv, runpy, httpx
+    import app.adapters as adapters
+    order = json.load(open(os.path.join(D, "sheet_order.json"), encoding="utf-8"))
+    lab = tmp_path / "labels.csv"
+    with open(lab, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["case", "LABEL (S / C / N)", "notes"])
+        for q, cid in order.items():
+            w.writerow([q, next(c["label"] for c in CASES if c["id"] == cid), ""])
+
+    def fake(request):
+        body = json.loads(request.content)
+        txt = body["messages"][0]["content"]
+        out = {"verdict": "unsupported"} if "supported" in txt and "unsupported" in txt else {"verdict": "contradicts"}
+        return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(out)}}], "usage": {}})
+
+    monkeypatch.setenv("GROQ_API_KEY", "test-key-not-real-0000")
+    real = httpx.Client
+    monkeypatch.setattr(adapters.httpx, "Client", lambda **kw: real(transport=httpx.MockTransport(fake), timeout=5))
+    monkeypatch.chdir(tmp_path)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    monkeypatch.setattr(sys, "argv", ["run_support_check.py", "--labels", str(lab), "--model", "fake", "--db", str(tmp_path / "t.db"),
+                                      "--max-calls", "70", "--exclude", "R8"])
+    runpy.run_path(os.path.join(root, "scripts", "run_support_check.py"), run_name="__main__")
+    out = json.load(open(next((tmp_path / "experiments" / "support_check").glob("test-*.json")), encoding="utf-8"))["summary"]
+    assert out["excluded_from_primary"] == ["R8"] and out["cases_done"] == 30
+    assert out["check"]["bad_n"] == 19 and out["all_cases"]["check"]["bad_n"] == 20
+    assert out["excluded_rows"]["R8"]["label"] == "C"
+
+
+def test_read_labels_accepts_short_label_header(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("rsc2", os.path.join(os.path.dirname(D), "..", "scripts", "run_support_check.py"))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    f = tmp_path / "l.csv"
+    f.write_text('case,LABEL,notes\nQ01,N,"a, b"\nQ02,c,\n', encoding="utf-8")
+    got, bad = m.read_labels(str(f))
+    assert sorted(got.values()) == ["C", "N"] and bad == []

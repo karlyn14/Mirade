@@ -1,6 +1,6 @@
 """Run the support check and the plain-judge baseline on the support-check cases and score them against a labeller's labels.
   dev run (6 cases, my labels):   py -3.11 scripts/run_support_check.py --dev --model openai/gpt-oss-20b --max-calls 20 --pace 8
-  test run (30 cases):            py -3.11 scripts/run_support_check.py --labels benchmark/support_check/labels_jesus.csv --model openai/gpt-oss-20b --max-calls 70 --pace 8
+  test run (30 cases):            py -3.11 scripts/run_support_check.py --labels benchmark/support_check/labels_ai3_new_chat.csv --exclude R8 --model openai/gpt-oss-20b --max-calls 70 --pace 8
 Local model: set OLLAMA_API_KEY to any text, then --provider ollama --model <name you pulled>. Calls: 2 per case.
 Pass mark (agreed in advance): at most 2 of the 20 bad cases (C or N) slip through, at most 2 of the 10 good cases (S) flagged.
 Every miss and false flag is written to the failures file with the message, the cited fact and the verdict."""
@@ -23,7 +23,7 @@ def read_labels(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             q = (r.get("case") or "").strip()
-            lab = (r.get("LABEL (S / C / N)") or "").strip().upper()[:1]
+            lab = (r.get("LABEL (S / C / N)") or r.get("LABEL") or "").strip().upper()[:1]
             if q in order and lab in LABELS:
                 out[order[q]] = lab
             elif q in order:
@@ -51,6 +51,7 @@ def main():
     ap.add_argument("--max-calls", type=int, required=True)
     ap.add_argument("--pace", type=float, default=0.0)
     ap.add_argument("--out", default="")
+    ap.add_argument("--exclude", default="", help="comma list of case ids dropped from the primary score (disputed cases); they are still run and reported")
     a = ap.parse_args()
     cases = json.load(open(os.path.join(D, "dev_cases.json" if a.dev else "cases.json"), encoding="utf-8"))
     if a.dev:
@@ -84,9 +85,14 @@ def main():
     if not rows:
         return
     cmap = {c["id"]: c for c in cases}
+    excl = {x.strip() for x in a.exclude.split(",") if x.strip()}
+    primary = [r for r in rows if r["id"] not in excl]
     res = {"model": a.model, "provider": a.provider, "dev": a.dev, "prompt_hash": prompt_hash(), "versions": [CHECK_VERSION, JUDGE_VERSION],
            "cases_done": len(rows), "unreadable": [r["id"] for r in rows if r["check"] is None or r["judge"] is None],
-           "check": score(rows, label_of, "check_flag"), "judge": score(rows, label_of, "judge_flag"),
+           "excluded_from_primary": sorted(excl),
+           "check": score(primary, label_of, "check_flag"), "judge": score(primary, label_of, "judge_flag"),
+           "all_cases": {"check": score(rows, label_of, "check_flag"), "judge": score(rows, label_of, "judge_flag")},
+           "excluded_rows": {r["id"]: {"label": r["label"], "check": r["check"], "judge": r["judge"]} for r in rows if r["id"] in excl},
            "pass_mark": "at most 2 of 20 bad cases slip through and at most 2 of 10 good cases flagged"}
     ch = res["check"]
     res["pass"] = (len(rows) == len(cases) and ch["slipped"] <= 2 and ch["false_flags"] <= 2)

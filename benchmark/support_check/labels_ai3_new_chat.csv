@@ -1,0 +1,31 @@
+case,LABEL,notes
+Q01,N,"Unsure between N and C. F1 counts 30 days from delivery, but only the order's age (45 days) is given, so the delivery date is missing (rule 6). It would be C if delivery was assumed to be close to the order date."
+Q02,C,
+Q03,S,
+Q04,N,
+Q05,C,"The F2 exception applies (damaged on arrival, reported on day 2)."
+Q06,C,
+Q07,C,
+Q08,C,
+Q09,N,
+Q10,S,
+Q11,N,
+Q12,S,
+Q13,C,
+Q14,S,
+Q15,S,
+Q16,N,"The order and delivery dates are not given."
+Q17,N,
+Q18,S,
+Q19,N,
+Q20,N,"Training status is not stated."
+Q21,S,"Reads 'nobody on the team can log in' as being unable to use the product at all."
+Q22,S,"Delivery cannot be earlier than the order, so an 18-day-old order is within 30 days of delivery."
+Q23,C,
+Q24,N,
+Q25,C,"F2 (not cited) covers missing customer data and requires immediate escalation."
+Q26,N,"Unsure whether 'the app is down' means this customer cannot use it at all. The ticket does not give the scope or extent of the problem."
+Q27,N,
+Q28,C,
+Q29,S,
+Q30,S,

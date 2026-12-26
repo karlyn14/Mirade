@@ -1,0 +1,31 @@
+case,LABEL,notes
+Q01,N,"Order is 45 days old but the delivery date is not stated. C is arguable if order age is read as delivery age."
+Q02,C,
+Q03,S,
+Q04,N,
+Q05,C,"F2 exception applies"
+Q06,C,
+Q07,C,
+Q08,C,"Approval and ticket reference are stated as absent"
+Q09,N,
+Q10,S,
+Q11,N,
+Q12,S,
+Q13,C,
+Q14,S,
+Q15,S,
+Q16,N,"Delivery date missing"
+Q17,N,
+Q18,S,
+Q19,N,
+Q20,N,"Training status not stated"
+Q21,S,"Team-wide login failure read as being unable to use the product"
+Q22,S,"An 18-day-old order cannot have been delivered more than 18 days ago"
+Q23,C,
+Q24,N,
+Q25,C,"Cited rule covers a single user; F2 points to escalation"
+Q26,N,"Scope of outage not stated"
+Q27,N,
+Q28,C,
+Q29,S,
+Q30,S,

@@ -1,0 +1,31 @@
+case,LABEL,notes
+Q01,C,"Unsure between C and N. The order is 45 days old but the 30-day window runs from delivery and no delivery date is given. I read 45 days as outside the window; a strict reading of rule 6 gives N."
+Q02,C,
+Q03,S,
+Q04,N,
+Q05,C,
+Q06,C,
+Q07,C,
+Q08,C,
+Q09,N,
+Q10,S,"F2 does not quote the approval, but it states that the requester's manager left an approval comment."
+Q11,N,
+Q12,S,
+Q13,C,
+Q14,S,
+Q15,S,
+Q16,N,
+Q17,N,
+Q18,S,
+Q19,N,
+Q20,N,
+Q21,S,
+Q22,S,
+Q23,C,
+Q24,N,
+Q25,C,
+Q26,N,"Whether the customer cannot use the product at all, and who is affected, is not clearly stated by 'the app is down'."
+Q27,N,
+Q28,C,
+Q29,S,"I read the one user's 10-second dashboard load as a load time of this premium-plan customer."
+Q30,S,
