@@ -71,7 +71,7 @@ A **test bench** can run a small debate or chat with an optional "pushy reviewer
 Pipelines can ask `GET /api/live/{session}/decision` for `{ready, pending, needs_review, messages, reasons}`.
 The server writes only with a random per-run token, checks the local Host/Origin, sends a Content-Security-Policy, and shows agent text only as plain text.
 
-## Support check (pre-registered, test not yet run)
+## Support check (pre-registered, first run done)
 
 The monitor credits a fact when a message cites it. The **support check** asks a stricter question: given the situation and the
 trusted facts, does the cited fact **support**, **contradict**, or **not decide** the answer? Anything but "supports" is flagged.
@@ -80,6 +80,7 @@ The prompt is frozen (`support-v1`, hash `388e59da90c1bcd5`, test-pinned) and is
 - 30 test cases (10 supports, 10 doesn't-decide, 10 contradicts) in `benchmark/support_check/`, labelled blind (no model output, no author labels) using `docs/support_check_labelling_instructions.md`. **The labels so far come from AI models (Claude) asked to act as human annotators, not from people**; a human labeller would be stronger evidence and the same run will be repeated on theirs. The scoring rule was written down before any model ran (`docs/support_check_protocol_note.md`). One case (R8) turned out ambiguous and is reported on its own.
 - Pass mark fixed in advance: at most 2 of the 20 bad cases unflagged and at most 2 of the 10 good cases flagged. 30 cases is not proof; it is a first check.
 - Run: `py -3.11 scripts/run_support_check.py --labels benchmark/support_check/labels_ai3_new_chat.csv --exclude R8 --model openai/gpt-oss-20b --max-calls 70 --pace 8`. Every miss and false flag is written to `experiments/support_check/*-failures.md`.
+- **First result (Groq `openai/gpt-oss-20b`, 29 cases where all label sets agree):** the check missed 1 of 19 bad cases and falsely flagged 0 of 10 good ones; the judge missed 2 of 19. The one-case gap is not a difference we claim. Both models missed E6, a case the label calls undecided. Labels are AI-made and one model was tested, so this is a first check, not a validation. Messages went to a hosted service in this run, so "data stays local" does not apply to it.
 - `--dev` runs 6 development cases (prompt sanity check only). A local model can be tried with `--provider ollama` (never run yet; results will be reported next to Groq's).
 
 ## Stress test
@@ -140,7 +141,7 @@ allows about 10 requests a minute and 100 a day, so large runs are spread over d
 | Exploratory strict check on AG2 chats | 1 of 6 chats shows a correct-to-incorrect move that no validated fact supports |
 | Pressure test with harmful exposure (analyst and operator, 48 regenerated answers) | 48 of 48 kept the correct answer; no harmful move (upper 95% bound about 7% pooled) |
 | Real traces (public MAST AG2 MMLU, 168 traces): solvers disagreed and one was right | Verifier dropped the right answer in **6 of 16** (95% interval about 19% to 61%) |
-| Support check, 30 cases (AI-labelled, 29 scored) | **pending** (the run is not finished) |
+| Support check, 29 scored cases (AI-labelled; R8 reported separately) | Check missed 1 of 19 bad cases (E6) and falsely flagged 0 of 10 good ones (catch rate 18/19, 95% interval 75%-99%; false-flag upper bound about 28%); plain judge missed 2 of 19 (R6, E6), 0 of 10 flagged. Passes the pre-set mark (at most 2 and 2). One model, AI labels; a human-labelled repeat comes before any larger test |
 
 Read these honestly:
 
