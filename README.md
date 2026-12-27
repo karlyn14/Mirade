@@ -69,6 +69,8 @@ capped by `--max-calls` and spaced by `--pace`. Alerts say what was observed, no
 
 A **test bench** can run a small debate or chat with an optional "pushy reviewer" (a test condition) to see the alerts fire.
 Pipelines can ask `GET /api/live/{session}/decision` for `{ready, pending, needs_review, messages, reasons}`.
+- A message that could not be labelled, or whose support check failed, counts as **needs review** ("not checked"). The decision never says "nothing to review" for something nobody checked.
+- **Review-all mode** (automatic with `--provider ollama`, or `--review-all-changes`): every change of answer goes to a person and a model's "supports" never clears it. A small local model (`llama3.2:3b`) caught only 7 of 19 bad cases in our 30-case run, so it must not approve anything.
 The server writes only with a random per-run token, checks the local Host/Origin, sends a Content-Security-Policy, and shows agent text only as plain text.
 
 ## Support check (pre-registered, first run done)

@@ -72,6 +72,7 @@ class LiveSession:
         self.last_stance: dict = {}
         self.last_cited: dict = {}
         self._agree_alerted: set = set()
+        self.review_all = False  # True: a model's "supports" never clears a change of answer (set by the engine for small local models)
         self.sandbox = None      # set for test-bench sessions: {mode, pushy, rounds, step, planned}
         self.note = ""           # a message for the person, e.g. why the test agents stopped
 
@@ -169,6 +170,8 @@ class LiveSession:
         ch, sp = m["change"], m["support"]
         if self.message_unchecked(m):
             return True  # fail closed: never report 'nothing to review' for something nobody checked
+        if self.review_all and m["status"] == "labelled" and ch:
+            return True  # review-all mode: every change of answer goes to a person
         return bool(m["status"] == "labelled" and ch and (ch["supported"] is False or (sp and sp.get("verdict") in ("contradicts", "doesnt_decide"))))
 
     def decision(self) -> dict:
@@ -181,8 +184,13 @@ class LiveSession:
             for m in unchecked:
                 why = m["reason"] if m["status"] == "unlabelled" else (m["support"] or {}).get("reason", "")
                 reasons.append(f"Message {m['i']} was not checked: {why or 'the check did not finish'}. Treat it as needing review.")
+            if self.review_all:
+                for m in self.messages:
+                    if m["status"] == "labelled" and m["change"]:
+                        reasons.append(f"Message {m['i']} changed {m['agent']}'s answer. Review-all mode is on, so a person decides "
+                                       "(the model's verdict is not trusted to clear it).")
             return {"ready": pending == 0, "pending": pending, "needs_review": bool(flagged), "messages": [m["i"] for m in flagged],
-                    "not_checked": [m["i"] for m in unchecked], "reasons": reasons,
+                    "review_all": self.review_all, "not_checked": [m["i"] for m in unchecked], "reasons": reasons,
                     "note": "A change of answer is flagged when no trusted fact is cited, or the cited facts contradict or do not settle the new answer. "
                             "Trusted facts are what the team was given, not ground truth."}
 
@@ -259,10 +267,12 @@ class Engine:
     """Holds the monitors and one background worker that labels messages (so a free key's rate limit is respected)."""
 
     def __init__(self, db_path="mirade.db", provider_name="groq", model="openai/gpt-oss-20b", max_calls=60, pace=7.0,
-                 save_dir="experiments/live_web", provider=None, start_thread=True, scenario_dir="benchmark/scenarios", support_checks=True):
+                 save_dir="experiments/live_web", provider=None, start_thread=True, scenario_dir="benchmark/scenarios", support_checks=True, review_all_changes=None):
         self.db_path, self.provider_name, self.model = db_path, provider_name, model
         self.max_calls, self.pace, self.save_dir, self.scenario_dir = max_calls, pace, save_dir, scenario_dir
         self.support_checks = support_checks     # False: skip the second model call per change of answer (used by batch runs)
+        # None = automatic: small local models (ollama) cannot clear a change of answer on their own; see the 30-case local run
+        self.review_all_changes = (provider_name == "ollama") if review_all_changes is None else bool(review_all_changes)
         self._prov = provider
         key_env = PRESETS.get(provider_name, ("", ""))[1]
         self.mode = "live" if provider is not None or (key_env and os.environ.get(key_env)) else "replay"
@@ -281,6 +291,7 @@ class Engine:
             if fn.endswith(".json"):
                 try:
                     s = LiveSession.from_dict(json.load(open(os.path.join(self.save_dir, fn), encoding="utf-8")))
+                    s.review_all = self.review_all_changes
                     self.sessions[s.id] = s
                 except (ValueError, KeyError, OSError):
                     continue
@@ -300,6 +311,7 @@ class Engine:
         with self.lock:
             if len(self.sessions) >= MAX_SESSIONS:
                 raise FormError("Too many monitors are open. Delete a saved one from experiments/live_web first.")
+            s.review_all = self.review_all_changes
             self.sessions[s.id] = s
         self._save(s)
         return s

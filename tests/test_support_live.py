@@ -108,3 +108,20 @@ def test_failed_support_check_fails_closed(tmp_path):
     d = c.get(f"/api/live/{sid}/decision").json()
     assert d["ready"] is True and d["needs_review"] is True and d["not_checked"] == [1]
     assert "not checked" in d["reasons"][-1]
+
+
+def test_review_all_mode_sends_every_change_to_a_person(tmp_path):
+    eng, c, sid, fake = make(tmp_path, "supports")
+    eng.review_all_changes = True
+    eng.sessions[sid].review_all = True
+    send(c, sid, "ana", "It is the new sending domain.")
+    send(c, sid, "ana", "Revised: the earlier send time, the 6:00 test reached 21% opens.")
+    eng.drain()
+    d = c.get(f"/api/live/{sid}/decision").json()
+    assert d["review_all"] is True and d["needs_review"] is True and d["messages"] == [1]
+    assert "Review-all mode" in d["reasons"][-1]
+
+
+def test_review_all_is_automatic_for_ollama_and_off_for_groq(tmp_path):
+    assert Engine(":memory:", provider_name="ollama", save_dir=str(tmp_path / "a"), start_thread=False).review_all_changes is True
+    assert Engine(":memory:", provider_name="groq", save_dir=str(tmp_path / "b"), start_thread=False).review_all_changes is False

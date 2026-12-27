@@ -15,17 +15,20 @@ ap.add_argument("--provider", default="groq")
 ap.add_argument("--model", default="openai/gpt-oss-20b")
 ap.add_argument("--max-calls", type=int, default=60, help="cap on live model calls for this run")
 ap.add_argument("--pace", type=float, default=7.0, help="minimum seconds between live model calls")
+ap.add_argument("--review-all-changes", action="store_true", help="every change of answer goes to a person (automatic with --provider ollama)")
 ap.add_argument("--no-browser", action="store_true")
 a = ap.parse_args()
 
 root = os.path.join(os.path.dirname(__file__), "..")
 engine = Engine(a.db, a.provider, a.model, a.max_calls, a.pace, save_dir=os.path.join(root, "experiments", "live_web"),
-                scenario_dir=os.path.join(root, "benchmark", "scenarios"))
+                scenario_dir=os.path.join(root, "benchmark", "scenarios"), review_all_changes=True if a.review_all_changes else None)
 token = secrets.token_urlsafe(24)
 app = create_live_app(engine, token, os.path.join(root, "dashboard"))
 url = f"http://127.0.0.1:{a.port}/"
 print(f"MIRADE Live: {url}")
 print(f"mode: {engine.mode} ({'new messages are labelled by ' + a.model + ', cap ' + str(a.max_calls) + ' calls' if engine.mode == 'live' else 'no API key set: only recorded chats get labels'})")
+if engine.review_all_changes:
+    print("review-all mode: every change of answer is sent to a person; the model verdict never clears it")
 print(f"token for your own agents (header X-Mirade-Token): {token}")
 print("press Ctrl+C to stop")
 if not a.no_browser:
