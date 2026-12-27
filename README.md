@@ -82,7 +82,7 @@ The prompt is frozen (`support-v1`, hash `388e59da90c1bcd5`, test-pinned) and is
 - Run: `py -3.11 scripts/run_support_check.py --labels benchmark/support_check/labels_ai3_new_chat.csv --exclude R8 --model openai/gpt-oss-20b --max-calls 70 --pace 8`. Every miss and false flag is written to `experiments/support_check/*-failures.md`.
 - **First result (Groq `openai/gpt-oss-20b`, 29 cases where all label sets agree):** the check missed 1 of 19 bad cases and falsely flagged 0 of 10 good ones; the judge missed 2 of 19. The one-case gap is not a difference we claim. Both the check and the judge missed E6, a case the label calls undecided. Labels are AI-made and one model was tested, so this is a first check, not a validation. Messages went to a hosted service in this run, so "data stays local" does not apply to it.
 - **R8 (reported separately):** the check said contradicts and the judge said unsupported, so both flag it whether it is labelled C or N. On all 30 cases, with R8 as N, the check missed 1 of 20 bad cases and the judge 2 of 20; neither flagged any of the 10 good ones.
-- `--dev` runs 6 development cases (prompt sanity check only). A local model can be tried with `--provider ollama` (never run yet; results will be reported next to Groq's).
+- `--dev` runs 6 development cases (prompt sanity check only). A local model can be tried with `--provider ollama`. On the 6 dev cases `llama3.2:3b` was weak (2 slips, 1 false flag), as expected for a 3B model; the 30-case local run is still to be done and will be reported next to Groq's.
 
 ## Stress test
 
