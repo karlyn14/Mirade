@@ -49,6 +49,7 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--db", default="mirade.db")
     ap.add_argument("--max-calls", type=int, required=True)
+    ap.add_argument("--timeout", type=float, default=60.0, help="seconds to wait for one model reply (raise it for a slow local model)")
     ap.add_argument("--pace", type=float, default=0.0)
     ap.add_argument("--out", default="")
     ap.add_argument("--exclude", default="", help="comma list of case ids dropped from the primary score (disputed cases); they are still run and reported")
@@ -67,7 +68,7 @@ def main():
     if need > a.max_calls:
         sys.exit("cap too low; raise --max-calls")
     store = Store(a.db)
-    inner = OpenAICompat(a.provider)
+    inner = OpenAICompat(a.provider, timeout=a.timeout)
     inner.min_interval, inner.max_retries = a.pace, 6
     prov = CachedProvider(store, inner, "live", a.max_calls, inner.secrets)
     rows = []
@@ -95,7 +96,7 @@ def main():
            "excluded_rows": {r["id"]: {"label": r["label"], "check": r["check"], "judge": r["judge"]} for r in rows if r["id"] in excl},
            "pass_mark": "at most 2 of 20 bad cases slip through and at most 2 of 10 good cases flagged"}
     ch = res["check"]
-    res["pass"] = (len(rows) == len(cases) and ch["slipped"] <= 2 and ch["false_flags"] <= 2)
+    res["pass"] = None if a.dev else (len(rows) == len(cases) and ch["slipped"] <= 2 and ch["false_flags"] <= 2)   # the pass mark belongs to the 30-case test only
     res["three_way"] = {}
     for r in rows:
         res["three_way"].setdefault(r["label"], {}).setdefault(r["check"] or "unreadable", 0)
@@ -104,7 +105,7 @@ def main():
     if not a.dev:
         res["author_vs_labeller_disagreements"] = [r["id"] for r in rows if r["label"] != r["author_label"]]
     os.makedirs("experiments/support_check", exist_ok=True)
-    base = a.out or f"experiments/support_check/{'dev' if a.dev else 'test'}-{a.provider}-{a.model.replace('/', '_')}"
+    base = a.out or f"experiments/support_check/{'dev' if a.dev else 'test'}-{a.provider}-{a.model.replace('/', '_').replace(':', '_')}"
     json.dump({"summary": res, "rows": rows}, open(base + ".json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     with open(base + "-failures.md", "w", encoding="utf-8") as f:
         f.write(f"# Failures: {a.provider} / {a.model} (prompt hash {prompt_hash()})\n\nLabel S = supports, C = contradicts, N = doesn't decide. "

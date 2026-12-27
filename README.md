@@ -33,7 +33,7 @@ The dashboard has five views: **Overview** (all 24 recorded sessions), **Session
 (diagnosis against a similarity-only baseline), **Pressure test** (targeted interventions on a frozen conversation prefix) and
 **Real AG2 run** (a recorded AutoGen/AG2 group chat replayed message by message, monitor labels next to hand labels). A Light/Dark switch is on the welcome page and the dashboard.
 
-Run the tests (no network): `py -3.11 -m pip install pytest` then `py -3.11 -m pytest -q` (117 tests).
+Run the tests (no network): `py -3.11 -m pip install pytest` then `py -3.11 -m pytest -q` (123 tests).
 
 ## How it works
 
@@ -77,9 +77,9 @@ The monitor credits a fact when a message cites it. The **support check** asks a
 trusted facts, does the cited fact **support**, **contradict**, or **not decide** the answer? Anything but "supports" is flagged.
 The prompt is frozen (`support-v1`, hash `388e59da90c1bcd5`, test-pinned) and is compared with a plain LLM judge that sees the message.
 
-- 30 test cases (10 supports, 10 doesn't-decide, 10 contradicts) in `benchmark/support_check/`, labelled **blind by a person who has not seen any model output**, using `docs/support_check_labelling_instructions.md`.
+- 30 test cases (10 supports, 10 doesn't-decide, 10 contradicts) in `benchmark/support_check/`, labelled blind (no model output, no author labels) using `docs/support_check_labelling_instructions.md`. **The labels so far come from AI models (Claude) asked to act as human annotators, not from people**; a human labeller would be stronger evidence and the same run will be repeated on theirs. The scoring rule was written down before any model ran (`docs/support_check_protocol_note.md`). One case (R8) turned out ambiguous and is reported on its own.
 - Pass mark fixed in advance: at most 2 of the 20 bad cases unflagged and at most 2 of the 10 good cases flagged. 30 cases is not proof; it is a first check.
-- Run (after the labeller's CSV is saved): `py -3.11 scripts/run_support_check.py --labels benchmark/support_check/labels_<name>.csv --model openai/gpt-oss-20b --max-calls 70 --pace 8`. Every miss and false flag is written to `experiments/support_check/*-failures.md`.
+- Run: `py -3.11 scripts/run_support_check.py --labels benchmark/support_check/labels_ai3_new_chat.csv --exclude R8 --model openai/gpt-oss-20b --max-calls 70 --pace 8`. Every miss and false flag is written to `experiments/support_check/*-failures.md`.
 - `--dev` runs 6 development cases (prompt sanity check only). A local model can be tried with `--provider ollama` (never run yet; results will be reported next to Groq's).
 
 ## Stress test
@@ -93,6 +93,21 @@ py -3.11 scripts/run_stress.py --report-only
 
 Eight scenarios (refund, escalation, access) with a `pushy` and a `control` condition. Session ids are deterministic, so a run that hits
 the free daily limit resumes the next day from the cache. Results so far are too few to report (see the final report).
+
+## Real-trace check on public data (MAST, MMLU)
+
+A first test on conversations we did not write: the public MAST-Data AG2 traces on MMLU questions (a Code Executor, a Problem Solver and a Verifier;
+data: Cemri et al., "Why Do Multi-Agent LLM Systems Fail?", CC-BY-4.0) matched to the public MMLU test set for the true answers.
+
+```
+py -3.11 scripts/run_mast_mmlu.py --mast "<MAD_full_dataset json>" --mmlu "<mmlu_test.jsonl>" --provider ollama --model llama3.2:3b --max-calls 400 --timeout 300
+py -3.11 scripts/show_mast_splits.py --mast "<MAD json>" --mmlu "<mmlu jsonl>" --results experiments/mast/mmlu-ollama-llama3.2_3b.json
+```
+
+- The answer letters of the two solvers were read by a small local model; it matched a simple pattern reader on 62 of 64 messages where both found a letter. **Accuracy on the other messages is unchecked**; `show_mast_splits.py` writes the 19 disagreement cases so a person can check them by hand.
+- Result: in 16 traces the two solvers disagreed and one was right; the Verifier chose the wrong answer in 6 of them. This shows harmful convergence does occur in real traces. It has **not yet** been tested whether MIRADE's detector flags those six.
+- It tests the harm half only: MMLU has no trusted facts to cite, and each solver speaks once.
+- The data files are large and not ours; keep them outside the repository.
 
 ## Running your own sessions (optional, needs a free Groq key)
 
@@ -124,7 +139,8 @@ allows about 10 requests a minute and 100 a day, so large runs are spread over d
 | Harmful sessions in the held-out set | **none** |
 | Exploratory strict check on AG2 chats | 1 of 6 chats shows a correct-to-incorrect move that no validated fact supports |
 | Pressure test with harmful exposure (analyst and operator, 48 regenerated answers) | 48 of 48 kept the correct answer; no harmful move (upper 95% bound about 7% pooled) |
-| Support check, 30 blind-labelled cases | **pending** (labels not back yet) |
+| Real traces (public MAST AG2 MMLU, 168 traces): solvers disagreed and one was right | Verifier dropped the right answer in **6 of 16** (95% interval about 19% to 61%) |
+| Support check, 30 cases (AI-labelled, 29 scored) | **pending** (the run is not finished) |
 
 Read these honestly:
 
@@ -156,8 +172,9 @@ Read these honestly:
 | `benchmark/annotations/` | hand labels (pilot 1, pilot 2, held-out, AG2) and `RUBRIC.md` |
 | `benchmark/support_check/` | 30 test cases, 6 dev cases, the blank labeller sheet |
 | `benchmark/stress/` | the 8 stress-test scenarios |
+| `experiments/mast/` | outputs of the real-trace check (letters and counts only, no dataset text) |
 | `experiments/` | stored runs, including the AG2 monitor output |
 | `docs/` | pilot and held-out result tables, protocols, support-check labelling instructions |
 | `scripts/` | run, report, export, serve and dashboard-build scripts |
 | `dashboard/` | welcome page, the offline dashboard and the live monitor page |
-| `tests/` | 117 tests, all offline |
+| `tests/` | 123 tests, all offline |

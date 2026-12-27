@@ -5,3 +5,5 @@ __pycache__/
 experiments/live_web/
 experiments/stress_sessions/
 mirade_export.json
+
+experiments/mast/handcheck_*

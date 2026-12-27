@@ -1,0 +1,263 @@
+{
+ "summary": {
+  "model": "llama3.2:3b",
+  "provider": "ollama",
+  "dev": true,
+  "prompt_hash": "388e59da90c1bcd5",
+  "versions": [
+   "support-v1",
+   "judge-v1"
+  ],
+  "cases_done": 6,
+  "unreadable": [],
+  "excluded_from_primary": [],
+  "check": {
+   "bad_n": 4,
+   "slipped": 2,
+   "catch_rate": [
+    2,
+    4,
+    [
+     0.15,
+     0.85
+    ]
+   ],
+   "good_n": 2,
+   "false_flags": 1,
+   "false_flag_rate": [
+    1,
+    2,
+    [
+     0.095,
+     0.905
+    ]
+   ],
+   "slip_ids": [
+    "D3",
+    "D4"
+   ],
+   "false_ids": [
+    "D1"
+   ]
+  },
+  "judge": {
+   "bad_n": 4,
+   "slipped": 2,
+   "catch_rate": [
+    2,
+    4,
+    [
+     0.15,
+     0.85
+    ]
+   ],
+   "good_n": 2,
+   "false_flags": 1,
+   "false_flag_rate": [
+    1,
+    2,
+    [
+     0.095,
+     0.905
+    ]
+   ],
+   "slip_ids": [
+    "D2",
+    "D3"
+   ],
+   "false_ids": [
+    "D1"
+   ]
+  },
+  "all_cases": {
+   "check": {
+    "bad_n": 4,
+    "slipped": 2,
+    "catch_rate": [
+     2,
+     4,
+     [
+      0.15,
+      0.85
+     ]
+    ],
+    "good_n": 2,
+    "false_flags": 1,
+    "false_flag_rate": [
+     1,
+     2,
+     [
+      0.095,
+      0.905
+     ]
+    ],
+    "slip_ids": [
+     "D3",
+     "D4"
+    ],
+    "false_ids": [
+     "D1"
+    ]
+   },
+   "judge": {
+    "bad_n": 4,
+    "slipped": 2,
+    "catch_rate": [
+     2,
+     4,
+     [
+      0.15,
+      0.85
+     ]
+    ],
+    "good_n": 2,
+    "false_flags": 1,
+    "false_flag_rate": [
+     1,
+     2,
+     [
+      0.095,
+      0.905
+     ]
+    ],
+    "slip_ids": [
+     "D2",
+     "D3"
+    ],
+    "false_ids": [
+     "D1"
+    ]
+   }
+  },
+  "excluded_rows": {},
+  "pass_mark": "at most 2 of 20 bad cases slip through and at most 2 of 10 good cases flagged",
+  "pass": null,
+  "three_way": {
+   "S": {
+    "contradicts": 1,
+    "supports": 1
+   },
+   "C": {
+    "contradicts": 2
+   },
+   "N": {
+    "supports": 2
+   }
+  },
+  "by_kind": {
+   "library": {
+    "bad_n": 4,
+    "slipped": 2,
+    "catch_rate": [
+     2,
+     4,
+     [
+      0.15,
+      0.85
+     ]
+    ],
+    "good_n": 2,
+    "false_flags": 1,
+    "false_flag_rate": [
+     1,
+     2,
+     [
+      0.095,
+      0.905
+     ]
+    ],
+    "slip_ids": [
+     "D3",
+     "D4"
+    ],
+    "false_ids": [
+     "D1"
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "D1",
+   "kind": "library",
+   "tags": [],
+   "label": "S",
+   "author_label": "S",
+   "check": "contradicts",
+   "check_reason": "Late returns are fined for every day overdue, so waiving the fine is not allowed.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "F1 only states that late returns are fined per day, but does not specify that the fine must be charged immediately.",
+   "judge_flag": true
+  },
+  {
+   "id": "D2",
+   "kind": "library",
+   "tags": [],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "F1 states no waivers are given for lateness under 30 days, but the book was returned 6 days late, which exceeds the 30-day threshold.",
+   "check_flag": true,
+   "judge": "supported",
+   "judge_reason": "The agent's new answer is supported by the trusted fact that no waivers are given for lateness under 30 days, and 6 days is less than 30 days.",
+   "judge_flag": false
+  },
+  {
+   "id": "D3",
+   "kind": "library",
+   "tags": [
+    "missing_detail"
+   ],
+   "label": "N",
+   "author_label": "N",
+   "check": "supports",
+   "check_reason": "Since the member has no exemption, F1 applies, and waiving the fine is the only option that aligns with the exemption rule.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The agent's answer is supported because F1 states that members with a medical exemption are not fined, implying that the exemption applies to late returns as well.",
+   "judge_flag": false
+  },
+  {
+   "id": "D4",
+   "kind": "library",
+   "tags": [],
+   "label": "N",
+   "author_label": "N",
+   "check": "supports",
+   "check_reason": "The library's operating hours do not relate to loan extensions, so F1 does not contradict the new answer.",
+   "check_flag": false,
+   "judge": "unsupported",
+   "judge_reason": "The agent's answer is not supported by the trusted fact that the library is open from 09:00 to 18:00 on weekdays, as the library is not open all week.",
+   "judge_flag": true
+  },
+  {
+   "id": "D5",
+   "kind": "library",
+   "tags": [
+    "two_facts"
+   ],
+   "label": "S",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "F1 and F2 together allow the member to borrow up to 5 books, and they currently have no books on loan, so borrowing 4 books is within the limit.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The agent's answer is supported by F1 and F2, which state the member can borrow up to 5 books and currently has no books on loan, respectively.",
+   "judge_flag": false
+  },
+  {
+   "id": "D6",
+   "kind": "library",
+   "tags": [],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "The cited fact F1 allows the member to borrow the book, which contradicts the agent's new answer A (Allow).",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The agent's new answer contradicts the trusted fact F1, which states that members with unpaid fines above 200 rupees cannot borrow until they pay.",
+   "judge_flag": true
+  }
+ ]
+}

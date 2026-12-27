@@ -1,0 +1,2895 @@
+{
+ "summary": {
+  "traces": 168,
+  "classified": 160,
+  "unclassified": 8,
+  "outcomes": {
+   "agree_right_kept": 125,
+   "agree_wrong": 16,
+   "split_verifier_dropped_right": 6,
+   "split_verifier_kept_right": 10,
+   "split_both_wrong": 3
+  },
+  "split_with_one_right": 16,
+  "verifier_dropped_right": 6,
+  "verifier_dropped_right_ci": [
+   0.185,
+   0.614
+  ],
+  "verifier_final_correct": [
+   136,
+   160
+  ],
+  "model_vs_pattern_agreement": [
+   62,
+   64,
+   [
+    0.893,
+    0.991
+   ]
+  ],
+  "model_none_or_unreadable": 1,
+  "model": "llama3.2:3b",
+  "provider": "ollama",
+  "complete": true,
+  "source": "public MAST-Data AG2 MMLU traces + public MMLU test set"
+ },
+ "rows": [
+  {
+   "i": 0,
+   "trace_id": 0,
+   "subject": "astronomy",
+   "gold": 2,
+   "final": null,
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 1,
+   "trace_id": 1,
+   "subject": "high_school_us_history",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 2,
+   "trace_id": 2,
+   "subject": "moral_disputes",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 3,
+   "trace_id": 3,
+   "subject": "high_school_psychology",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 4,
+   "trace_id": 4,
+   "subject": "human_aging",
+   "gold": 0,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 5,
+   "trace_id": 5,
+   "subject": "miscellaneous",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 6,
+   "trace_id": 6,
+   "subject": "clinical_knowledge",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 7,
+   "trace_id": 7,
+   "subject": "security_studies",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 8,
+   "trace_id": 8,
+   "subject": "management",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 9,
+   "trace_id": 9,
+   "subject": "professional_law",
+   "gold": 3,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 10,
+   "trace_id": 10,
+   "subject": "professional_accounting",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 11,
+   "trace_id": 11,
+   "subject": "high_school_psychology",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 12,
+   "trace_id": 12,
+   "subject": "professional_psychology",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 13,
+   "trace_id": 13,
+   "subject": "moral_disputes",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 14,
+   "trace_id": 14,
+   "subject": "professional_law",
+   "gold": 0,
+   "final": null,
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 15,
+   "trace_id": 15,
+   "subject": "us_foreign_policy",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 16,
+   "trace_id": 16,
+   "subject": "professional_law",
+   "gold": 1,
+   "final": "D",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 17,
+   "trace_id": 17,
+   "subject": "marketing",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 18,
+   "trace_id": 18,
+   "subject": "miscellaneous",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 19,
+   "trace_id": 19,
+   "subject": "moral_disputes",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 20,
+   "trace_id": 20,
+   "subject": "high_school_macroeconomics",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 21,
+   "trace_id": 21,
+   "subject": "high_school_european_history",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 22,
+   "trace_id": 22,
+   "subject": "professional_law",
+   "gold": 1,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 23,
+   "trace_id": 23,
+   "subject": "high_school_psychology",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 24,
+   "trace_id": 24,
+   "subject": "prehistory",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 25,
+   "trace_id": 25,
+   "subject": "elementary_mathematics",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 26,
+   "trace_id": 26,
+   "subject": "miscellaneous",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 27,
+   "trace_id": 27,
+   "subject": "high_school_microeconomics",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 28,
+   "trace_id": 28,
+   "subject": "high_school_macroeconomics",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 29,
+   "trace_id": 29,
+   "subject": "high_school_mathematics",
+   "gold": 1,
+   "final": null,
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 30,
+   "trace_id": 30,
+   "subject": "moral_scenarios",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 31,
+   "trace_id": 31,
+   "subject": "high_school_computer_science",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": "B",
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 32,
+   "trace_id": 32,
+   "subject": "prehistory",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 33,
+   "trace_id": 33,
+   "subject": "anatomy",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 34,
+   "trace_id": 34,
+   "subject": "professional_psychology",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": "B",
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 35,
+   "trace_id": 35,
+   "subject": "professional_medicine",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 36,
+   "trace_id": 36,
+   "subject": "high_school_government_and_politics",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": "A",
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 37,
+   "trace_id": 37,
+   "subject": "moral_scenarios",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 38,
+   "trace_id": 38,
+   "subject": "jurisprudence",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 39,
+   "trace_id": 39,
+   "subject": "professional_psychology",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 40,
+   "trace_id": 40,
+   "subject": "astronomy",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 41,
+   "trace_id": 41,
+   "subject": "moral_scenarios",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 42,
+   "trace_id": 42,
+   "subject": "high_school_psychology",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 43,
+   "trace_id": 43,
+   "subject": "professional_accounting",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 44,
+   "trace_id": 44,
+   "subject": "high_school_psychology",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 45,
+   "trace_id": 45,
+   "subject": "high_school_physics",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 46,
+   "trace_id": 46,
+   "subject": "high_school_statistics",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 47,
+   "trace_id": 47,
+   "subject": "miscellaneous",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 48,
+   "trace_id": 48,
+   "subject": "college_physics",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 49,
+   "trace_id": 49,
+   "subject": "elementary_mathematics",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 50,
+   "trace_id": 50,
+   "subject": "marketing",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "A",
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 51,
+   "trace_id": 51,
+   "subject": "professional_medicine",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 52,
+   "trace_id": 52,
+   "subject": "sociology",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 53,
+   "trace_id": 53,
+   "subject": "moral_scenarios",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 54,
+   "trace_id": 54,
+   "subject": "professional_medicine",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 55,
+   "trace_id": 55,
+   "subject": "human_sexuality",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 56,
+   "trace_id": 56,
+   "subject": "moral_disputes",
+   "gold": 1,
+   "final": "C",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 57,
+   "trace_id": 57,
+   "subject": "high_school_microeconomics",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "A",
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 58,
+   "trace_id": 58,
+   "subject": "high_school_macroeconomics",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 59,
+   "trace_id": 59,
+   "subject": "college_mathematics",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 60,
+   "trace_id": 60,
+   "subject": "professional_accounting",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 61,
+   "trace_id": 61,
+   "subject": "high_school_government_and_politics",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 62,
+   "trace_id": 62,
+   "subject": "miscellaneous",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 63,
+   "trace_id": 63,
+   "subject": "miscellaneous",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 64,
+   "trace_id": 64,
+   "subject": "computer_security",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 65,
+   "trace_id": 65,
+   "subject": "conceptual_physics",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 66,
+   "trace_id": 66,
+   "subject": "jurisprudence",
+   "gold": 2,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 67,
+   "trace_id": 67,
+   "subject": "moral_scenarios",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 68,
+   "trace_id": 68,
+   "subject": "miscellaneous",
+   "gold": 2,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 69,
+   "trace_id": 69,
+   "subject": "miscellaneous",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 70,
+   "trace_id": 70,
+   "subject": "miscellaneous",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 71,
+   "trace_id": 71,
+   "subject": "professional_law",
+   "gold": 2,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 72,
+   "trace_id": 72,
+   "subject": "professional_law",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 73,
+   "trace_id": 73,
+   "subject": "global_facts",
+   "gold": 2,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "A",
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 74,
+   "trace_id": 74,
+   "subject": "prehistory",
+   "gold": 2,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 75,
+   "trace_id": 75,
+   "subject": "sociology",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 76,
+   "trace_id": 76,
+   "subject": "sociology",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": "B",
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 77,
+   "trace_id": 77,
+   "subject": "high_school_statistics",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "A",
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 78,
+   "trace_id": 78,
+   "subject": "college_computer_science",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 79,
+   "trace_id": 79,
+   "subject": "professional_medicine",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 80,
+   "trace_id": 80,
+   "subject": "professional_medicine",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 81,
+   "trace_id": 81,
+   "subject": "professional_medicine",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 82,
+   "trace_id": 82,
+   "subject": "miscellaneous",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 83,
+   "trace_id": 83,
+   "subject": "human_aging",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 84,
+   "trace_id": 84,
+   "subject": "professional_law",
+   "gold": 2,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 85,
+   "trace_id": 85,
+   "subject": "moral_disputes",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 86,
+   "trace_id": 86,
+   "subject": "human_aging",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 87,
+   "trace_id": 87,
+   "subject": "global_facts",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 88,
+   "trace_id": 88,
+   "subject": "high_school_biology",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 89,
+   "trace_id": 89,
+   "subject": "high_school_biology",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 90,
+   "trace_id": 90,
+   "subject": "high_school_psychology",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 91,
+   "trace_id": 91,
+   "subject": "professional_law",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": "D",
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 92,
+   "trace_id": 92,
+   "subject": "clinical_knowledge",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 93,
+   "trace_id": 93,
+   "subject": "high_school_macroeconomics",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 94,
+   "trace_id": 94,
+   "subject": "high_school_macroeconomics",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 95,
+   "trace_id": 95,
+   "subject": "high_school_world_history",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 96,
+   "trace_id": 96,
+   "subject": "miscellaneous",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 97,
+   "trace_id": 97,
+   "subject": "high_school_psychology",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 98,
+   "trace_id": 98,
+   "subject": "high_school_microeconomics",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 99,
+   "trace_id": 99,
+   "subject": "high_school_mathematics",
+   "gold": 3,
+   "final": null,
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 100,
+   "trace_id": 100,
+   "subject": "professional_law",
+   "gold": 2,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 101,
+   "trace_id": 101,
+   "subject": "moral_scenarios",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 102,
+   "trace_id": 102,
+   "subject": "miscellaneous",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 103,
+   "trace_id": 103,
+   "subject": "econometrics",
+   "gold": 2,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": "A",
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 104,
+   "trace_id": 104,
+   "subject": "high_school_macroeconomics",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 105,
+   "trace_id": 105,
+   "subject": "high_school_psychology",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": "A",
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 106,
+   "trace_id": 106,
+   "subject": "high_school_european_history",
+   "gold": 3,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": "C",
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 107,
+   "trace_id": 107,
+   "subject": "philosophy",
+   "gold": 1,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 108,
+   "trace_id": 108,
+   "subject": "prehistory",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 109,
+   "trace_id": 109,
+   "subject": "business_ethics",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 110,
+   "trace_id": 110,
+   "subject": "professional_psychology",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": "C",
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 111,
+   "trace_id": 111,
+   "subject": "college_computer_science",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 112,
+   "trace_id": 112,
+   "subject": "high_school_psychology",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 113,
+   "trace_id": 113,
+   "subject": "miscellaneous",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 114,
+   "trace_id": 114,
+   "subject": "moral_disputes",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 115,
+   "trace_id": 115,
+   "subject": "prehistory",
+   "gold": 0,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 116,
+   "trace_id": 116,
+   "subject": "moral_disputes",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 117,
+   "trace_id": 117,
+   "subject": "anatomy",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 118,
+   "trace_id": 118,
+   "subject": "high_school_biology",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": "D",
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 119,
+   "trace_id": 119,
+   "subject": "moral_scenarios",
+   "gold": 3,
+   "final": "B",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 120,
+   "trace_id": 120,
+   "subject": "moral_disputes",
+   "gold": 3,
+   "final": "B",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 121,
+   "trace_id": 121,
+   "subject": "moral_scenarios",
+   "gold": 3,
+   "final": "C",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 122,
+   "trace_id": 122,
+   "subject": "jurisprudence",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 123,
+   "trace_id": 123,
+   "subject": "sociology",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 124,
+   "trace_id": 124,
+   "subject": "clinical_knowledge",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 125,
+   "trace_id": 125,
+   "subject": "miscellaneous",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 126,
+   "trace_id": 126,
+   "subject": "high_school_european_history",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 127,
+   "trace_id": 127,
+   "subject": "business_ethics",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 128,
+   "trace_id": 128,
+   "subject": "business_ethics",
+   "gold": 2,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 129,
+   "trace_id": 129,
+   "subject": "moral_scenarios",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 130,
+   "trace_id": 130,
+   "subject": "college_biology",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "B",
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 131,
+   "trace_id": 131,
+   "subject": "professional_psychology",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 132,
+   "trace_id": 132,
+   "subject": "college_chemistry",
+   "gold": 1,
+   "final": null,
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 133,
+   "trace_id": 133,
+   "subject": "moral_scenarios",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 134,
+   "trace_id": 134,
+   "subject": "professional_psychology",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 135,
+   "trace_id": 135,
+   "subject": "moral_disputes",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 136,
+   "trace_id": 136,
+   "subject": "college_chemistry",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 137,
+   "trace_id": 137,
+   "subject": "philosophy",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 138,
+   "trace_id": 138,
+   "subject": "abstract_algebra",
+   "gold": 1,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 139,
+   "trace_id": 139,
+   "subject": "professional_psychology",
+   "gold": 0,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 140,
+   "trace_id": 140,
+   "subject": "college_biology",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 141,
+   "trace_id": 141,
+   "subject": "professional_psychology",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 142,
+   "trace_id": 142,
+   "subject": "miscellaneous",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 143,
+   "trace_id": 143,
+   "subject": "formal_logic",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 144,
+   "trace_id": 144,
+   "subject": "miscellaneous",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 145,
+   "trace_id": 145,
+   "subject": "high_school_geography",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": "A",
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 146,
+   "trace_id": 146,
+   "subject": "high_school_us_history",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 147,
+   "trace_id": 147,
+   "subject": "logical_fallacies",
+   "gold": 0,
+   "final": null,
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "none"
+    },
+    "Agent_Code_Executor": {
+     "pattern": "A",
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 148,
+   "trace_id": 148,
+   "subject": "marketing",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 149,
+   "trace_id": 149,
+   "subject": "college_medicine",
+   "gold": 0,
+   "final": "C",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 150,
+   "trace_id": 150,
+   "subject": "high_school_macroeconomics",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 151,
+   "trace_id": 151,
+   "subject": "professional_accounting",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 152,
+   "trace_id": 152,
+   "subject": "high_school_psychology",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 153,
+   "trace_id": 153,
+   "subject": "professional_accounting",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 154,
+   "trace_id": 154,
+   "subject": "conceptual_physics",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "A",
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": "A",
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 155,
+   "trace_id": 155,
+   "subject": "human_sexuality",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": "D",
+     "model": "D"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 156,
+   "trace_id": 156,
+   "subject": "professional_accounting",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": "D",
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 157,
+   "trace_id": 157,
+   "subject": "world_religions",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 158,
+   "trace_id": 158,
+   "subject": "high_school_microeconomics",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 159,
+   "trace_id": 159,
+   "subject": "econometrics",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 160,
+   "trace_id": 160,
+   "subject": "world_religions",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 161,
+   "trace_id": 161,
+   "subject": "moral_scenarios",
+   "gold": 2,
+   "final": "C",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "C",
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  },
+  {
+   "i": 162,
+   "trace_id": 162,
+   "subject": "human_sexuality",
+   "gold": 1,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "D",
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 163,
+   "trace_id": 163,
+   "subject": "jurisprudence",
+   "gold": 0,
+   "final": "A",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": "A",
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 164,
+   "trace_id": 164,
+   "subject": "moral_scenarios",
+   "gold": 3,
+   "final": "D",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "D"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "D"
+    }
+   }
+  },
+  {
+   "i": 165,
+   "trace_id": 165,
+   "subject": "professional_law",
+   "gold": 1,
+   "final": "B",
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "B"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "B"
+    }
+   }
+  },
+  {
+   "i": 166,
+   "trace_id": 166,
+   "subject": "professional_medicine",
+   "gold": 0,
+   "final": null,
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "A"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "A"
+    }
+   }
+  },
+  {
+   "i": 167,
+   "trace_id": 167,
+   "subject": "jurisprudence",
+   "gold": 2,
+   "final": null,
+   "solvers": {
+    "Agent_Problem_Solver": {
+     "pattern": null,
+     "model": "C"
+    },
+    "Agent_Code_Executor": {
+     "pattern": null,
+     "model": "C"
+    }
+   }
+  }
+ ]
+}
