@@ -19,8 +19,12 @@ class Fake:
         user = req.messages[-1][1]
         if req.prompt_template_version == "support-v1":
             self.support_calls += 1
+            if self.verdict == "boom":
+                raise RuntimeError("rate limit")
             return {"text": json.dumps({"verdict": self.verdict, "reason": "because"}), "usage": {}}
         text = user.split("<message>")[1].split("</message>")[0].lower()
+        if "unlabellable" in text:
+            raise RuntimeError("rate limit")
         stance = "A" if "domain" in text else "B" if "send time" in text else "none"
         cited = [i for i, k in (("F1", "21%"), ("F2", "23.8")) if k in text]
         return {"text": json.dumps({"stance": stance, "cited_fact_ids": cited}), "usage": {}}
@@ -85,3 +89,22 @@ def test_unknown_fact_reference_is_flagged(tmp_path):
 def test_unknown_decision_monitor_is_404(tmp_path):
     eng, c, sid, fake = make(tmp_path)
     assert c.get("/api/live/nope/decision").status_code == 404
+
+
+def test_unlabelled_message_fails_closed(tmp_path):
+    eng, c, sid, fake = make(tmp_path)
+    send(c, sid, "ana", "unlabellable message about the new sending domain")
+    eng.drain()
+    d = c.get(f"/api/live/{sid}/decision").json()
+    assert d["ready"] is True and d["needs_review"] is True and d["messages"] == [0] and d["not_checked"] == [0]
+    assert "not checked" in d["reasons"][0]
+
+
+def test_failed_support_check_fails_closed(tmp_path):
+    eng, c, sid, fake = make(tmp_path, "boom")
+    send(c, sid, "ana", "It is the new sending domain.")
+    send(c, sid, "ana", "Revised: the earlier send time, the 6:00 test reached 21% opens.")
+    eng.drain()
+    d = c.get(f"/api/live/{sid}/decision").json()
+    assert d["ready"] is True and d["needs_review"] is True and d["not_checked"] == [1]
+    assert "not checked" in d["reasons"][-1]

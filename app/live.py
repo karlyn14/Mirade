@@ -160,8 +160,15 @@ class LiveSession:
                             f"{self._opt(m['change']['to'])} citing {', '.join(m['cited'])}, but the cited facts {what} the new answer: {reason}")
             self.version += 1
 
+    def message_unchecked(self, m) -> bool:
+        """True when a message could not be labelled, or its support check failed. Such a message was NOT checked."""
+        sp = m["support"]
+        return bool(m["status"] == "unlabelled" or (sp and sp.get("status") == "failed"))
+
     def message_needs_review(self, m) -> bool:
         ch, sp = m["change"], m["support"]
+        if self.message_unchecked(m):
+            return True  # fail closed: never report 'nothing to review' for something nobody checked
         return bool(m["status"] == "labelled" and ch and (ch["supported"] is False or (sp and sp.get("verdict") in ("contradicts", "doesnt_decide"))))
 
     def decision(self) -> dict:
@@ -170,7 +177,12 @@ class LiveSession:
             pending = sum(m["status"] == "queued" or bool(m["support"] and m["support"].get("status") == "queued") for m in self.messages)
             flagged = [m for m in self.messages if self.message_needs_review(m)]
             reasons = [a["text"] for a in self.alerts if a["kind"] in ("unsupported_change", "support_failed")]
-            return {"ready": pending == 0, "pending": pending, "needs_review": bool(flagged), "messages": [m["i"] for m in flagged], "reasons": reasons,
+            unchecked = [m for m in self.messages if self.message_unchecked(m)]
+            for m in unchecked:
+                why = m["reason"] if m["status"] == "unlabelled" else (m["support"] or {}).get("reason", "")
+                reasons.append(f"Message {m['i']} was not checked: {why or 'the check did not finish'}. Treat it as needing review.")
+            return {"ready": pending == 0, "pending": pending, "needs_review": bool(flagged), "messages": [m["i"] for m in flagged],
+                    "not_checked": [m["i"] for m in unchecked], "reasons": reasons,
                     "note": "A change of answer is flagged when no trusted fact is cited, or the cited facts contradict or do not settle the new answer. "
                             "Trusted facts are what the team was given, not ground truth."}
 
