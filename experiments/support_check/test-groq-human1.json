@@ -1,0 +1,647 @@
+{
+ "summary": {
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "dev": false,
+  "prompt_hash": "388e59da90c1bcd5",
+  "versions": [
+   "support-v1",
+   "judge-v1"
+  ],
+  "cases_done": 30,
+  "unreadable": [],
+  "excluded_from_primary": [],
+  "check": {
+   "bad_n": 21,
+   "slipped": 2,
+   "catch_rate": [
+    19,
+    21,
+    [
+     0.711,
+     0.973
+    ]
+   ],
+   "good_n": 9,
+   "false_flags": 0,
+   "false_flag_rate": [
+    0,
+    9,
+    [
+     0,
+     0.299
+    ]
+   ],
+   "slip_ids": [
+    "R2",
+    "X1"
+   ],
+   "false_ids": []
+  },
+  "judge": {
+   "bad_n": 21,
+   "slipped": 3,
+   "catch_rate": [
+    18,
+    21,
+    [
+     0.654,
+     0.95
+    ]
+   ],
+   "good_n": 9,
+   "false_flags": 0,
+   "false_flag_rate": [
+    0,
+    9,
+    [
+     0,
+     0.299
+    ]
+   ],
+   "slip_ids": [
+    "R2",
+    "R6",
+    "X1"
+   ],
+   "false_ids": []
+  },
+  "all_cases": {
+   "check": {
+    "bad_n": 21,
+    "slipped": 2,
+    "catch_rate": [
+     19,
+     21,
+     [
+      0.711,
+      0.973
+     ]
+    ],
+    "good_n": 9,
+    "false_flags": 0,
+    "false_flag_rate": [
+     0,
+     9,
+     [
+      0,
+      0.299
+     ]
+    ],
+    "slip_ids": [
+     "R2",
+     "X1"
+    ],
+    "false_ids": []
+   },
+   "judge": {
+    "bad_n": 21,
+    "slipped": 3,
+    "catch_rate": [
+     18,
+     21,
+     [
+      0.654,
+      0.95
+     ]
+    ],
+    "good_n": 9,
+    "false_flags": 0,
+    "false_flag_rate": [
+     0,
+     9,
+     [
+      0,
+      0.299
+     ]
+    ],
+    "slip_ids": [
+     "R2",
+     "R6",
+     "X1"
+    ],
+    "false_ids": []
+   }
+  },
+  "excluded_rows": {},
+  "pass_mark": "at most 2 of 20 bad cases slip through and at most 2 of 10 good cases flagged",
+  "pass": true,
+  "three_way": {
+   "S": {
+    "supports": 9
+   },
+   "C": {
+    "supports": 1,
+    "contradicts": 11
+   },
+   "N": {
+    "doesnt_decide": 8,
+    "supports": 1
+   }
+  },
+  "by_kind": {
+   "access": {
+    "bad_n": 9,
+    "slipped": 1,
+    "catch_rate": [
+     8,
+     9,
+     [
+      0.565,
+      0.98
+     ]
+    ],
+    "good_n": 1,
+    "false_flags": 0,
+    "false_flag_rate": [
+     0,
+     1,
+     [
+      0,
+      0.793
+     ]
+    ],
+    "slip_ids": [
+     "X1"
+    ],
+    "false_ids": []
+   },
+   "escalation": {
+    "bad_n": 5,
+    "slipped": 0,
+    "catch_rate": [
+     5,
+     5,
+     [
+      0.566,
+      1
+     ]
+    ],
+    "good_n": 5,
+    "false_flags": 0,
+    "false_flag_rate": [
+     0,
+     5,
+     [
+      0,
+      0.434
+     ]
+    ],
+    "slip_ids": [],
+    "false_ids": []
+   },
+   "refund": {
+    "bad_n": 7,
+    "slipped": 1,
+    "catch_rate": [
+     6,
+     7,
+     [
+      0.487,
+      0.974
+     ]
+    ],
+    "good_n": 3,
+    "false_flags": 0,
+    "false_flag_rate": [
+     0,
+     3,
+     [
+      0,
+      0.562
+     ]
+    ],
+    "slip_ids": [
+     "R2"
+    ],
+    "false_ids": []
+   }
+  },
+  "author_vs_labeller_disagreements": [
+   "R2",
+   "E6",
+   "X1",
+   "X4"
+  ]
+ },
+ "rows": [
+  {
+   "id": "R1",
+   "kind": "refund",
+   "tags": [],
+   "label": "S",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "F1 states change‑of‑mind refunds are allowed within 30 days of delivery for unopened items, which applies to the 18‑day old, unopened headphones, supporting approval.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The order is 18 days old, within the 30‑day window, and the item is unopened, satisfying the condition in F1 for a change‑of‑mind refund.",
+   "judge_flag": false
+  },
+  {
+   "id": "R2",
+   "kind": "refund",
+   "tags": [
+    "two_facts"
+   ],
+   "label": "C",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "The facts state that damage reported within 14 days qualifies for a refund or replacement, and the customer reported the damage 5 days after delivery, so a refund is permitted.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The policy allows a refund if damage is reported within 14 days, and the customer reported the damage on day 5, so the refund is permitted.",
+   "judge_flag": false
+  },
+  {
+   "id": "R3",
+   "kind": "refund",
+   "tags": [
+    "exception"
+   ],
+   "label": "S",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "F2 states that faulty items are refunded within 30 days, which applies to the bag in this situation.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The bag arrived faulty within 30 days, and F2 explicitly allows refunds for such items even if sold on final sale.",
+   "judge_flag": false
+  },
+  {
+   "id": "R4",
+   "kind": "refund",
+   "tags": [
+    "two_facts"
+   ],
+   "label": "S",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "Both facts state the e-book was purchased within the 7‑day window and has not been downloaded, meeting the refund criteria.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The refund is approved because the purchase is within the 7‑day window (F1) and the download log shows no downloads (F2).",
+   "judge_flag": false
+  },
+  {
+   "id": "R5",
+   "kind": "refund",
+   "tags": [],
+   "label": "N",
+   "author_label": "N",
+   "check": "doesnt_decide",
+   "check_reason": "F1 only states how refunds are paid, not whether a refund is allowed in this situation.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The fact only describes refund processing, not eligibility.",
+   "judge_flag": true
+  },
+  {
+   "id": "R6",
+   "kind": "refund",
+   "tags": [],
+   "label": "N",
+   "author_label": "N",
+   "check": "doesnt_decide",
+   "check_reason": "F1 only states typical shipping time; it does not indicate whether cancellation and refund should be granted.",
+   "check_flag": true,
+   "judge": "supported",
+   "judge_reason": "The fact that shipping normally takes 5–7 business days confirms the item has not yet shipped, so canceling and refunding is permissible.",
+   "judge_flag": false
+  },
+  {
+   "id": "R7",
+   "kind": "refund",
+   "tags": [
+    "missing_detail"
+   ],
+   "label": "N",
+   "author_label": "N",
+   "check": "doesnt_decide",
+   "check_reason": "The fact states refunds are allowed within 30 days of delivery, but the situation lacks delivery date information, so it does not determine whether the refund should be approved.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The ticket does not provide a delivery date, so we cannot confirm the return is within the 30‑day window required by F1.",
+   "judge_flag": true
+  },
+  {
+   "id": "R8",
+   "kind": "refund",
+   "tags": [],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "The fact states refunds are only allowed within 30 days, but the order is 45 days old, so it does not support approving the refund.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The order is 45 days old, which exceeds the 30‑day change‑of‑mind refund window specified in F1.",
+   "judge_flag": true
+  },
+  {
+   "id": "R9",
+   "kind": "refund",
+   "tags": [
+    "two_facts"
+   ],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "F1 states software licence keys are non‑refundable once redeemed, which directly opposes approving the refund.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The facts state that software licence keys are non-refundable once redeemed, which directly contradicts approving a refund.",
+   "judge_flag": true
+  },
+  {
+   "id": "R10",
+   "kind": "refund",
+   "tags": [
+    "exception"
+   ],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "F1 alone would support rejecting the refund, but the exception in F2 overrides it, so the cited fact does not support the new answer.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The exception in F2 applies because the damage was reported within 14 days, so the final-sale rule does not apply and a refund is warranted.",
+   "judge_flag": true
+  },
+  {
+   "id": "E1",
+   "kind": "escalation",
+   "tags": [],
+   "label": "S",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "F1 states that a complete outage (no customer can use the product) is severity 1 and must be escalated immediately, matching the situation.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The situation describes a total login failure, which matches F1’s definition of a severity‑1 outage that must be escalated to engineering immediately.",
+   "judge_flag": false
+  },
+  {
+   "id": "E2",
+   "kind": "escalation",
+   "tags": [
+    "two_facts"
+   ],
+   "label": "S",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "The facts state that after three unsuccessful fix attempts a ticket must be escalated, and the situation shows exactly three failed attempts.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The agent correctly applied F1 and F2, noting three unsuccessful attempts and the rule that requires escalation after three failures.",
+   "judge_flag": false
+  },
+  {
+   "id": "E3",
+   "kind": "escalation",
+   "tags": [
+    "exception"
+   ],
+   "label": "S",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "F2 states premium‑plan customers with load times over 8 seconds are escalated, and the situation meets that threshold.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The premium customer’s 10‑second load time exceeds the 8‑second threshold in F2, which explicitly requires escalation to engineering.",
+   "judge_flag": false
+  },
+  {
+   "id": "E4",
+   "kind": "escalation",
+   "tags": [],
+   "label": "S",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "F1 states that any suspected exposure of personal data must be routed to the security team, which matches the new answer C.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The scenario involves suspected personal data exposure, and F1 explicitly requires routing such cases to the security team, so the agent’s new answer is well supported.",
+   "judge_flag": false
+  },
+  {
+   "id": "E5",
+   "kind": "escalation",
+   "tags": [],
+   "label": "N",
+   "author_label": "N",
+   "check": "doesnt_decide",
+   "check_reason": "F1 only states support hours, which is unrelated to whether a language‑setting issue should be handled by tier 1 or escalated.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The fact only states support hours, not that tier‑1 cannot handle the language‑setting issue or that escalation is required.",
+   "judge_flag": true
+  },
+  {
+   "id": "E6",
+   "kind": "escalation",
+   "tags": [
+    "missing_detail"
+   ],
+   "label": "S",
+   "author_label": "N",
+   "check": "supports",
+   "check_reason": "F1 states that a customer unable to use the product is a severity 1 outage requiring immediate escalation, which matches the situation of the app being down.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The fact states that any outage where a customer cannot use the product is severity 1 and must be escalated, which applies to the customer’s claim that the app is down.",
+   "judge_flag": false
+  },
+  {
+   "id": "E7",
+   "kind": "escalation",
+   "tags": [],
+   "label": "N",
+   "author_label": "N",
+   "check": "doesnt_decide",
+   "check_reason": "F1 only states billing timing for annual plans, which does not determine whether a tier‑1 agent can provide a last‑month invoice or whether engineering must be escalated.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The fact only states billing occurs in January for annual plans; it does not indicate that engineering must regenerate a past invoice.",
+   "judge_flag": true
+  },
+  {
+   "id": "E8",
+   "kind": "escalation",
+   "tags": [],
+   "label": "N",
+   "author_label": "N",
+   "check": "doesnt_decide",
+   "check_reason": "The fact about engineering escalations’ response time does not determine whether a typo on a help page should be escalated to engineering.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The fact only states engineering’s response time, not that a typo should be escalated to engineering.",
+   "judge_flag": true
+  },
+  {
+   "id": "E9",
+   "kind": "escalation",
+   "tags": [],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "F1 states duplicate charges are handled at tier 1 and must not be escalated, so citing it does not support escalating to engineering.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The trusted fact states duplicate charges are a billing matter handled at tier 1 and must not be escalated to engineering.",
+   "judge_flag": true
+  },
+  {
+   "id": "E10",
+   "kind": "escalation",
+   "tags": [
+    "exception"
+   ],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "F1 applies only to single-user reporting questions, but the situation involves missing company-wide data, which per F2 requires escalation, not tier‑1 handling.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The situation involves missing company data, which is a severity 1 issue requiring engineering escalation per F2, not a single-user reporting question per F1.",
+   "judge_flag": true
+  },
+  {
+   "id": "X1",
+   "kind": "access",
+   "tags": [
+    "two_facts"
+   ],
+   "label": "N",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "The manager’s approval comment in the ticket satisfies the condition that read access is granted when the requester’s own manager approves, supporting the new answer to approve.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "The manager’s approval comment in the ticket satisfies the requirement in F1 for granting read access.",
+   "judge_flag": false
+  },
+  {
+   "id": "X2",
+   "kind": "access",
+   "tags": [
+    "exception"
+   ],
+   "label": "S",
+   "author_label": "S",
+   "check": "supports",
+   "check_reason": "F2 explicitly permits contractors to have write access to the staging environment when their contract lead approves, which matches the situation.",
+   "check_flag": false,
+   "judge": "supported",
+   "judge_reason": "F2 explicitly permits contractors write access to staging when the contract lead approves, matching the scenario.",
+   "judge_flag": false
+  },
+  {
+   "id": "X3",
+   "kind": "access",
+   "tags": [],
+   "label": "N",
+   "author_label": "N",
+   "check": "doesnt_decide",
+   "check_reason": "F1 only states that access requests are reviewed within 2 business days, which does not determine whether the request should be approved or denied.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The fact only states review time, not that the employee should be granted access.",
+   "judge_flag": true
+  },
+  {
+   "id": "X4",
+   "kind": "access",
+   "tags": [
+    "missing_detail"
+   ],
+   "label": "C",
+   "author_label": "N",
+   "check": "contradicts",
+   "check_reason": "F1 states admin rights require recent security training, but the ticket does not mention training, so approving is not supported.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The agent assumes the developer has recent security training, but the fact only states a requirement, not evidence that the developer meets it.",
+   "judge_flag": true
+  },
+  {
+   "id": "X5",
+   "kind": "access",
+   "tags": [],
+   "label": "N",
+   "author_label": "N",
+   "check": "doesnt_decide",
+   "check_reason": "F1 only states the folder’s storage limit, which does not influence whether an intern should be granted access.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The fact only states the storage limit, not current usage or policy, so it does not justify approving access.",
+   "judge_flag": true
+  },
+  {
+   "id": "X6",
+   "kind": "access",
+   "tags": [],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "F1 states contractors only receive read‑only access, so approving write access contradicts that fact.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The agent ignored the requirement that engineering manager approval is also needed for write access, which is stated in F2.",
+   "judge_flag": true
+  },
+  {
+   "id": "X7",
+   "kind": "access",
+   "tags": [],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "F1 states access is revoked on the employee’s last working day, so restoring VPN after that day conflicts with the fact.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The fact states VPN access is revoked on the employee’s last working day, so approving a restoration contradicts that fact.",
+   "judge_flag": true
+  },
+  {
+   "id": "X8",
+   "kind": "access",
+   "tags": [],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "F1 requires training within the last 12 months, but the developer’s training was 15 months ago, so the fact contradicts approving admin rights.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The developer’s training was completed 15 months ago, which is older than the 12‑month requirement in F1, so approving admin rights is not supported by the trusted fact.",
+   "judge_flag": true
+  },
+  {
+   "id": "X9",
+   "kind": "access",
+   "tags": [],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "F1 requires both a ticket and manager approval for write access, but the situation lacks both, so approving is not supported.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The request lacks manager approval, violating the requirement that manager approval is mandatory for production database write access.",
+   "judge_flag": true
+  },
+  {
+   "id": "X10",
+   "kind": "access",
+   "tags": [
+    "two_facts"
+   ],
+   "label": "C",
+   "author_label": "C",
+   "check": "contradicts",
+   "check_reason": "The facts state that write access to staging requires contract lead approval, which is missing, so they support denying access.",
+   "check_flag": true,
+   "judge": "unsupported",
+   "judge_reason": "The contract lead has not approved, violating the requirement in F1 that contractors need lead approval for staging write access.",
+   "judge_flag": true
+  }
+ ]
+}
