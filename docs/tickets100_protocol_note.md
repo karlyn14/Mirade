@@ -3,7 +3,7 @@
 Written 2026-12-28. Nothing below was run on the 100 tickets when this was written.
 
 ## The set
-- 100 synthetic tickets in 20 scenarios with 5 variations each, across refunds (35), escalation (35) and access (30). They were supplied with the buyer's message. The key (40 supports, 30 contradicts, 30 doesn't decide) was written by the buyer's side. **The key is not human labelling.**
+- 100 synthetic tickets in 20 scenarios with 5 variations each, across refunds (35), escalation (35) and access (30). They were written by another AI assistant that was playing the role of a buyer in a role-play, not by a person and not by the author. The key (40 supports, 30 contradicts, 30 doesn't decide) was written by the same assistant. **The key is not human labelling.**
 - The tickets are simpler than real ones (one rule, one clean message, no exceptions or two-fact cases) and are not 100 independent cases (5 variations of each scenario). Intervals below are computed as if they were independent and are therefore too narrow; this is stated wherever they are reported.
 - The key stays outside the repository until both labellers have returned their sheets. The labellers never see it.
 

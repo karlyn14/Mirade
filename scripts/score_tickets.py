@@ -97,7 +97,7 @@ def main():
                       "LEAD ONLY (fewer than 30 unsupported cases agreed)" if not conds["at_least_30_unsupported"] else "FAIL")
     res["limits"] = ["20 scenarios with 5 variations each, so the cases are not 100 independent ones",
                      "tickets are simpler than real ones: one rule, one clean message",
-                     "tickets and key were written by the buyer's side; the key is not human labelling"]
+                     "tickets and key were written by an AI assistant, not by a person; the key is not human labelling"]
     fam_of = {r["id"]: r.get("family") for r in rows}
     res["families_with_a_check_miss_or_false_alarm"] = sorted({fam_of[i] for i in c["missed_ids"] + c["false_alarm_ids"]} - {None})
     print(json.dumps(res, indent=1))
