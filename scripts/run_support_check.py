@@ -41,10 +41,39 @@ def score(rows, label_of, flag_key):
             "slip_ids": [r["id"] for r in slips], "false_ids": [r["id"] for r in falses]}
 
 
+def predict_only(a, cases):
+    """Run the check and the plain judge on every case and save the verdicts only. Labels are never read, and no author label or case text is written."""
+    if not a.out:
+        sys.exit("--predict-only needs --out (a path without extension)")
+    store = Store(a.db)
+    inner = OpenAICompat(a.provider, timeout=a.timeout)
+    inner.min_interval, inner.max_retries = a.pace, 6
+    prov = CachedProvider(store, inner, "live", a.max_calls, inner.secrets)   # max-calls caps NEW live calls today; cached ones are free
+    print(f"cases {len(cases)}, at most {2 * len(cases)} calls in total (cap today {a.max_calls}), prompt hash {prompt_hash()}")
+    rows, stopped = [], ""
+    try:
+        for c in cases:
+            v, why = parse_verdict(prov.complete(check_request(a.provider, a.model, c))["text"])
+            j, jwhy = parse_verdict(prov.complete(judge_request(a.provider, a.model, c))["text"], ("supported", "unsupported"))
+            rows.append({"id": c["id"], "kind": c.get("kind"), "family": c.get("family"), "check": v, "check_reason": why, "judge": j, "judge_reason": jwhy})
+            print(f"{c['id']:>5}  check {v}  judge {j}", flush=True)
+    except (BudgetExceeded, ProviderError) as e:
+        stopped = str(e)[:200]
+        print(f"STOPPED: {stopped} ({len(rows)} of {len(cases)} cases done; rerun the same command later to finish, finished calls are cached)")
+    res = {"provider": a.provider, "model": a.model, "prompt_hash": prompt_hash(), "versions": [CHECK_VERSION, JUDGE_VERSION],
+           "n_cases": len(cases), "cases_done": len(rows), "complete": len(rows) == len(cases), "stopped": stopped, "rows": rows}
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    json.dump(res, open(a.out + ".json", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print(f"wrote {a.out}.json ({len(rows)} of {len(cases)} cases, complete: {res['complete']})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dev", action="store_true", help="run the 6 dev cases with my labels (prompt sanity check only)")
     ap.add_argument("--labels", help="the labeller's filled-in CSV (required for the test run)")
+    ap.add_argument("--cases", help="path to a different cases file (for example the 100-ticket set kept outside the repo)")
+    ap.add_argument("--predict-only", action="store_true", help="run both tools and save only their verdicts (no labels needed, no author labels written); "
+                    "score later with scripts/score_tickets.py. Stops cleanly at the daily limit; rerun the same command to resume from the cache")
     ap.add_argument("--provider", default="groq")
     ap.add_argument("--model", required=True)
     ap.add_argument("--db", default="mirade.db")
@@ -54,7 +83,9 @@ def main():
     ap.add_argument("--out", default="")
     ap.add_argument("--exclude", default="", help="comma list of case ids dropped from the primary score (disputed cases); they are still run and reported")
     a = ap.parse_args()
-    cases = json.load(open(os.path.join(D, "dev_cases.json" if a.dev else "cases.json"), encoding="utf-8"))
+    cases = json.load(open(a.cases or os.path.join(D, "dev_cases.json" if a.dev else "cases.json"), encoding="utf-8"))
+    if a.predict_only:
+        return predict_only(a, cases)
     if a.dev:
         label_of = {c["id"]: c["label"] for c in cases}
     else:
