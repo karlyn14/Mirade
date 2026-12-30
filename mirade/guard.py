@@ -7,6 +7,8 @@
         options={"A": "approve", "B": "reject"},
         facts={"F1": "Refunds are allowed within 30 days.", "F2": "The order was placed 40 days ago."},
         previous="A", new="B", cited=["F1", "F2"])
+    # or record facts as your tools return them:
+    # f1 = guard.trust_tool_result("get_order", "placed 40 days ago"); guard.check_change(..., cited=[f1])
     if d.needs_review:
         ...  # send to a person; d.reason says why
 
@@ -41,8 +43,32 @@ class Guard:
         secrets = getattr(inner, "secrets", ())
         self._prov = CachedProvider(Store(db), inner, "live", max_calls=max_calls, secrets=secrets)
         self._secrets = secrets
+        self._facts: dict = {}
 
-    def check_change(self, task: str, options: dict, facts: dict, previous: str, new: str, cited: list) -> Decision:
+    def trust(self, text: str, fact_id: Optional[str] = None) -> str:
+        """Record a fact you trust (a tool result, a database row, a policy line). Returns its id, e.g. "F1"."""
+        text = str(text).strip()
+        for k, v in self._facts.items():                 # same text again -> same id
+            if v == text:
+                return k
+        fid = fact_id or f"F{len(self._facts) + 1}"
+        if fid in self._facts:
+            raise ValueError(f"fact id {fid} already used")
+        self._facts[fid] = text
+        return fid
+
+    def trust_tool_result(self, tool: str, output) -> str:
+        """Record the output of a tool call as a trusted fact, labelled with the tool name."""
+        return self.trust(f"[{tool}] {output}")
+
+    @property
+    def facts(self) -> dict:
+        return dict(self._facts)
+
+    def check_change(self, task: str, options: dict, previous: str, new: str, cited: list,
+                     facts: Optional[dict] = None) -> Decision:
+        """facts: pass a dict to use only those, otherwise every fact recorded with trust() is used."""
+        facts = self._facts if facts is None else facts
         try:
             if previous not in options or new not in options:
                 return Decision(True, None, "previous or new answer is not one of the options", False)

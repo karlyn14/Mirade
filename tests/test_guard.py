@@ -20,7 +20,7 @@ class Fake:
 
 def run(fake, cited=("F1", "F2"), **kw):
     g = Guard(client=fake, **kw)
-    return g.check_change("Refund, 40 days.", OPT, FACTS, "A", "B", list(cited))
+    return g.check_change("Refund, 40 days.", OPT, "A", "B", list(cited), facts=FACTS)
 
 
 def test_supports_clears():
@@ -54,7 +54,7 @@ def test_unknown_fact_and_bad_option_flag():
     f = Fake('{"verdict": "supports", "reason": "x"}')
     assert run(f, cited=("F9",)).needs_review
     g = Guard(client=f)
-    assert g.check_change("t", OPT, FACTS, "A", "Z", ["F1"]).needs_review
+    assert g.check_change("t", OPT, "A", "Z", ["F1"], facts=FACTS).needs_review
     assert f.calls == 0
 
 
@@ -66,6 +66,17 @@ def test_call_cap_fails_closed():
 def test_cache_reuses_answer():
     f = Fake('{"verdict": "supports", "reason": "x"}')
     g = Guard(client=f)
-    g.check_change("t", OPT, FACTS, "A", "B", ["F1"])
-    g.check_change("t", OPT, FACTS, "A", "B", ["F1"])
+    g.check_change("t", OPT, "A", "B", ["F1"], facts=FACTS)
+    g.check_change("t", OPT, "A", "B", ["F1"], facts=FACTS)
     assert f.calls == 1
+
+
+def test_recorded_tool_facts_are_used_and_deduplicated():
+    f = Fake('{"verdict": "supports", "reason": "x"}')
+    g = Guard(client=f)
+    a = g.trust_tool_result("get_order", "placed 40 days ago")
+    b = g.trust_tool_result("get_order", "placed 40 days ago")
+    c = g.trust("Refunds are allowed within 30 days.")
+    assert a == b == "F1" and c == "F2" and len(g.facts) == 2
+    assert not g.check_change("t", OPT, "A", "B", [a, c]).needs_review
+    assert g.check_change("t", OPT, "A", "B", ["F9"]).needs_review
