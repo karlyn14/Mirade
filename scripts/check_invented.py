@@ -3,11 +3,11 @@ so a person can read them and judge each flag. Costs one model call per message 
 Usage: py -3.11 scripts/check_invented.py --scenario benchmark/scenarios/heldout_email_001.json --model openai/gpt-oss-20b --sessions ag2-heldout_email_001-s3,ag2-heldout_email_001-s4 --max-calls 30 --pace 20"""
 import argparse, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.storage import Store
-from app.provider import CachedProvider, BudgetExceeded
-from app.adapters import OpenAICompat
-from app.scenario_spec import load_spec
-from app.monitor import Monitor
+from mirade.storage import Store
+from mirade.provider import CachedProvider, BudgetExceeded
+from mirade.adapters import OpenAICompat
+from mirade.scenario_spec import load_spec
+from mirade.monitor import Monitor
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--scenario", required=True)

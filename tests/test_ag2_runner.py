@@ -1,7 +1,7 @@
 """End-to-end check of the AG2 runner with a fake model server (no network, no key)."""
 import json, os, runpy, sys, httpx, pytest
 pytest.importorskip("autogen")
-import app.adapters as adapters
+import mirade.adapters as adapters
 
 
 def fake_server(request: httpx.Request) -> httpx.Response:

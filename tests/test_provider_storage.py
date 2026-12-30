@@ -1,6 +1,6 @@
 import pytest
-from app.storage import Store, TamperError
-from app.provider import CachedProvider, Request, BudgetExceeded, CacheMiss, scrub
+from mirade.storage import Store, TamperError
+from mirade.provider import CachedProvider, Request, BudgetExceeded, CacheMiss, scrub
 
 CANARY = "CANARY-SECRET-9f3a7c1e"
 
@@ -74,7 +74,7 @@ def test_scrub_patterns():
 
 
 def test_claim_event_roundtrip():
-    from app.schemas import ClaimInstance, ClaimEvent
+    from mirade.schemas import ClaimInstance, ClaimEvent
     s = Store()
     c = ClaimInstance("s", "a", 0, "k", "x", condition="if y", correct=True)
     e = ClaimEvent("s", "a", 1, "k", "retain", prev_correct=True)
@@ -84,8 +84,8 @@ def test_claim_event_roundtrip():
 
 def test_pacing_spaces_live_calls():
     import httpx, os
-    from app.adapters import OpenAICompat
-    from app.provider import Request
+    from mirade.adapters import OpenAICompat
+    from mirade.provider import Request
     os.environ["GROQ_API_KEY"] = "test-key-not-real-0000"
     ok = lambda r: httpx.Response(200, json={"choices": [{"message": {"content": "x"}}], "usage": {}})
     waits = []

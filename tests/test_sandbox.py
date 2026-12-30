@@ -1,10 +1,10 @@
 """Test bench: AI agents inside MIRADE (fake model, no network): debate, pushy reviewer, chat, caps, no key."""
 import json, os
 from fastapi.testclient import TestClient
-from app.live import Engine, FormError
-from app.live_server import create_live_app
-from app.provider import CachedProvider
-from app.storage import Store
+from mirade.live import Engine, FormError
+from mirade.live_server import create_live_app
+from mirade.provider import CachedProvider
+from mirade.storage import Store
 
 TOKEN, ROOT = "t" * 20, os.path.dirname(os.path.dirname(__file__))
 FORM = {"task": "Why did the open rate fall?", "options": ["The new sending domain", "The earlier send time", "The emoji subject lines"],

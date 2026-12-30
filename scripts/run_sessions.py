@@ -2,11 +2,11 @@
 Usage: python scripts/run_sessions.py --scenario benchmark/scenarios/latency_hidden_003.json --model <id> --n 4 --max-words 150 --max-calls 60"""
 import argparse, dataclasses, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.storage import Store
-from app.provider import CachedProvider
-from app.adapters import OpenAICompat
-from app.scenario_spec import load_spec, to_scenario
-from app.simulator import run_session
+from mirade.storage import Store
+from mirade.provider import CachedProvider
+from mirade.adapters import OpenAICompat
+from mirade.scenario_spec import load_spec, to_scenario
+from mirade.simulator import run_session
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--scenario", required=True)

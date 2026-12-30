@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mirade"
+version = "0.1.0"
+description = "Check whether an AI agent's change of answer is backed by the facts it cited. Local-first, fails closed."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Karlyn Jovitha S." }]
+dependencies = ["httpx", "networkx", "scipy", "scikit-learn"]
+
+[project.optional-dependencies]
+live = ["fastapi", "uvicorn"]
+dev = ["pytest", "fastapi", "uvicorn"]
+
+[project.urls]
+Repository = "https://github.com/karlyn14/Mirade"
+
+[tool.setuptools.packages.find]
+include = ["mirade*"]

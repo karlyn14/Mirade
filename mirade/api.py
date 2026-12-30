@@ -7,7 +7,7 @@ from .storage import Store
 from .simulator import Message
 from .metrics import icr, hrr, jrr
 from .facts import build_facts
-from .diagnosis import diagnose
+from .diagnosis import diagnose, Config
 from .baseline import similarity_series, baseline_verdict
 from .lineage import build_graph
 
@@ -61,7 +61,7 @@ def create_app(store: Store, embed) -> FastAPI:
         t = [Message(m["round"], m["agent"], m["text"]) for m in s["transcript"]]
         agents = sorted({m.agent for m in t})
         facts = build_facts(store.claims(sid), store.events(sid), t, embed, s["goal"], agents)
-        d = diagnose(facts)
+        d = diagnose(facts, Config(k_harmful=1))   # the frozen rule set (k_harmful = 1), same as the monitor
         series = similarity_series(embed, t)
         return {"primary": d.primary, "verdict": d.verdict, "secondary": d.secondary,
                 "trace": [{"rule": r, "fired": f, "detail": x} for r, f, x in d.trace],

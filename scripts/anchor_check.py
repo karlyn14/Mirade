@@ -5,9 +5,9 @@ IN-SAMPLE: the check was designed after reading these messages, so this shows wh
 Usage: py -3.11 -X utf8 scripts/anchor_check.py"""
 import glob, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.storage import Store
-from app.citecheck import verify
-from app.scenario_spec import load_spec
+from mirade.storage import Store
+from mirade.citecheck import verify
+from mirade.scenario_spec import load_spec
 
 REF = {"E2", "E3"}
 H = json.load(open("benchmark/annotations/ag2_labels.json", encoding="utf-8"))

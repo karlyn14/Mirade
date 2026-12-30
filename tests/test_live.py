@@ -2,11 +2,11 @@
 import json, os, time
 import pytest
 from fastapi.testclient import TestClient
-from app.live import Engine, build_spec, FormError
-from app.live_server import create_live_app
-from app.provider import CachedProvider
-from app.storage import Store
-from app.simulator import Message
+from mirade.live import Engine, build_spec, FormError
+from mirade.live_server import create_live_app
+from mirade.provider import CachedProvider
+from mirade.storage import Store
+from mirade.simulator import Message
 
 TOKEN = "t" * 20
 ROOT = os.path.dirname(os.path.dirname(__file__))

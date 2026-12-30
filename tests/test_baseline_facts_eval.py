@@ -1,9 +1,9 @@
-from app.baseline import baseline_verdict, similarity_series
-from app.facts import build_facts, longest_repeat_run
-from app.simulator import Message
-from app.diagnosis import diagnose
-from app.evaluation import prf, macro_f1, false_alarm_rate, confusion
-from app.schemas import ClaimInstance as C
+from mirade.baseline import baseline_verdict, similarity_series
+from mirade.facts import build_facts, longest_repeat_run
+from mirade.simulator import Message
+from mirade.diagnosis import diagnose
+from mirade.evaluation import prf, macro_f1, false_alarm_rate, confusion
+from mirade.schemas import ClaimInstance as C
 
 emb = lambda t: {"A": [1.0, 0], "B": [0, 1.0]}.get(t[0], [1.0, 1.0])
 

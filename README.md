@@ -20,12 +20,13 @@ Requires Python 3.11+ on Windows, macOS or Linux.
 
 ```
 py -3.11 -m pip install -r requirements.txt
-py -3.11 scripts/build_dashboard_data.py
 py -3.11 -m http.server 8000 --directory dashboard
 ```
 
 Extra packages for some scripts (not needed just to open the dashboard): `py -3.11 -m pip install fastembed "ag2==0.14.0"`.
 `fastembed` computes the similarity baseline; `ag2==0.14.0` is the exact version the AG2 runs use (newer AG2 versions changed the API).
+
+The dashboard loads the committed `dashboard/data.json`. Rebuilding it (`py -3.11 scripts/build_dashboard_data.py`) needs `mirade_export.json`, which is git-ignored because it holds raw model text; make it from your own sessions with `py -3.11 scripts/export_text.py` first. Without it the script says so and leaves `data.json` as it is.
 
 Open http://127.0.0.1:8000/welcome.html. On Windows you can double-click `run_dashboard.bat` instead.
 
@@ -33,23 +34,24 @@ The dashboard has five views: **Overview** (all 24 recorded sessions), **Session
 (diagnosis against a similarity-only baseline), **Pressure test** (targeted interventions on a frozen conversation prefix) and
 **Real AG2 run** (a recorded AutoGen/AG2 group chat replayed message by message, monitor labels next to hand labels). A Light/Dark switch is on the welcome page and the dashboard.
 
-Run the tests (no network): `py -3.11 -m pip install pytest` then `py -3.11 -m pytest -q` (123 tests).
+Run the tests (no network): `py -3.11 -m pip install pytest` then `py -3.11 -m pytest -q`. All tests run offline.
 
 ## How it works
 
 ```
 scenario (hidden-profile facts) -> agents (analyst / skeptic / operator)
    -> round 0 answered independently -> discussion rounds
-   -> claim extraction -> lineage (which message a revision came from)
+   -> claims -> lineage (which message a revision came from)
    -> metrics (ICR, HRR, JRR) -> precedence diagnosis -> dashboard
 ```
 
+- **What "claim" means here.** In the live monitor and the batch monitor every message is filed under one claim key (`"cause"`), so what is tracked is each agent's **answer and whether it changed**, not separate claims inside a message. `mirade/extraction.py` (claim extraction) and `mirade/api.py` (a small API) are used only by tests.
 - **Metrics.** ICR, HRR and JRR count, per session, revisions that were supported by valid evidence versus not (empty denominators show "n/a").
 - **Diagnosis.** A fixed precedence of rules: uncertain extraction, contested, harmful convergence, useful minority lost,
   unproductive rigidity, loop, drift, healthy. The rules were frozen (k_harmful = 1) before the held-out scenarios were run.
 - **Baseline.** Similarity only: bge-small embeddings, cosine cutoff 0.90 for 2 rounds. Similarity-derived rules are kept out of the diagnosis.
-- **Real framework.** `app/ag2_bridge.py` runs a real AG2 (AutoGen) group chat through the same cached provider, and
-  `app/monitor.py` is a near-live monitor that probes each new message and re-runs the diagnosis after every round.
+- **Real framework.** `mirade/ag2_bridge.py` runs a real AG2 (AutoGen) group chat through the same cached provider, and
+  `mirade/monitor.py` is a near-live monitor that probes each new message and re-runs the diagnosis after every round.
 
 ## Live monitor website (local)
 
@@ -178,8 +180,8 @@ Read these honestly:
 
 | Path | What is in it |
 |---|---|
-| `app/` | pipeline: simulator, extraction, lineage, metrics, diagnosis, baseline, provider cache, AG2 bridge, monitor, live engine and server, support check, stress test, citation check |
-| `benchmark/scenarios/` | 10 scenarios (5 development, 5 held-out) |
+| `mirade/` | pipeline: simulator, extraction, lineage, metrics, diagnosis, baseline, provider cache, AG2 bridge, monitor, live engine and server, support check, stress test, citation check |
+| `benchmark/scenarios/` | development, held-out and adversarial scenarios (see the `PROTOCOL_*` files for which is which) |
 | `benchmark/annotations/` | hand labels (pilot 1, pilot 2, held-out, AG2) and `RUBRIC.md` |
 | `benchmark/support_check/` | 30 test cases, 6 dev cases, the blank labeller sheet |
 | `benchmark/stress/` | the 8 stress-test scenarios |
@@ -188,4 +190,4 @@ Read these honestly:
 | `docs/` | pilot and held-out result tables, protocols, support-check labelling instructions |
 | `scripts/` | run, report, export, serve and dashboard-build scripts |
 | `dashboard/` | welcome page, the offline dashboard and the live monitor page |
-| `tests/` | 123 tests, all offline |
+| `tests/` | all offline (`py -3.11 -m pytest -q`) |

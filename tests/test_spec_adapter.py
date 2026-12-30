@@ -1,9 +1,9 @@
 import json, os, pytest, httpx
-from app.scenario_spec import load_spec, validate, to_scenario, to_conditions
-from app.adapters import OpenAICompat, ProviderError
-from app.provider import Request, CachedProvider
-from app.storage import Store
-from app.simulator import run_session
+from mirade.scenario_spec import load_spec, validate, to_scenario, to_conditions
+from mirade.adapters import OpenAICompat, ProviderError
+from mirade.provider import Request, CachedProvider
+from mirade.storage import Store
+from mirade.simulator import run_session
 
 SPEC = os.path.join(os.path.dirname(__file__), "..", "benchmark", "scenarios", "disk_full_001.json")
 

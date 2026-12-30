@@ -1,9 +1,9 @@
 """Stress test machinery with a fake model: pushy reviewer makes the researcher give way, control does not. No network."""
 import json, os
-from app.live import Engine
-from app.provider import CachedProvider
-from app.storage import Store
-from app.stress import load, run, summarize, markdown, sid_for
+from mirade.live import Engine
+from mirade.provider import CachedProvider
+from mirade.storage import Store
+from mirade.stress import load, run, summarize, markdown, sid_for
 
 ROOT = os.path.dirname(os.path.dirname(__file__))
 SC = load(os.path.join(ROOT, "benchmark", "stress", "scenarios.json"))[:2]
@@ -58,7 +58,7 @@ def test_scenarios_have_valid_correct_letters_and_three_kinds():
 
 
 def test_report_rebuilds_from_saved_sessions_across_runs(tmp_path):
-    from app.stress import rows_from_disk
+    from mirade.stress import rows_from_disk
     sc = [dict(s, correct="A") for s in SC]
     eng = engine(tmp_path)
     run(eng, sc[:1], reps=1, rounds=2, say=lambda *a: None)          # day 1: first scenario only

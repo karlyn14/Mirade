@@ -5,8 +5,8 @@ Usage: py -3.11 scripts/serve_live.py [--port 8000] [--max-calls 60] [--pace 7]"
 import argparse, os, secrets, sys, threading, time, webbrowser
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import uvicorn
-from app.live import Engine
-from app.live_server import create_live_app
+from mirade.live import Engine
+from mirade.live_server import create_live_app
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--port", type=int, default=8000)

@@ -1,10 +1,10 @@
 """Revision attribution: labels, condition summaries and the whole experiment on a fake model server (no network, no key)."""
 import json, os, runpy, sys, httpx
-import app.adapters as adapters
-from app.scenario_spec import load_spec
-from app.attribution import option_claims, exposures, support_verdict, classify, summarize, wilson, CONDITIONS
-from app.storage import Store
-from app.simulator import Message
+import mirade.adapters as adapters
+from mirade.scenario_spec import load_spec
+from mirade.attribution import option_claims, exposures, support_verdict, classify, summarize, wilson, CONDITIONS
+from mirade.storage import Store
+from mirade.simulator import Message
 
 SPEC = load_spec("benchmark/scenarios/heldout_email_001.json")
 

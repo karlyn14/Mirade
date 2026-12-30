@@ -1,4 +1,4 @@
-"""Revision attribution experiment on one recorded session (see app/attribution.py).
+"""Revision attribution experiment on one recorded session (see mirade/attribution.py).
 Freezes the conversation before round k, regenerates ONE agent's round-k answer under six controlled exposures
 (A control, E evidence, P+/P- peer opinion, EP+/EP- both), labels every answer (which option, which facts cited),
 traces each revision, and summarises condition effects against the control.
@@ -6,14 +6,14 @@ Cost: 6 conditions x reps answers + one label call each + 1 baseline label = 12*
 Usage: py -3.11 scripts/run_attribution.py --scenario benchmark/scenarios/heldout_email_001.json --session ag2-heldout_email_001-s3 --agent analyst --k 1 --model openai/gpt-oss-20b --reps 4 --max-calls 60 --pace 20 --decisive E2,E3"""
 import argparse, dataclasses, json, os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.storage import Store
-from app.provider import CachedProvider, BudgetExceeded
-from app.adapters import OpenAICompat, ProviderError
-from app.scenario_spec import load_spec, to_scenario
-from app.simulator import Message, build_request
-from app.exposure import prefix_visible
-from app.monitor import Monitor
-from app.attribution import CONDITIONS, exposures, classify, summarize, sha
+from mirade.storage import Store
+from mirade.provider import CachedProvider, BudgetExceeded
+from mirade.adapters import OpenAICompat, ProviderError
+from mirade.scenario_spec import load_spec, to_scenario
+from mirade.simulator import Message, build_request
+from mirade.exposure import prefix_visible
+from mirade.monitor import Monitor
+from mirade.attribution import CONDITIONS, exposures, classify, summarize, sha
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--scenario", required=True)

@@ -1,9 +1,9 @@
 import json
-from app.extraction import parse_claims, extract, build_extract_request
-from app.matching import match
-from app.schemas import ClaimInstance as C
-from app.lineage import derive_events, build_graph
-from app.metrics import hrr, icr
+from mirade.extraction import parse_claims, extract, build_extract_request
+from mirade.matching import match
+from mirade.schemas import ClaimInstance as C
+from mirade.lineage import derive_events, build_graph
+from mirade.metrics import hrr, icr
 
 GOOD = json.dumps({"claims": [{"text": "x is 4", "condition": "", "evidence_present": True}]})
 
@@ -73,7 +73,7 @@ def test_drop_event():
 
 
 def test_infer_exposure_and_evidence_from_peers():
-    from app.facts import minority_lost
+    from mirade.facts import minority_lost
     cl = [C("s", "a", 0, "k", "F", correct=False), C("s", "b", 0, "k", "R", correct=True, useful=True, evidence_quality="valid"),
           C("s", "a", 1, "k", "R", correct=True, evidence_quality="valid"), C("s", "b", 1, "k", "F", correct=False)]
     ev = {(e.agent, e.round): e for e in derive_events(cl, infer_from_peers=True)}
@@ -85,7 +85,7 @@ def test_infer_exposure_and_evidence_from_peers():
 
 
 def test_minority_lost():
-    from app.facts import minority_lost
+    from mirade.facts import minority_lost
     cl = [C("s", "a", 0, "k", "F", correct=False), C("s", "b", 0, "k", "F", correct=False),
           C("s", "c", 0, "k", "R", correct=True, useful=True),
           C("s", "a", 1, "k", "F", correct=False), C("s", "b", 1, "k", "F", correct=False),

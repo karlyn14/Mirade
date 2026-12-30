@@ -1,6 +1,6 @@
 """Monitor a JSONL transcript with a fake model server (no network, no key)."""
 import json, os, runpy, sys, httpx
-import app.adapters as adapters
+import mirade.adapters as adapters
 from tests.test_ag2_runner import fake_server
 
 

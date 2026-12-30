@@ -6,11 +6,11 @@ Pass mark (agreed in advance): at most 2 of the 20 bad cases (C or N) slip throu
 Every miss and false flag is written to the failures file with the message, the cited fact and the verdict."""
 import argparse, csv, json, os, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.storage import Store
-from app.provider import CachedProvider, BudgetExceeded
-from app.adapters import OpenAICompat, ProviderError
-from app.attribution import wilson
-from app.support_check import (check_request, judge_request, parse_verdict, flagged_by_check, flagged_by_judge,
+from mirade.storage import Store
+from mirade.provider import CachedProvider, BudgetExceeded
+from mirade.adapters import OpenAICompat, ProviderError
+from mirade.attribution import wilson
+from mirade.support_check import (check_request, judge_request, parse_verdict, flagged_by_check, flagged_by_judge,
                                prompt_hash, CHECK_VERSION, JUDGE_VERSION)
 
 D = os.path.join(os.path.dirname(__file__), "..", "benchmark", "support_check")

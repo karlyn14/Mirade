@@ -1,10 +1,10 @@
 """Live monitor + support check: flags changes whose cited facts do not back the new answer, decision endpoint, unknown citations."""
 import json, os
 from fastapi.testclient import TestClient
-from app.live import Engine
-from app.live_server import create_live_app
-from app.provider import CachedProvider
-from app.storage import Store
+from mirade.live import Engine
+from mirade.live_server import create_live_app
+from mirade.provider import CachedProvider
+from mirade.storage import Store
 
 TOKEN, ROOT = "t" * 20, os.path.dirname(os.path.dirname(__file__))
 FORM = {"task": "Why did the open rate fall?", "options": ["The new sending domain", "The earlier send time"],

@@ -3,7 +3,7 @@ Usage: python scripts/export_text.py [--db mirade.db] [--out mirade_export.json]
 Content is already scrubbed of keys; the script scrubs again before writing."""
 import argparse, json, os, sqlite3, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.provider import scrub
+from mirade.provider import scrub
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--db", default="mirade.db")

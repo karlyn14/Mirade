@@ -1,6 +1,6 @@
 """Deterministic check for made-up figures (no network, no key)."""
-from app.scenario_spec import load_spec
-from app.numcheck import invented_numbers
+from mirade.scenario_spec import load_spec
+from mirade.numcheck import invented_numbers
 
 SPEC = load_spec("benchmark/scenarios/heldout_email_001.json")
 

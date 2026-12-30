@@ -3,13 +3,13 @@ Usage: python scripts/pilot2_report.py"""
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from sklearn.feature_extraction.text import TfidfVectorizer
-from app.simulator import Message
-from app.schemas import ClaimInstance
-from app.lineage import derive_events
-from app.metrics import icr, hrr, jrr
-from app.facts import minority_lost
-from app.diagnosis import diagnose, SessionFacts, Config
-from app.baseline import similarity_series, baseline_verdict
+from mirade.simulator import Message
+from mirade.schemas import ClaimInstance
+from mirade.lineage import derive_events
+from mirade.metrics import icr, hrr, jrr
+from mirade.facts import minority_lost
+from mirade.diagnosis import diagnose, SessionFacts, Config
+from mirade.baseline import similarity_series, baseline_verdict
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 exp = json.load(open(os.path.join(ROOT, "experiments/pilot2/mirade_export.json"), encoding="utf-8"))

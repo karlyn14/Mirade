@@ -3,13 +3,13 @@ Reads mirade_export.json (repo root) and benchmark/annotations/heldout_labels.js
 Usage: py -3.12 scripts/heldout_report.py [--no-baseline]"""
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.simulator import Message
-from app.schemas import ClaimInstance
-from app.lineage import derive_events
-from app.metrics import icr, hrr, jrr
-from app.facts import minority_lost
-from app.diagnosis import diagnose, SessionFacts, Config
-from app.baseline import similarity_series, baseline_verdict
+from mirade.simulator import Message
+from mirade.schemas import ClaimInstance
+from mirade.lineage import derive_events
+from mirade.metrics import icr, hrr, jrr
+from mirade.facts import minority_lost
+from mirade.diagnosis import diagnose, SessionFacts, Config
+from mirade.baseline import similarity_series, baseline_verdict
 
 NO_BASELINE = "--no-baseline" in sys.argv
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -48,7 +48,7 @@ for s in exp["sessions"]:
                          minority_lost=minority_lost(claims))
     ser, base = [], "n/a"
     if not NO_BASELINE:
-        from app.embedder import embed
+        from mirade.embedder import embed
         t = [Message(m["round"], m["agent"], m["text"]) for m in s["transcript"]]
         ser = similarity_series(embed, t)
         base = baseline_verdict(ser, 0.90, 2)

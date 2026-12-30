@@ -1,7 +1,7 @@
 """Support check: case file integrity, prompt content, parsing, scoring pass mark. No network."""
 import json, os, subprocess, sys
 from collections import Counter
-from app.support_check import (check_request, judge_request, parse_verdict, flagged_by_check, flagged_by_judge, prompt_hash)
+from mirade.support_check import (check_request, judge_request, parse_verdict, flagged_by_check, flagged_by_judge, prompt_hash)
 
 D = os.path.join(os.path.dirname(os.path.dirname(__file__)), "benchmark", "support_check")
 CASES = json.load(open(os.path.join(D, "cases.json"), encoding="utf-8"))
@@ -84,7 +84,7 @@ def test_read_labels_maps_sheet_rows_back_to_cases(tmp_path):
 def test_exclude_drops_disputed_case_from_primary_score_only(tmp_path, monkeypatch):
     """A fake model flags everything as 'contradicts'/'unsupported'; excluding R8 must shrink the primary score by one bad case."""
     import csv, runpy, httpx
-    import app.adapters as adapters
+    import mirade.adapters as adapters
     order = json.load(open(os.path.join(D, "sheet_order.json"), encoding="utf-8"))
     lab = tmp_path / "labels.csv"
     with open(lab, "w", newline="", encoding="utf-8") as f:

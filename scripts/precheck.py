@@ -2,11 +2,11 @@
 Usage: python scripts/precheck.py --provider groq --model <id> --reps 4 --max-calls 60 [--dry-run]"""
 import argparse, glob, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.storage import Store
-from app.provider import CachedProvider
-from app.adapters import OpenAICompat
-from app.scenario_spec import load_spec, to_scenario
-from app.precheck import run_precheck
+from mirade.storage import Store
+from mirade.provider import CachedProvider
+from mirade.adapters import OpenAICompat
+from mirade.scenario_spec import load_spec, to_scenario
+from mirade.precheck import run_precheck
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--dir", default="benchmark/scenarios")

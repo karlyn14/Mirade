@@ -1,9 +1,9 @@
 from fastapi.testclient import TestClient
-from app.api import create_app
-from app.storage import Store
-from app.simulator import Message
-from app.schemas import ClaimInstance as C
-from app.lineage import derive_events
+from mirade.api import create_app
+from mirade.storage import Store
+from mirade.simulator import Message
+from mirade.schemas import ClaimInstance as C
+from mirade.lineage import derive_events
 
 emb = lambda t: [1.0, 0.0] if t.startswith("A") else [0.0, 1.0]
 

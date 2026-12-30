@@ -5,10 +5,10 @@ Local model: set OLLAMA_API_KEY to any text first. Calls: at most 2 per trace (a
 Use --limit 20 first for a quick trial. The data files stay OUTSIDE the project folder (they are large and not ours)."""
 import argparse, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.storage import Store
-from app.provider import CachedProvider, BudgetExceeded
-from app.adapters import OpenAICompat, ProviderError
-from app.mast_mmlu import (split_msgs, build_index, question_of, gold_for, pattern_letter, final_letter, msg_text,
+from mirade.storage import Store
+from mirade.provider import CachedProvider, BudgetExceeded
+from mirade.adapters import OpenAICompat, ProviderError
+from mirade.mast_mmlu import (split_msgs, build_index, question_of, gold_for, pattern_letter, final_letter, msg_text,
                            extract_request, parse_letter, summarise, SOLVERS, L)
 
 ap = argparse.ArgumentParser()

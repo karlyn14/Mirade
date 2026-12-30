@@ -5,7 +5,7 @@ Outputs: experiments/mast/handcheck_cases.md (read this), experiments/mast/handc
 model letters, so you are not nudged) and experiments/mast/handcheck_key.csv (the model's letters; do not open it until you are done)."""
 import argparse, csv, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.mast_mmlu import split_msgs, question_of, msg_text, SOLVERS, L, classify
+from mirade.mast_mmlu import split_msgs, question_of, msg_text, SOLVERS, L, classify
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--mast", required=True)

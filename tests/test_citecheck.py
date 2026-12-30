@@ -1,4 +1,4 @@
-from app.citecheck import numbers_in, anchored, verify
+from mirade.citecheck import numbers_in, anchored, verify
 
 E2, E3 = "A 6:00 test send last month reached 21% opens.", "Emoji A/B test: 23.8% vs 24.1% opens."
 E1 = "SPF record unconfirmed on the new domain; no inbox placement test run."

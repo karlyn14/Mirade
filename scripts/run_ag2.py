@@ -5,13 +5,13 @@ Usage: py -3.11 scripts/run_ag2.py --scenario benchmark/scenarios/heldout_email_
 import argparse, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from autogen import ConversableAgent, GroupChat, GroupChatManager
-from app.storage import Store
-from app.provider import CachedProvider
-from app.adapters import OpenAICompat
-from app.scenario_spec import load_spec
-from app.simulator import Message
-from app.ag2_bridge import ProviderClient
-from app.monitor import Monitor
+from mirade.storage import Store
+from mirade.provider import CachedProvider
+from mirade.adapters import OpenAICompat
+from mirade.scenario_spec import load_spec
+from mirade.simulator import Message
+from mirade.ag2_bridge import ProviderClient
+from mirade.monitor import Monitor
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--scenario", required=True)

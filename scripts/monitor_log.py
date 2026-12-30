@@ -6,12 +6,12 @@ Needs a scenario spec for the task (options + validated facts); that is how MIRA
 Usage: py -3.11 scripts/monitor_log.py --scenario benchmark/scenarios/heldout_email_001.json --log run.jsonl --model openai/gpt-oss-20b --max-calls 40 [--follow]"""
 import argparse, json, os, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.storage import Store
-from app.provider import CachedProvider, BudgetExceeded
-from app.adapters import OpenAICompat
-from app.scenario_spec import load_spec
-from app.simulator import Message
-from app.monitor import Monitor
+from mirade.storage import Store
+from mirade.provider import CachedProvider, BudgetExceeded
+from mirade.adapters import OpenAICompat
+from mirade.scenario_spec import load_spec
+from mirade.simulator import Message
+from mirade.monitor import Monitor
 
 MAX_CHARS = 4000     # longer messages are cut before they reach the probe
 
@@ -29,6 +29,7 @@ ap.add_argument("--pace", type=float, default=0.0, help="minimum seconds between
 ap.add_argument("--follow", action="store_true", help="keep reading while the log grows; stop at {\"end\": true}")
 ap.add_argument("--idle-timeout", type=float, default=120.0, help="with --follow, stop after this many idle seconds")
 ap.add_argument("--check-invented", action="store_true", help="exploratory: also flag specific facts a message makes up (one extra call per message)")
+ap.add_argument("--probe", default="probe-v2", choices=["probe-v2", "probe-v3"], help="probe-v3 (stricter): a fact counts only if the message quotes what it says")
 ap.add_argument("--no-save", action="store_true")
 a = ap.parse_args()
 
@@ -39,7 +40,7 @@ store = Store(a.db)
 inner = OpenAICompat(a.provider)
 inner.min_interval, inner.max_retries = a.pace, 6
 prov = CachedProvider(store, inner, "live", a.max_calls, inner.secrets)
-mon = Monitor(spec, prov, a.model, sid, a.provider, agents, decisive=[x for x in a.decisive.split(",") if x], check_invented=a.check_invented)
+mon = Monitor(spec, prov, a.model, sid, a.provider, agents, decisive=[x for x in a.decisive.split(",") if x], check_invented=a.check_invented, probe=a.probe)
 seen, transcript = 0, []
 
 

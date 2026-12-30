@@ -1,7 +1,7 @@
 """MAST/MMLU real-trace check: parsing, matching, letter reading, outcome classes. No network, no data files."""
 import json, httpx, os, runpy, sys
-import app.adapters as adapters
-from app.mast_mmlu import classify_ps, summarise_ps, split_msgs, build_index, gold_for, pattern_letter, final_letter, parse_letter, classify, summarise, extract_request
+import mirade.adapters as adapters
+from mirade.mast_mmlu import classify_ps, summarise_ps, split_msgs, build_index, gold_for, pattern_letter, final_letter, parse_letter, classify, summarise, extract_request
 
 
 def traj(*msgs):

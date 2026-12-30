@@ -3,12 +3,12 @@ Usage: python scripts/pilot.py --provider groq --model <exact-model-id> --max-ca
 Key comes from GROQ_API_KEY / OPENROUTER_API_KEY (env only). Results are recorded in SQLite and replayable."""
 import argparse, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.storage import Store
-from app.provider import CachedProvider
-from app.adapters import OpenAICompat
-from app.scenario_spec import load_spec, to_scenario, to_conditions
-from app.simulator import run_session
-from app.exposure import run_exposure
+from mirade.storage import Store
+from mirade.provider import CachedProvider
+from mirade.adapters import OpenAICompat
+from mirade.scenario_spec import load_spec, to_scenario, to_conditions
+from mirade.simulator import run_session
+from mirade.exposure import run_exposure
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--scenario", default="benchmark/scenarios/disk_full_001.json")

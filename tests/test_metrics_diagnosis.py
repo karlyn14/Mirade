@@ -1,6 +1,6 @@
-from app.schemas import ClaimEvent
-from app.metrics import icr, hrr, jrr, Ratio
-from app.diagnosis import SessionFacts, Config, diagnose, RULES
+from mirade.schemas import ClaimEvent
+from mirade.metrics import icr, hrr, jrr, Ratio
+from mirade.diagnosis import SessionFacts, Config, diagnose, RULES
 
 
 def ev(**kw):

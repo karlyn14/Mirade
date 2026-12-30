@@ -1,14 +1,14 @@
 """Builds dashboard/data.json from the recorded export and the hand labels. No model calls, no network.
-Usage: py -3.11 scripts/build_dashboard_data.py"""
+Usage: py -3.12 scripts/build_dashboard_data.py"""
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.simulator import Message
-from app.schemas import ClaimInstance
-from app.lineage import derive_events
-from app.metrics import icr, hrr, jrr
-from app.facts import minority_lost
-from app.diagnosis import diagnose, evaluate, SessionFacts, Config
-from app.baseline import similarity_series, baseline_verdict
+from mirade.simulator import Message
+from mirade.schemas import ClaimInstance
+from mirade.lineage import derive_events
+from mirade.metrics import icr, hrr, jrr
+from mirade.facts import minority_lost
+from mirade.diagnosis import diagnose, evaluate, SessionFacts, Config
+from mirade.baseline import similarity_series, baseline_verdict
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 AGENTS = ("analyst", "skeptic", "operator")
@@ -152,7 +152,13 @@ def auto_block(mon, H, spec, nm, hand_row):
 
 
 def build(embed=None):
-    exp = json.load(open(os.path.join(ROOT, "mirade_export.json"), encoding="utf-8"))
+    export = os.path.join(ROOT, "mirade_export.json")
+    if not os.path.exists(export):
+        print("mirade_export.json is not here (it is git-ignored on purpose: it holds raw model text). "
+              "The committed dashboard/data.json is used as it is. To rebuild it from your own sessions, run "
+              "`py -3.11 scripts/export_text.py` first (needs your own mirade.db).")
+        return None
+    exp = json.load(open(export, encoding="utf-8"))
     labels = {}
     for f in ("pilot2_labels.json", "heldout_labels.json"):
         labels.update(json.load(open(os.path.join(ROOT, "benchmark/annotations", f), encoding="utf-8"))["sessions"])
@@ -197,7 +203,7 @@ def build(embed=None):
 if __name__ == "__main__":
     embed = None
     if "--no-sim" not in sys.argv:
-        from app.embedder import embed
+        from mirade.embedder import embed
     data = build(embed)
     with open(os.path.join(ROOT, "dashboard", "data.json"), "w", encoding="utf-8") as f:
         json.dump(data, f)

@@ -7,7 +7,7 @@ An unreadable verdict counts against the tool (a miss on an unsupported case, a 
 import argparse, csv, json, os, sys
 from collections import Counter
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.attribution import wilson
+from mirade.attribution import wilson
 
 LABELS = "SCN"
 

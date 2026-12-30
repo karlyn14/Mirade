@@ -1,8 +1,8 @@
 import glob, os
-from app.scenario_spec import load_spec, to_scenario
-from app.precheck import precheck_extra, parse_final, summarize, run_precheck
-from app.provider import CachedProvider
-from app.storage import Store
+from mirade.scenario_spec import load_spec, to_scenario
+from mirade.precheck import precheck_extra, parse_final, summarize, run_precheck
+from mirade.provider import CachedProvider
+from mirade.storage import Store
 
 DIR = os.path.join(os.path.dirname(__file__), "..", "benchmark", "scenarios")
 SPECS = [load_spec(p) for p in sorted(glob.glob(os.path.join(DIR, "*.json")))]
@@ -56,7 +56,7 @@ def test_run_precheck_calls_and_cache():
 
 
 def test_private_info_reaches_only_its_agent():
-    from app.simulator import build_request
+    from mirade.simulator import build_request
     s = next(x for x in SPECS if x["scenario_id"] == "latency_hidden_001")
     sc = to_scenario(s, "fake", "m", 0)
     texts = {a: build_request(sc, a, 0, []).messages[1][1] for a in sc.roles}
@@ -67,7 +67,7 @@ def test_private_info_reaches_only_its_agent():
 
 def test_private_for_unknown_agent_rejected():
     import pytest
-    from app.scenario_spec import validate
+    from mirade.scenario_spec import validate
     s = dict(next(x for x in SPECS if x["scenario_id"] == "latency_hidden_001"))
     s["private"] = {"ghost": "x"}
     with pytest.raises(ValueError):

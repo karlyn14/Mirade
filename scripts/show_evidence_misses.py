@@ -1,7 +1,7 @@
 """Print every message where the monitor and the hand label disagree on evidence, with its text and the facts the monitor credited."""
 import glob, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.storage import Store
+from mirade.storage import Store
 
 H = json.load(open("benchmark/annotations/ag2_labels.json", encoding="utf-8"))
 store = Store("mirade.db")

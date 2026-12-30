@@ -4,8 +4,8 @@ Usage: py -3.11 scripts/run_stress.py --model openai/gpt-oss-20b --reps 2 --roun
 Resumable: deterministic session ids mean finished calls come from the cache, so rerun the same command after a rate-limit stop."""
 import argparse, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from app.live import Engine
-from app.stress import load, run, summarize, markdown, rows_from_disk
+from mirade.live import Engine
+from mirade.stress import load, run, summarize, markdown, rows_from_disk
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--provider", default="groq")
