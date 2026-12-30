@@ -12,6 +12,9 @@ license = { text = "MIT" }
 authors = [{ name = "Karlyn Jovitha S." }]
 dependencies = ["httpx", "networkx", "scipy", "scikit-learn"]
 
+[project.scripts]
+mirade = "mirade.__main__:main"
+
 [project.optional-dependencies]
 live = ["fastapi", "uvicorn"]
 dev = ["pytest", "fastapi", "uvicorn"]

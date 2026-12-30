@@ -80,3 +80,10 @@ def test_recorded_tool_facts_are_used_and_deduplicated():
     assert a == b == "F1" and c == "F2" and len(g.facts) == 2
     assert not g.check_change("t", OPT, "A", "B", [a, c]).needs_review
     assert g.check_change("t", OPT, "A", "B", ["F9"]).needs_review
+
+
+def test_cli_prints_example(capsys):
+    from mirade.__main__ import main
+    main()
+    out = capsys.readouterr().out
+    assert "from mirade import Guard" in out and "mirade 0.1.0" in out
