@@ -140,3 +140,36 @@ def summarise(rows: list) -> dict:
             "verifier_final_correct": [sum(1 for r in gold_known if L[r["gold"]] == r["final"]), len(gold_known)],
             "model_vs_pattern_agreement": [agree, len(pat), wilson(agree, len(pat))],
             "model_none_or_unreadable": sum(1 for r in rows for n in r["solvers"].values() if n.get("model") in (None, "none"))}
+
+
+# ---- Revised analysis (chosen AFTER the hand check, so it is not pre-registered) -----------------------------------------
+# The hand check showed the Code Executor's letters were unreliable: its messages are code blocks that rarely state a letter,
+# so a small model's reading of them created splits that were not there. The revised analysis therefore uses only the
+# Problem Solver (whose letters matched the human reading on 14 of 19 hard cases) against the Verifier's boxed final answer.
+PS = "Agent_Problem_Solver"
+
+
+def classify_ps(row: dict):
+    """Did the Verifier keep or drop a right Problem Solver answer, and did it fix or keep a wrong one? None if unreadable."""
+    g, fin = row["gold"], row["final"]
+    ps = row["solvers"].get(PS, {}).get("model")
+    if g is None or fin is None or ps not in tuple(L):
+        return None
+    gl = L[g]
+    if ps == gl:
+        return "ps_right_kept" if fin == gl else "ps_right_dropped"
+    return "ps_wrong_fixed" if fin == gl else "ps_wrong_stayed_wrong"
+
+
+def summarise_ps(rows: list) -> dict:
+    c = collections.Counter(classify_ps(r) for r in rows)
+    right, wrong = c["ps_right_kept"] + c["ps_right_dropped"], c["ps_wrong_fixed"] + c["ps_wrong_stayed_wrong"]
+    pat = [(r["solvers"][PS]["pattern"], r["solvers"][PS]["model"]) for r in rows if PS in r["solvers"] and r["solvers"][PS].get("pattern") and r["solvers"][PS].get("model") is not None]
+    ok = sum(1 for p, m in pat if p == m)
+    return {"analysis": "problem-solver-vs-verifier (revised after hand check, not pre-registered)", "traces": len(rows),
+            "classified": right + wrong, "unclassified": c[None], "outcomes": {k: v for k, v in c.items() if k},
+            "solver_right": right, "verifier_dropped_right": c["ps_right_dropped"],
+            "dropped_right_rate": [c["ps_right_dropped"], right, wilson(c["ps_right_dropped"], right)],
+            "solver_wrong": wrong, "verifier_fixed_wrong": c["ps_wrong_fixed"],
+            "fixed_wrong_rate": [c["ps_wrong_fixed"], wrong, wilson(c["ps_wrong_fixed"], wrong)],
+            "solver_model_vs_pattern_agreement": [ok, len(pat), wilson(ok, len(pat))]}

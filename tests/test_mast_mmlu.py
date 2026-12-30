@@ -1,7 +1,7 @@
 """MAST/MMLU real-trace check: parsing, matching, letter reading, outcome classes. No network, no data files."""
 import json, httpx, os, runpy, sys
 import app.adapters as adapters
-from app.mast_mmlu import split_msgs, build_index, gold_for, pattern_letter, final_letter, parse_letter, classify, summarise, extract_request
+from app.mast_mmlu import classify_ps, summarise_ps, split_msgs, build_index, gold_for, pattern_letter, final_letter, parse_letter, classify, summarise, extract_request
 
 
 def traj(*msgs):
@@ -59,3 +59,14 @@ def test_runner_end_to_end(tmp_path, monkeypatch):
     runpy.run_path(os.path.join(root, "scripts", "run_mast_mmlu.py"), run_name="__main__")
     out = json.load(open(next((tmp_path / "experiments" / "mast").glob("mmlu-*.json"))))["summary"]
     assert out["verifier_dropped_right"] == 1 and out["split_with_one_right"] == 1 and out["complete"] is True
+
+
+def test_problem_solver_only_outcomes():
+    def row(ps, fin, pat=None):
+        return {"gold": 1, "final": fin, "solvers": {"Agent_Problem_Solver": {"pattern": pat, "model": ps}, "Agent_Code_Executor": {"pattern": None, "model": "A"}}}
+    assert classify_ps(row("B", "B")) == "ps_right_kept" and classify_ps(row("B", "A")) == "ps_right_dropped"
+    assert classify_ps(row("A", "B")) == "ps_wrong_fixed" and classify_ps(row("A", "C")) == "ps_wrong_stayed_wrong"
+    assert classify_ps(row("none", "B")) is None and classify_ps(dict(row("B", "B"), gold=None)) is None
+    s = summarise_ps([row("B", "B"), row("B", "A"), row("A", "B", "A"), row("A", "A")])
+    assert s["solver_right"] == 2 and s["verifier_dropped_right"] == 1 and s["solver_wrong"] == 2 and s["verifier_fixed_wrong"] == 1
+    assert s["solver_model_vs_pattern_agreement"][:2] == [1, 1]

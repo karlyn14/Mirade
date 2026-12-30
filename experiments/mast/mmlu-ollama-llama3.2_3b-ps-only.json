@@ -1,0 +1,40 @@
+{
+ "analysis": "problem-solver-vs-verifier (revised after hand check, not pre-registered)",
+ "traces": 168,
+ "classified": 160,
+ "unclassified": 8,
+ "outcomes": {
+  "ps_right_kept": 133,
+  "ps_wrong_stayed_wrong": 22,
+  "ps_wrong_fixed": 3,
+  "ps_right_dropped": 2
+ },
+ "solver_right": 135,
+ "verifier_dropped_right": 2,
+ "dropped_right_rate": [
+  2,
+  135,
+  [
+   0.004,
+   0.052
+  ]
+ ],
+ "solver_wrong": 25,
+ "verifier_fixed_wrong": 3,
+ "fixed_wrong_rate": [
+  3,
+  25,
+  [
+   0.042,
+   0.3
+  ]
+ ],
+ "solver_model_vs_pattern_agreement": [
+  46,
+  47,
+  [
+   0.889,
+   0.996
+  ]
+ ]
+}

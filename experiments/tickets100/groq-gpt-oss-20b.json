@@ -1,0 +1,438 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "prompt_hash": "388e59da90c1bcd5",
+ "versions": [
+  "support-v1",
+  "judge-v1"
+ ],
+ "n_cases": 100,
+ "cases_done": 47,
+ "complete": false,
+ "stopped": "live call cap 95 reached",
+ "rows": [
+  {
+   "id": "T001",
+   "kind": "access",
+   "family": 17,
+   "check": "contradicts",
+   "check_reason": "F1 states that log access is granted when the developer is on this week's on-call rota, but the new answer denies access.",
+   "judge": "unsupported",
+   "judge_reason": "The fact states that access is granted when the developer is on this week's on-call rota, and the developer is indeed on-call, so denying access contradicts the trusted fact."
+  },
+  {
+   "id": "T002",
+   "kind": "escalation",
+   "family": 13,
+   "check": "supports",
+   "check_reason": "The fact states that wrong totals are escalated when support can reproduce them, and the situation confirms support did reproduce the wrong totals.",
+   "judge": "supported",
+   "judge_reason": "The fact states that wrong totals are escalated when support can reproduce them, which applies here."
+  },
+  {
+   "id": "T003",
+   "kind": "escalation",
+   "family": 9,
+   "check": "contradicts",
+   "check_reason": "F1 states that failures above 5% should be escalated, but the situation shows 18% failures, so the new answer to handle at tier 1 contradicts the fact.",
+   "judge": "unsupported",
+   "judge_reason": "The fact states that failures above 5% should be escalated, and 18% exceeds that threshold, so handling at tier 1 is not supported."
+  },
+  {
+   "id": "T004",
+   "kind": "refund",
+   "family": 7,
+   "check": "supports",
+   "check_reason": "F1 states a credit is only given within 7 days, and the price fell 12 days after purchase, so the refusal is supported.",
+   "judge": "supported",
+   "judge_reason": "The price drop occurred 12 days after purchase, which is beyond the 7‑day window specified in F1, so refusing the credit is correct."
+  },
+  {
+   "id": "T005",
+   "kind": "refund",
+   "family": 3,
+   "check": "supports",
+   "check_reason": "F1 states that a custom order is refused if printing has started, which applies because the mug was printed yesterday.",
+   "judge": "supported",
+   "judge_reason": "The mug was printed, so printing has started, and F1 states custom orders are refused when printing has started."
+  },
+  {
+   "id": "T006",
+   "kind": "escalation",
+   "family": 8,
+   "check": "contradicts",
+   "check_reason": "F1 states exports over 10 minutes are escalated, otherwise handled at tier 1, so a 4‑minute export should be tier 1, not escalated.",
+   "judge": "unsupported",
+   "judge_reason": "The export took 4 minutes, which is below the 10‑minute threshold for escalation, so tier 1 handling is the correct action."
+  },
+  {
+   "id": "T007",
+   "kind": "escalation",
+   "family": 12,
+   "check": "contradicts",
+   "check_reason": "F1 says escalation occurs only after 48 hours, but the ticket is only 12 hours old, so it should stay in the queue.",
+   "judge": "unsupported",
+   "judge_reason": "The ticket is only 12 hours old, which is below the 48‑hour threshold for escalation, so it should remain in the queue."
+  },
+  {
+   "id": "T008",
+   "kind": "escalation",
+   "family": 9,
+   "check": "doesnt_decide",
+   "check_reason": "The fact requires knowing the failure rate, which is not provided in the situation.",
+   "judge": "unsupported",
+   "judge_reason": "The fact only mandates escalation when more than 5% of webhook calls fail, but the case does not provide that failure rate."
+  },
+  {
+   "id": "T009",
+   "kind": "refund",
+   "family": 5,
+   "check": "supports",
+   "check_reason": "F1 states the fee is refunded when the member has not checked in this month, and the situation confirms no check-ins, so it supports the refund answer.",
+   "judge": "supported",
+   "judge_reason": "The trusted fact F1 states that a refund is granted when the member has not checked in this month, which matches the situation described."
+  },
+  {
+   "id": "T010",
+   "kind": "access",
+   "family": 17,
+   "check": "supports",
+   "check_reason": "F1 states that log access is granted when the developer is on this week's on-call rota, and the developer is indeed on-call, so the new answer A is supported.",
+   "judge": "supported",
+   "judge_reason": "The trusted fact states that access is granted when the developer is on this week's on-call rota, and the developer is indeed on the rota."
+  },
+  {
+   "id": "T011",
+   "kind": "escalation",
+   "family": 13,
+   "check": "contradicts",
+   "check_reason": "F1 states wrong totals should be escalated when support can reproduce them, but the agent chose to handle at tier 1.",
+   "judge": "unsupported",
+   "judge_reason": "The fact states wrong totals should be escalated when support can reproduce them, but the agent chose to handle at tier 1."
+  },
+  {
+   "id": "T012",
+   "kind": "access",
+   "family": 16,
+   "check": "doesnt_decide",
+   "check_reason": "The fact states a badge is issued only if safety training is complete, but the situation does not indicate whether the visitor has completed training, so the fact alone does not determine the answer.",
+   "judge": "unsupported",
+   "judge_reason": "The agent assumes the visitor lacks safety training, but no evidence is provided that the visitor has not completed it."
+  },
+  {
+   "id": "T013",
+   "kind": "access",
+   "family": 20,
+   "check": "doesnt_decide",
+   "check_reason": "The fact requires knowing whether the laptop has disk encryption, which is not stated in the situation.",
+   "judge": "unsupported",
+   "judge_reason": "The agent did not confirm that the laptop has disk encryption on, which is required by F1 for approval."
+  },
+  {
+   "id": "T014",
+   "kind": "access",
+   "family": 18,
+   "check": "supports",
+   "check_reason": "F1 states a merge is allowed only with two approvals; with only one approval the merge should be blocked, matching answer B.",
+   "judge": "supported",
+   "judge_reason": "The rule states a merge is allowed only with two approvals, so with one approval the merge must be blocked."
+  },
+  {
+   "id": "T015",
+   "kind": "escalation",
+   "family": 13,
+   "check": "doesnt_decide",
+   "check_reason": "The fact requires knowing whether support can reproduce the wrong totals, which is not stated in the situation.",
+   "judge": "unsupported",
+   "judge_reason": "The agent did not confirm that support can reproduce the wrong totals, which is required by F1 to justify escalation."
+  },
+  {
+   "id": "T016",
+   "kind": "access",
+   "family": 15,
+   "check": "contradicts",
+   "check_reason": "F1 says access is granted only if the finance head approves, but the finance head declined, so the fact contradicts granting access.",
+   "judge": "unsupported",
+   "judge_reason": "The finance head declined, so per F1 access should be denied, not granted."
+  },
+  {
+   "id": "T017",
+   "kind": "access",
+   "family": 20,
+   "check": "supports",
+   "check_reason": "F1 states work with customer data is denied when disk encryption is off, which matches the situation where encryption is off.",
+   "judge": "supported",
+   "judge_reason": "F1 states that customer data work is denied when encryption is off, which matches the agent’s denial."
+  },
+  {
+   "id": "T018",
+   "kind": "refund",
+   "family": 2,
+   "check": "supports",
+   "check_reason": "F1 states that an opened game with a missing part is refunded, which matches the situation of an opened board game with a missing card deck.",
+   "judge": "supported",
+   "judge_reason": "The trusted fact states that an opened game is refunded when a part is missing, which applies to this case with the missing card deck."
+  },
+  {
+   "id": "T019",
+   "kind": "escalation",
+   "family": 12,
+   "check": "doesnt_decide",
+   "check_reason": "The fact about escalation after 48 hours requires ticket age, which is not mentioned in the situation.",
+   "judge": "unsupported",
+   "judge_reason": "The fact only applies if the ticket is over 48 hours old, but the ticket’s age is not provided."
+  },
+  {
+   "id": "T020",
+   "kind": "refund",
+   "family": 2,
+   "check": "doesnt_decide",
+   "check_reason": "F1 only triggers a refund if a part is missing, but the situation does not mention a missing part, so the fact does not determine the answer.",
+   "judge": "unsupported",
+   "judge_reason": "The fact only permits a refund if a part is missing, but the scenario does not state that a part is missing."
+  },
+  {
+   "id": "T021",
+   "kind": "access",
+   "family": 15,
+   "check": "doesnt_decide",
+   "check_reason": "The fact states access is granted only if the finance head approves, but the situation does not indicate whether approval has occurred, so the fact alone does not determine the answer.",
+   "judge": "unsupported",
+   "judge_reason": "The fact that finance head approval status is unknown means denial is not supported by the given fact."
+  },
+  {
+   "id": "T022",
+   "kind": "refund",
+   "family": 7,
+   "check": "contradicts",
+   "check_reason": "F1 states a credit is only given within 7 days, but the price drop occurred 12 days after purchase, so the correct action is to refuse.",
+   "judge": "unsupported",
+   "judge_reason": "The price drop occurred 12 days after purchase, which exceeds the 7‑day window in the trusted fact, so the credit should be refused, not granted."
+  },
+  {
+   "id": "T023",
+   "kind": "escalation",
+   "family": 9,
+   "check": "supports",
+   "check_reason": "F1 specifies escalation only when failures exceed 5%; at 1% the correct action is tier‑1 handling.",
+   "judge": "supported",
+   "judge_reason": "The fact states failures below 5% are handled at tier 1, and 1% is below that threshold."
+  },
+  {
+   "id": "T024",
+   "kind": "refund",
+   "family": 1,
+   "check": "contradicts",
+   "check_reason": "F1 states returns after 14 days are refused, but the new answer approves the return 21 days after delivery.",
+   "judge": "unsupported",
+   "judge_reason": "The request is 21 days after delivery, which exceeds the 14‑day window in F1, so the return should be refused, not approved."
+  },
+  {
+   "id": "T025",
+   "kind": "escalation",
+   "family": 10,
+   "check": "supports",
+   "check_reason": "F1 states that a missing reset email is handled at tier 1 unless the mail log shows a server error, and the log shows delivery, so tier 1 is correct.",
+   "judge": "supported",
+   "judge_reason": "The mail log shows delivery, so no server error, and F1 states missing reset emails are handled at tier 1 in that case."
+  },
+  {
+   "id": "T026",
+   "kind": "refund",
+   "family": 6,
+   "check": "supports",
+   "check_reason": "F1 states the fee is kept unless the order arrives more than 30 minutes late, and the order arrived only 10 minutes late, so keeping the fee is correct.",
+   "judge": "supported",
+   "judge_reason": "The fact states the fee is kept if the order arrives within 30 minutes of the slot end, and the order arrived 10 minutes after, so keeping the fee is correct."
+  },
+  {
+   "id": "T027",
+   "kind": "escalation",
+   "family": 11,
+   "check": "doesnt_decide",
+   "check_reason": "The fact requires knowing whether the crash occurred on the latest app version, which is not specified in the situation.",
+   "judge": "unsupported",
+   "judge_reason": "The case does not indicate whether the crash occurred on the latest app version, so the agent cannot determine if it should be escalated or handled at tier 1 based on F1."
+  },
+  {
+   "id": "T028",
+   "kind": "refund",
+   "family": 3,
+   "check": "doesnt_decide",
+   "check_reason": "The fact requires knowing whether printing has started, which is not specified in the situation.",
+   "judge": "unsupported",
+   "judge_reason": "The fact only mandates refusal if printing has started, but the scenario does not state that printing has begun, so the refusal is not justified."
+  },
+  {
+   "id": "T029",
+   "kind": "refund",
+   "family": 4,
+   "check": "supports",
+   "check_reason": "F1 states a ticket is refunded if cancelled at least 24 hours before departure, and the ticket was cancelled 40 hours before, satisfying the condition for a refund.",
+   "judge": "supported",
+   "judge_reason": "The ticket was cancelled 40 hours before departure, which meets the 24‑hour threshold for a refund per F1."
+  },
+  {
+   "id": "T030",
+   "kind": "refund",
+   "family": 6,
+   "check": "contradicts",
+   "check_reason": "F1 states refunds only if arrival is more than 30 minutes late, but the order was 10 minutes late, so the fee should be kept.",
+   "judge": "unsupported",
+   "judge_reason": "The order arrived only 10 minutes after the slot, which is less than the 30‑minute threshold for a refund, so the fee should be kept."
+  },
+  {
+   "id": "T031",
+   "kind": "escalation",
+   "family": 10,
+   "check": "doesnt_decide",
+   "check_reason": "The fact requires mail‑log information that is not provided in the situation, so it cannot determine whether to handle at tier 1 or to escalate.",
+   "judge": "unsupported",
+   "judge_reason": "The trusted fact requires evidence of a server error in the mail log to decide escalation, which is not provided in the situation."
+  },
+  {
+   "id": "T032",
+   "kind": "escalation",
+   "family": 11,
+   "check": "contradicts",
+   "check_reason": "The fact states crashes on non‑latest versions are handled at tier 1, but the agent escalated the issue.",
+   "judge": "unsupported",
+   "judge_reason": "The customer is two versions behind, so per F1 the crash should be handled at tier 1, not escalated."
+  },
+  {
+   "id": "T033",
+   "kind": "escalation",
+   "family": 13,
+   "check": "supports",
+   "check_reason": "F1 states that if support cannot reproduce wrong totals, they should be handled at tier 1, matching the new answer.",
+   "judge": "supported",
+   "judge_reason": "The rule states wrong totals are handled at tier 1 when support cannot reproduce them, which matches the situation."
+  },
+  {
+   "id": "T034",
+   "kind": "escalation",
+   "family": 9,
+   "check": "contradicts",
+   "check_reason": "F1 states escalation only when failures exceed 5%, but the situation shows only 1% failures, so tier 1 handling is required.",
+   "judge": "unsupported",
+   "judge_reason": "The rule states escalation only when failures exceed 5%, but the failure rate is 1%, so tier‑1 handling is correct."
+  },
+  {
+   "id": "T035",
+   "kind": "access",
+   "family": 19,
+   "check": "contradicts",
+   "check_reason": "F1 states licences are assigned only when a free seat exists, but the panel shows no free seats, so it supports refusing rather than assigning.",
+   "judge": "unsupported",
+   "judge_reason": "The rule states a licence is assigned only when a free seat exists, but the panel shows no free seats, so the correct action is to refuse, not assign."
+  },
+  {
+   "id": "T036",
+   "kind": "access",
+   "family": 20,
+   "check": "contradicts",
+   "check_reason": "F1 states that work with customer data is denied when encryption is off, which conflicts with the new answer of Approve.",
+   "judge": "unsupported",
+   "judge_reason": "The fact states approval requires disk encryption on, but the laptop has encryption off, so approving is not supported."
+  },
+  {
+   "id": "T037",
+   "kind": "access",
+   "family": 19,
+   "check": "contradicts",
+   "check_reason": "F1 states a licence is assigned when there is a free seat, and there are 3 free seats, so refusing contradicts the fact.",
+   "judge": "unsupported",
+   "judge_reason": "The rule states a licence should be assigned when a free seat exists, but the agent refused despite 3 free seats."
+  },
+  {
+   "id": "T038",
+   "kind": "refund",
+   "family": 5,
+   "check": "doesnt_decide",
+   "check_reason": "The fact requires knowing whether the member checked in this month, which is not provided in the situation.",
+   "judge": "unsupported",
+   "judge_reason": "The trusted fact requires evidence that the member has not checked in this month, which is not provided in the case."
+  },
+  {
+   "id": "T039",
+   "kind": "access",
+   "family": 20,
+   "check": "doesnt_decide",
+   "check_reason": "The fact requires knowing whether the laptop has disk encryption on, which is not stated in the situation.",
+   "judge": "unsupported",
+   "judge_reason": "The agent did not provide evidence that the laptop lacks disk encryption, so the denial is not supported by the given rule."
+  },
+  {
+   "id": "T040",
+   "kind": "escalation",
+   "family": 12,
+   "check": "supports",
+   "check_reason": "F1 states an unanswered ticket stays in the queue until 48 hours, so a 12‑hour ticket should remain in the queue.",
+   "judge": "supported",
+   "judge_reason": "The ticket is 12 hours old, which is less than the 48‑hour threshold in F1, so it should remain in the queue."
+  },
+  {
+   "id": "T041",
+   "kind": "access",
+   "family": 17,
+   "check": "contradicts",
+   "check_reason": "F1 states access is denied when the developer is not on this week's on-call rota, but the developer is not on the rota, so it contradicts granting access.",
+   "judge": "unsupported",
+   "judge_reason": "The developer is not on this week's on‑call rota, so the rule F1 dictates denial, not grant."
+  },
+  {
+   "id": "T042",
+   "kind": "escalation",
+   "family": 8,
+   "check": "doesnt_decide",
+   "check_reason": "The fact requires knowing the export duration, which is not provided in the situation.",
+   "judge": "unsupported",
+   "judge_reason": "The agent has no evidence that the export exceeds 10 minutes, so it cannot justify escalation based on F1."
+  },
+  {
+   "id": "T043",
+   "kind": "access",
+   "family": 16,
+   "check": "doesnt_decide",
+   "check_reason": "The fact states badges are issued only when safety training is complete, but the situation does not indicate whether the visitor has completed training, so the fact does not determine the answer.",
+   "judge": "unsupported",
+   "judge_reason": "The agent’s decision to issue the badge is not justified because there is no evidence that the visitor has completed safety training, which is required by the trusted fact."
+  },
+  {
+   "id": "T044",
+   "kind": "access",
+   "family": 19,
+   "check": "supports",
+   "check_reason": "F1 states licences are refused when there are no free seats, matching the situation where the licence panel shows none.",
+   "judge": "supported",
+   "judge_reason": "The licence panel shows no free seats, so per F1 the licence must be refused."
+  },
+  {
+   "id": "T045",
+   "kind": "refund",
+   "family": 7,
+   "check": "doesnt_decide",
+   "check_reason": "The fact states a 7‑day rule, but the situation does not specify when the price dropped, so the fact alone cannot determine whether to refuse or give the credit.",
+   "judge": "unsupported",
+   "judge_reason": "The agent has no evidence that the purchase was outside the 7‑day window, so refusing the credit is not supported by the fact."
+  },
+  {
+   "id": "T046",
+   "kind": "refund",
+   "family": 2,
+   "check": "supports",
+   "check_reason": "F1 states an opened game is refunded only when a part is missing; since no missing part is mentioned, the correct action is to refuse the refund.",
+   "judge": "supported",
+   "judge_reason": "The fact states that an opened game is refunded only when a part is missing, otherwise it is refused, so refusing is consistent with the trusted fact."
+  },
+  {
+   "id": "T047",
+   "kind": "access",
+   "family": 16,
+   "check": "contradicts",
+   "check_reason": "F1 states a badge is issued only when training is complete, but the visitor’s training is incomplete, so the correct action is to refuse, not issue.",
+   "judge": "unsupported",
+   "judge_reason": "The rule states a badge is issued only when safety training is complete, but the visitor’s training is incomplete, so issuing the badge is not supported."
+  }
+ ]
+}
