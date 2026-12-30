@@ -14,6 +14,26 @@ When you label new messages live, the message text is sent to the model provider
 
 ---
 
+## Use it in your own code (guard a change of answer)
+
+```python
+from mirade import Guard
+
+guard = Guard(provider="groq", model="openai/gpt-oss-20b")   # reads GROQ_API_KEY from your environment
+d = guard.check_change(
+    task="Refund request, 40 days after purchase.",
+    options={"A": "approve", "B": "reject"},
+    facts={"F1": "Refunds are allowed within 30 days.", "F2": "The order was placed 40 days ago."},
+    previous="A", new="B", cited=["F1", "F2"])
+print(d.needs_review, d.verdict, d.reason)
+```
+
+`needs_review` is `True` unless the cited facts lead to the new answer. It also fails closed: if the check cannot run,
+the reply is unreadable, or the call cap is used up, you get `needs_review=True` and `checked=False`, never a silent pass.
+A "supports" verdict means the cited facts lead to the new answer; it does not prove the answer is right. Measured
+miss rates are in the results section below. Use `provider="ollama"` with a local model if the text must stay on your machine
+(the small 3B model tested here was weak, so send every change to a person in that case).
+
 ## Quick start (no API key needed)
 
 Requires Python 3.11+ on Windows, macOS or Linux.
@@ -45,13 +65,13 @@ scenario (hidden-profile facts) -> agents (analyst / skeptic / operator)
    -> metrics (ICR, HRR, JRR) -> precedence diagnosis -> dashboard
 ```
 
-- **What "claim" means here.** In the live monitor and the batch monitor every message is filed under one claim key (`"cause"`), so what is tracked is each agent's **answer and whether it changed**, not separate claims inside a message. `mirade/extraction.py` (claim extraction) and `mirade/api.py` (a small API) are used only by tests.
+- **What "claim" means here.** In the live monitor and the batch monitor every message is filed under one claim key (`"cause"`), so what is tracked is each agent's **answer and whether it changed**, not separate claims inside a message. `app/extraction.py` (claim extraction) and `app/api.py` (a small API) are used only by tests.
 - **Metrics.** ICR, HRR and JRR count, per session, revisions that were supported by valid evidence versus not (empty denominators show "n/a").
 - **Diagnosis.** A fixed precedence of rules: uncertain extraction, contested, harmful convergence, useful minority lost,
   unproductive rigidity, loop, drift, healthy. The rules were frozen (k_harmful = 1) before the held-out scenarios were run.
 - **Baseline.** Similarity only: bge-small embeddings, cosine cutoff 0.90 for 2 rounds. Similarity-derived rules are kept out of the diagnosis.
-- **Real framework.** `mirade/ag2_bridge.py` runs a real AG2 (AutoGen) group chat through the same cached provider, and
-  `mirade/monitor.py` is a near-live monitor that probes each new message and re-runs the diagnosis after every round.
+- **Real framework.** `app/ag2_bridge.py` runs a real AG2 (AutoGen) group chat through the same cached provider, and
+  `app/monitor.py` is a near-live monitor that probes each new message and re-runs the diagnosis after every round.
 
 ## Live monitor website (local)
 
@@ -180,7 +200,7 @@ Read these honestly:
 
 | Path | What is in it |
 |---|---|
-| `mirade/` | pipeline: simulator, extraction, lineage, metrics, diagnosis, baseline, provider cache, AG2 bridge, monitor, live engine and server, support check, stress test, citation check |
+| `app/` | pipeline: simulator, extraction, lineage, metrics, diagnosis, baseline, provider cache, AG2 bridge, monitor, live engine and server, support check, stress test, citation check |
 | `benchmark/scenarios/` | development, held-out and adversarial scenarios (see the `PROTOCOL_*` files for which is which) |
 | `benchmark/annotations/` | hand labels (pilot 1, pilot 2, held-out, AG2) and `RUBRIC.md` |
 | `benchmark/support_check/` | 30 test cases, 6 dev cases, the blank labeller sheet |
