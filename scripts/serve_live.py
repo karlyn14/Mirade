@@ -25,12 +25,12 @@ engine = Engine(a.db, a.provider, a.model, a.max_calls, a.pace, save_dir=os.path
 token = secrets.token_urlsafe(24)
 app = create_live_app(engine, token, os.path.join(root, "dashboard"))
 url = f"http://127.0.0.1:{a.port}/"
-print(f"MIRADE Live: {url}")
+print(f"MIRADE: {url}dash/welcome.html   (monitor: {url})")
 print(f"mode: {engine.mode} ({'new messages are labelled by ' + a.model + ', cap ' + str(a.max_calls) + ' calls' if engine.mode == 'live' else 'no API key set: only recorded chats get labels'})")
 if engine.review_all_changes:
     print("review-all mode: every change of answer is sent to a person; the model verdict never clears it")
 print(f"token for your own agents (header X-Mirade-Token): {token}")
 print("press Ctrl+C to stop")
 if not a.no_browser:
-    threading.Timer(1.5, lambda: webbrowser.open(url)).start()
+    threading.Timer(1.5, lambda: webbrowser.open(url + "dash/welcome.html")).start()
 uvicorn.run(app, host="127.0.0.1", port=a.port, log_level="warning")
