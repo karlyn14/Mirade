@@ -82,7 +82,7 @@ def test_guards(tmp_path):
     assert c.post(f"/api/live/{sid}/messages", json={"agent": "intruder", "text": "x"}, headers=h).status_code == 400
     assert c.post(f"/api/live/{sid}/messages", json={"agent": "analyst", "text": "  "}, headers=h).status_code == 400
     assert c.get("/api/live/nope").status_code == 404
-    page = c.get("/").text
+    page = c.get("/monitor").text
     assert TOKEN in page and "__TOKEN__" not in page
     assert "default-src 'self'" in c.get("/").headers["content-security-policy"]
 

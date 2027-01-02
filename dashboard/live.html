@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mirade-mode" content="static">
 <meta name="mirade-token" content="__TOKEN__">
-<title>MIRADE Live</title>
+<title>Monitor · MIRADE</title>
+<meta name="description" content="Watch a team of AI agents and flag each change of answer that no cited fact backs.">
 <style>
 :root{color-scheme:light;--bg:#fdf4f0;--surface:#fffaf8;--ink:#43212c;--ink2:#7a5d66;--line:#efdcd8;--brand:#83525c;--ok:#0f7a69;--warn:#b4530c;--tint-ok:#dff3ee;--tint-warn:#fbe6d6;--tint-b:#f6e1ea;--code:#f3e6e2;--on-brand:#fff;--warn-ink:#9c4609;--shadow:rgba(67,33,44,.14)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1c1216;--surface:#271a20;--ink:#f6e9ec;--ink2:#bfa3ab;--line:#46323a;--brand:#c28a99;--ok:#3fd0b6;--warn:#f0934f;--tint-ok:#16342f;--tint-warn:#40291f;--tint-b:#3a2330;--code:#1f151a;--on-brand:#1c1216;--warn-ink:#f0934f;--shadow:rgba(10,4,7,.55)}}
@@ -20,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-app
 .pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:500;background:var(--bg);white-space:nowrap}
 a.btn,button.btn{font:inherit;font-size:13.5px;font-weight:500;white-space:nowrap;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}.btn:disabled{opacity:.55;cursor:default}
-.layout{display:grid;grid-template-columns:280px 1fr;gap:16px;max-width:1280px;margin:0 auto;padding:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1100px;margin:0 auto;padding:16px}
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
 .layout>*{min-width:0}
 .status{grid-column:1/-1;display:flex;gap:8px;align-items:center;margin-bottom:-4px}
@@ -69,17 +71,19 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:8px;paddin
 details summary{cursor:pointer;color:var(--ink2);font-size:13.5px}
 .composer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.composer textarea{grid-column:1/-1}.composer select{width:100%}
 .empty{text-align:center;padding:36px 16px}.empty h2{font-size:18px}
-@media(min-width:901px){#newtop{display:none}}
-@media(max-width:900px){button.btn.newside{display:none}}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.pagehead h2{margin:0;font-size:22px}
+a.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:600;padding:9px 18px}
+.mon{display:block;text-decoration:none;margin:0 0 10px}.mon span{margin-right:6px}
+.back{margin:0 0 10px;font-size:14px}a.route{color:var(--brand);font-weight:600}a.lnk{color:inherit;text-decoration:underline}a.linkbtn{font-weight:600;font-size:14px}
+details.fold>summary{font-weight:600;color:var(--ink);font-size:15px}
 </style>
 </head>
-<body>
+<body data-page="__PAGE__">
 <div class="layout">
-  <div class="status"><span class="pill" id="mode" role="status">checking…</span><span class="sp"></span><button class="btn" id="newtop" type="button">+ New monitor</button></div>
-  <aside id="side"></aside>
+  <div class="status"><span class="pill" id="mode" role="status">checking…</span></div>
   <main id="main"></main>
 </div>
-<script src="/dash/shell.js"></script>
-<script src="/live.js"></script>
+<script src="shell.js"></script>
+<script src="live.js"></script>
 </body>
 </html>

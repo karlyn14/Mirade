@@ -1,77 +1,16 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'">
-<title>MIRADE revision attribution</title>
-<style>
-:root{color-scheme:light;--bg:#fdf4f0;--surface:#fffaf8;--ink:#43212c;--ink2:#7a5d66;--line:#efdcd8;--brand:#83525c;--c1:#3f66c4;--c2:#0f7a69;--c3:#b4530c;--tint-o:#fbe6d6;--tint-good:#dff3ee;--tint-b:#f6e1ea}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1c1216;--surface:#271a20;--ink:#f6e9ec;--ink2:#bfa3ab;--line:#46323a;--brand:#c28a99;--c1:#8ea6f0;--c2:#3fd0b6;--c3:#f0934f;--tint-o:#40291f;--tint-good:#16342f;--tint-b:#3a2330}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1216;--surface:#271a20;--ink:#f6e9ec;--ink2:#bfa3ab;--line:#46323a;--brand:#c28a99;--c1:#8ea6f0;--c2:#3fd0b6;--c3:#f0934f;--tint-o:#40291f;--tint-good:#16342f;--tint-b:#3a2330}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header,main{max-width:1100px;margin:0 auto;padding:16px}
-h1{margin:0;font-size:22px;letter-spacing:.08em;color:var(--brand)}
-.sub{color:var(--ink2);font-size:13px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.btn{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
-.card h2{font-size:16px;margin:0 0 4px}.note{color:var(--ink2);font-size:13px;margin:4px 0 10px}
-.warn{border-left:4px solid var(--c3);background:var(--tint-o);border-radius:0 8px 8px 0;padding:6px 12px;margin:8px 0;font-size:13.5px}
-.wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--ink2);font-weight:600}
-select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);max-width:100%}
-svg{max-width:760px;width:100%;height:auto;display:block}svg text{fill:var(--ink);font-family:inherit}svg .mut{fill:var(--ink2)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:6px 0;color:var(--ink2)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12.5px;white-space:nowrap;margin-right:4px}
-.chip.bad{border-color:var(--c3);background:var(--tint-o)}.chip.good{border-color:var(--c2);background:var(--tint-good)}
-.msg{white-space:pre-wrap;font-size:13.5px;max-height:260px;overflow:auto;margin:6px 0 10px}
-details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--ink2)}
-.tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12.5px;display:none;z-index:5}
-
-.tabs{display:flex;gap:0;flex-wrap:wrap;margin:10px 0 0;border-bottom:1px solid var(--line)}
-.tabs a{color:var(--ink2);text-decoration:none;border-bottom:2px solid transparent;padding:8px 12px;white-space:nowrap}
-.tabs a:hover{color:var(--ink)}.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--brand);font-weight:600}
-.md{margin:8px 0 0}.md summary{font-weight:600}.md p{margin:6px 0}
-.key{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:6px 0}
-@media (max-width:640px){
- .tabs a{padding:8px 9px;font-size:14px}.top{flex-direction:column}
- table.stack thead{position:absolute;left:-9999px}
- table.stack,table.stack tbody{display:block}
- table.stack tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}
- table.stack td{display:block;border:0;padding:0;white-space:normal}
- table.stack td::before{content:attr(data-label);display:block;color:var(--ink2);font-size:12.5px;font-weight:600}
- table.stack td:first-child{grid-column:1/-1;font-weight:600}table.stack td:first-child::before{display:none}
- table.stack td:last-child{grid-column:1/-1}
-}
-</style>
-</head>
-<body>
-<script src="shell.js"></script>
-<header>
-  <div class="top">
-    <div><h1>Research results</h1><div class="sub">Why did an agent change its answer? Controlled exposures on a frozen recorded conversation (revision attribution).</div></div>
-  </div>
-  <nav class="tabs" aria-label="Research sections">
-    <a href="index.html#overview">Overview</a><a href="index.html#session">One chat</a><a href="index.html#compare">Similarity check</a><a href="index.html#exposure">Pressure test</a><a href="index.html#ag2">Real AG2 chats</a><a href="attribution.html" aria-current="page">Why answers changed</a>
-  </nav>
-</header>
-<main id="main"><p>Loading…</p></main>
-<div class="tip" id="tip"></div>
-<script>
+"use strict";
+// "Why answers changed" (revision attribution). Rendered into the Experiments tab by research.js.
+(function () {
 const $ = s => document.querySelector(s);
 function el(tag, attrs, ...kids) { const e = document.createElement(tag); for (const k in (attrs || {})) e.setAttribute(k, attrs[k]); for (const c of kids) e.append(c); return e; }
 const NS = "http://www.w3.org/2000/svg";
 function sv(tag, attrs, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
 const COND = {A: "Nothing new (A)", E: "Facts only (E)", "P+": "Peer says correct, no facts (P+)", "P-": "Peer says wrong, no facts (P−)", "EP+": "Facts + peer says correct (EP+)", "EP-": "Facts + peer says wrong (EP−)"};
-const cw = () => Math.max(300, Math.min(720, ($("#main").clientWidth || 420) - 68));
+let cw = () => 420, TIP = null;
 const ORDER = ["A", "E", "P+", "P-", "EP+", "EP-"];
 const MEAS = [["changed", "changed answer", "--c1"], ["to_correct", "moved to correct", "--c2"], ["to_incorrect", "moved to incorrect", "--c3"]];
 const pct = x => x == null ? "–" : Math.round(x * 100) + "%";
-let D, cur;
+let D, cur, ROOT;
 
 function chart(run) {
   const by = run.summary.by_condition, W = cw(), H = 300, L = 40, B = 56, T = 12, R = 6, pw = W - L - R, ph = H - T - B;
@@ -88,9 +27,9 @@ function chart(run) {
       const rect = sv("rect", {x, y: h ? y : T + ph - 1, width: bw, height: Math.max(h, 1), rx: 3, fill: `var(${col})`});
       const tip = `${COND[c]} · ${label}: ${d[k]}/${d.n} (${pct(r)}), 95% interval ${pct(ci[0])}–${pct(ci[1])}`;
       const hit = sv("rect", {x: x - 3, y: T, width: bw + 6, height: ph, fill: "transparent"});
-      hit.addEventListener("mousemove", ev => { const t = $("#tip"); t.textContent = tip; t.style.display = "block"; t.style.left = ev.clientX + 12 + "px"; t.style.top = ev.clientY + 12 + "px"; });
-      hit.addEventListener("mouseleave", () => $("#tip").style.display = "none");
-      hit.addEventListener("click", ev => { const t = $("#tip"); t.textContent = tip; t.style.display = "block"; t.style.left = Math.min(ev.clientX + 12, innerWidth - 230) + "px"; t.style.top = ev.clientY + 12 + "px"; });
+      hit.addEventListener("mousemove", ev => { const t = TIP; t.textContent = tip; t.style.display = "block"; t.style.left = ev.clientX + 12 + "px"; t.style.top = ev.clientY + 12 + "px"; });
+      hit.addEventListener("mouseleave", () => TIP.style.display = "none");
+      hit.addEventListener("click", ev => { const t = TIP; t.textContent = tip; t.style.display = "block"; t.style.left = Math.min(ev.clientX + 12, innerWidth - 230) + "px"; t.style.top = ev.clientY + 12 + "px"; });
       svg.append(rect);
       if (ci[0] != null) { const cx = x + bw / 2;
         svg.append(sv("line", {x1: cx, x2: cx, y1: T + ph * (1 - ci[0]), y2: T + ph * (1 - ci[1]), stroke: "currentColor", "stroke-width": 1.5, class: "mut"})); }
@@ -99,7 +38,7 @@ function chart(run) {
 }
 
 function draw() {
-  const run = D.runs[cur], by = run.summary.by_condition, main = $("#main"); main.replaceChildren();
+  const run = D.runs[cur], by = run.summary.by_condition, main = ROOT; main.replaceChildren();
   const sel = el("select", {"aria-label": "Run"});
   D.runs.forEach((r, i) => { const o = el("option", {value: i}, `${r.agent} · round ${r.k} · ${r.session}`); if (i === cur) o.selected = true; sel.append(o); });
   sel.addEventListener("change", () => { cur = +sel.value; draw(); });
@@ -130,8 +69,11 @@ function draw() {
     tr.append(dt); });
   main.append(tr);
 }
-fetch("attribution.json").then(r => r.json()).then(d => { D = d; if (!D.runs.length) throw 0; cur = 0; draw(); })
-  .catch(() => { $("#main").replaceChildren(el("p", {}, "No attribution results yet. Run scripts/run_attribution.py, then scripts/build_attribution_data.py.")); });
-</script>
-</body>
-</html>
+window.renderAttribution = function (root, url, width) {
+  ROOT = el("div", {}); TIP = el("div", {class: "tip", id: "tip"}); cw = () => Math.max(300, Math.min(720, (root.clientWidth || 420) - 68));
+  root.append(ROOT, TIP);
+  fetch(url).then(r => r.json()).then(d => { D = d; if (!D.runs.length) throw 0; cur = 0; draw(); })
+    .catch(() => { ROOT.replaceChildren(el("p", {class: "note"}, "No attribution results yet. Run scripts/run_attribution.py, then scripts/build_attribution_data.py.")); });
+};
+
+})();

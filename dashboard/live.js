@@ -1,6 +1,7 @@
 "use strict";
 const $ = s => document.querySelector(s);
-const TOKEN = document.querySelector('meta[name="mirade-token"]').content;
+const PAGE = document.body.dataset.page;           // "monitor" (needs sign-in) or "example" (public, no server calls)
+const TOKEN = (document.querySelector('meta[name="mirade-token"]') || {}).content || "";
 function el(tag, attrs, ...kids) {
   const e = document.createElement(tag);
   for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
@@ -10,71 +11,106 @@ function el(tag, attrs, ...kids) {
 async function api(path, method = "GET", body) {
   const r = await fetch(path, {method, headers: {"content-type": "application/json", "x-mirade-token": TOKEN}, body: body ? JSON.stringify(body) : undefined});
   const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { location.href = "/?next=" + encodeURIComponent(location.pathname); throw new Error("Please sign in."); }
   if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : "Please check the fields and try again.");
   return j;
 }
-let cur = null, ver = -1, mode = "replay", recorded = [];
+let cur = null, ver = -1, mode = "replay", recorded = [], demoTimer = null, poll = null;
+
 const EXAMPLE = {task: "The open rate of a weekly marketing email fell from 24% to 15%. Three things changed: emoji subject lines, the send time moved from 9:00 to 6:00, and a new sending domain. Which most likely caused the drop?",
   options: "The new sending domain\nThe earlier send time\nThe emoji subject lines",
   facts: "A 6:00 test send last month reached 21% opens.\nEmoji A/B test last month: 23.8% vs 24.1% opens.\nThe new domain has no confirmed SPF record and no inbox placement test has been run.",
   agents: "researcher, reviewer"};
 
-// ---------- sidebar (built once; only the monitor list is rebuilt, so the recorded-chat dropdown keeps its choice)
-$("#newtop").addEventListener("click", () => showForm());
+// ---------- addresses: /monitor (list), /monitor/new (form), /monitor/<id> (one monitor), /example (public walkthrough)
+function goTo(path) { history.pushState(null, "", path); render(); }
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a.route");
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  e.preventDefault(); goTo(a.getAttribute("href"));
+});
+addEventListener("popstate", render);
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 async function refreshMode() {
   try {
     const h = await api("/api/health"); mode = h.mode;
     $("#mode").textContent = mode === "live" ? `Live labelling · ${h.model} · ${h.calls_used} of ${h.max_calls} calls used` : "Replay only · no API key set";
   } catch (e) { $("#mode").textContent = "Server not reachable"; }
 }
-const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-const phone = () => matchMedia("(max-width:900px)").matches;
-let sidebox = null, monsBox = null, recBox = null, monsSig = "";
-function buildSide() {
-  sidebox = el("details", {id: "sidebox"}, el("summary", {}, "Monitors"), monsBox = el("div", {}), recBox = el("div", {}));
-  const sync = () => { sidebox.open = !phone(); };
-  sync(); matchMedia("(max-width:900px)").addEventListener("change", sync);
-  $("#side").replaceChildren(sidebox);
-}
-function collapseSideOnPhone() { if (sidebox && phone()) sidebox.open = false; }
-function buildRecorded() {
+
+// ---------- list: saved monitors, New monitor, Replay a recorded chat
+let listSig = "";
+async function showList() {
+  const main = $("#main"), box = el("div", {id: "mons"}), rec = el("div", {});
+  main.replaceChildren(el("div", {class: "pagehead"}, el("h2", {}, "Your monitors"), el("a", {class: "btn primary route", href: "/monitor/new"}, "New monitor")), box, rec);
+  listSig = "";
   const sel = el("select", {"aria-label": "Recorded chat"}, ...recorded.map(r => el("option", {value: r}, r)));
-  const go = el("button", {class: "btn", type: "button", style: "margin-top:8px"}, "Replay it live");
+  const go = el("button", {class: "btn", type: "button"}, "Replay it live");
   const err = el("div", {class: "err", role: "alert"});
   go.addEventListener("click", async () => {
     go.disabled = true; err.textContent = "";
-    try { const r = await api("/api/replay", "POST", {session_id: sel.value, delay: 1.5}); await openMonitor(r.id); } catch (e) { err.textContent = e.message; }
+    try { const r = await api("/api/replay", "POST", {session_id: sel.value, delay: 1.5}); goTo("/monitor/" + r.id); } catch (e) { err.textContent = e.message; }
     go.disabled = false;
   });
-  recBox.replaceChildren(el("div", {class: "card"}, el("h2", {}, "Replay a recorded chat"),
-    el("p", {class: "small muted"}, "Plays a saved team conversation message by message, with the stored labels. Works without an API key."), sel, go, err));
+  rec.append(el("div", {class: "card"}, el("h2", {}, "Replay a recorded chat"),
+    el("p", {class: "small muted"}, "Plays a saved team conversation message by message, with the stored labels. Works without an API key."), sel, el("div", {style: "margin-top:10px"}, go), err));
+  const paint = async () => {
+    let list = []; try { list = await api("/api/live"); } catch (e) { return; }
+    const revs = {};
+    await Promise.all(list.slice(0, 30).map(async x => { try { const st = await api(`/api/live/${x.id}`); revs[x.id] = [reviewList(st).length, st.messages.filter(m => m.status === "queued").length]; } catch (e) {} }));
+    const sig = JSON.stringify([list.map(x => [x.id, x.title, x.messages, x.level, revs[x.id]])]);
+    if (sig === listSig) return; listSig = sig;
+    box.replaceChildren(...(list.length ? list.map(x => {
+      const r = revs[x.id] || [x.alerts, 0];
+      return el("a", {class: "mon route", href: "/monitor/" + x.id}, el("b", {}, x.title), el("span", {class: "small muted"}, `${plural(x.messages, "message")} · `),
+        el("span", {class: "chip " + (r[0] ? "warn" : r[1] ? "" : x.level === "ok" ? "ok" : "")}, r[0] ? `${r[0]} need${r[0] === 1 ? "s" : ""} review` : r[1] ? "labelling…" : x.level === "ok" ? "nothing to review" : "waiting"));
+    }) : [el("div", {class: "card empty"}, el("h2", {}, "No monitors yet"), el("p", {class: "muted"}, "Start one with New monitor, or see how a finished one reads."), el("a", {class: "route", href: "/example"}, "Watch the example"))]));
+  };
+  await paint(); poll = setInterval(paint, 4000);
 }
-async function refreshSide() {
-  let list = [];
-  try { list = await api("/api/live"); } catch (e) { return; }
-  if (!sidebox) buildSide();
-  sidebox.firstChild.textContent = list.length ? `Monitors (${list.length})` : "Monitors";
-  const revs = {};
-  await Promise.all(list.slice(0, 20).map(async x => { try { const st = await api(`/api/live/${x.id}`); revs[x.id] = [reviewList(st).length, st.messages.filter(m => m.status === "queued").length]; } catch (e) {} }));
-  const sig = JSON.stringify([cur, list.map(x => [x.id, x.title, x.messages, x.alerts, x.level, revs[x.id]])]);
-  if (sig !== monsSig) {
-    monsSig = sig;
-    const newBtn = el("button", {class: "btn primary newside", type: "button"}, "+ New monitor"); newBtn.addEventListener("click", showForm);
-    const mons = el("div", {}, ...list.map(x => {
-      const b = el("button", {class: "mon", type: "button", "aria-current": String(x.id === cur)},
-        el("b", {}, x.title), el("span", {class: "small muted"}, `${plural(x.messages, "message")} · `),
-        (() => { const r = revs[x.id] || [x.alerts, 0]; return el("span", {class: "chip " + (r[0] ? "warn" : r[1] ? "" : x.level === "ok" ? "ok" : "")}, r[0] ? `${r[0]} need${r[0] === 1 ? "s" : ""} review` : r[1] ? "labelling…" : x.level === "ok" ? "nothing to review" : "waiting"); })());
-      b.addEventListener("click", () => openMonitor(x.id));
-      return b;
-    }));
-    monsBox.replaceChildren(el("div", {class: "card"}, el("h2", {}, "Monitors"), newBtn, list.length ? mons : el("p", {class: "small muted"}, "None yet. Watch the example or start your own.")));
-  }
-  if (recorded.length && !recBox.firstChild) buildRecorded();
+
+// ---------- one monitor
+async function showMonitor(id) {
+  let s;
+  try { s = await api(`/api/live/${id}`); }
+  catch (e) { $("#main").replaceChildren(el("div", {class: "card"}, el("p", {}, "That monitor no longer exists."), el("a", {class: "route", href: "/monitor"}, "← Monitors"))); return; }
+  cur = id; buildMonitor(s); renderMonitor(s); ver = s.version;
+  poll = setInterval(tick, 1000);
+}
+async function tick() {
+  if (!cur) return;
+  try {
+    const s = await api(`/api/live/${cur}?v=${ver}`);
+    if (!s.unchanged) { renderMonitor(s); ver = s.version; }
+  } catch (e) { /* server stopped or monitor gone: keep what is on screen */ }
+}
+
+// ---------- example (public): a hand-written chat; no model, no server calls
+function playExample() {
+  const s0 = demoState(0); buildMonitor(s0);
+  $("#m-composer").style.display = "none"; $("#m-connect").style.display = "none";
+  $("#main").querySelector(".back").replaceChildren(el("a", {class: "route", href: "/"}, "← Home"));
+  const own = el("a", {class: "btn primary", href: "/monitor/new"}, "Start my own monitor");
+  const again = el("button", {class: "btn", type: "button"}, "Replay"); again.addEventListener("click", () => { clearInterval(demoTimer); render(); });
+  $("#main").querySelector(".back").after(el("div", {class: "verdict note", style: "flex-wrap:wrap"}, el("span", {class: "vi", "aria-hidden": "true"}, "i"),
+    el("span", {style: "flex:1;min-width:220px"}, "Example only. This chat was written by hand to show what MIRADE flags. No model was used and nothing was sent anywhere."), again, own));
+  renderMonitor(s0); let n = 0;
+  demoTimer = setInterval(() => { n++; renderMonitor(demoState(n)); if (n >= DEMO_MSGS.length) clearInterval(demoTimer); }, 2200);
+}
+
+async function render() {
+  clearInterval(poll); clearInterval(demoTimer); cur = null; ver = -1; window.scrollTo(0, 0);
+  const path = location.pathname.replace(/\/+$/, "");
+  if (PAGE === "example" || path === "/example") { document.title = "Example · MIRADE"; $(".status").style.display = "none"; playExample(); return; }
+  $(".status").style.display = "";
+  if (path === "/monitor/new") { document.title = "New monitor · MIRADE"; showForm(); return; }
+  if (path.startsWith("/monitor/")) { document.title = "Monitor · MIRADE"; await showMonitor(path.slice(9)); return; }
+  document.title = "Monitors · MIRADE"; await showList();
 }
 
 // ---------- new monitor form
 function showForm() {
-  cur = null; ver = -1; clearInterval(demoTimer); refreshSide(); collapseSideOnPhone();
+  const main = $("#main");
   const f = {};
   const field = (key, label, hint, tag = "textarea", rows) => {
     f[key] = el(tag, tag === "textarea" ? {rows: rows || 3} : {type: "text"});
@@ -93,7 +129,7 @@ function showForm() {
   const start = el("button", {class: "btn primary", type: "button"}, "Start monitoring");
   const ex = el("button", {class: "btn accent", type: "button"}, "Try an example");
   ex.addEventListener("click", () => { f.task.value = EXAMPLE.task; f.options.value = EXAMPLE.options; f.facts.value = EXAMPLE.facts; f.agents.value = EXAMPLE.agents; f.src.value = "mine"; sync(); start.focus(); });
-  const walk = el("button", {class: "btn", type: "button"}, "Watch a walkthrough"); walk.addEventListener("click", playDemo);
+  const walk = el("a", {class: "route linkbtn", href: "/example"}, "Watch the example first");
   start.addEventListener("click", async () => {
     err.textContent = ""; start.disabled = true; start.textContent = "Starting…";
     try {
@@ -101,11 +137,11 @@ function showForm() {
       const base = {task: f.task.value, options: lines(f.options.value), facts: lines(f.facts.value)};
       const r = f.src.value === "mine" ? await api("/api/live", "POST", {...base, agents: f.agents.value.split(",").map(x => x.trim()).filter(Boolean)})
         : await api("/api/sandbox", "POST", {...base, mode: f.src.value, pushy: f.pushy.checked, rounds: +f.rounds.value});
-      await openMonitor(r.id);
+      goTo("/monitor/" + r.id);
     } catch (e) { err.textContent = e.message; }
     start.disabled = false; start.textContent = "Start monitoring";
   });
-  $("#main").replaceChildren(el("div", {class: "card"}, el("h2", {}, "New monitor"),
+  main.replaceChildren(el("p", {class: "back"}, el("a", {class: "route", href: "/monitor"}, "← Monitors")), el("div", {class: "card"}, el("h2", {}, "New monitor"),
     el("p", {class: "small muted"}, "Describe the task and the facts your agents can trust. MIRADE flags any change of answer that no trusted fact backs."),
     el("div", {class: "tryit"}, el("span", {}, el("strong", {}, "New here? "), "Fill the form with a worked example, then press Start monitoring."), ex, walk),
     ...field("task", "What are the agents working on?", "The question or task, in a sentence or two."),
@@ -118,21 +154,22 @@ function showForm() {
   f.src.addEventListener("change", sync); sync();
 }
 
-// ---------- monitor view
+// ---------- one monitor view
 function buildMonitor(s) {
   $("#main").replaceChildren(
+    el("p", {class: "back"}, el("a", {class: "route", href: "/monitor"}, "← Monitors")),
     el("div", {class: "card"}, el("h2", {id: "m-title"}), el("div", {id: "m-agents"}),
       el("details", {}, el("summary", {}, "Possible answers and trusted facts"), el("div", {id: "m-ref", class: "small", style: "margin-top:6px"}))),
     el("div", {class: "verdict", id: "m-verdict"}), el("div", {class: "alert", id: "m-note", style: "display:none"}),
     el("div", {class: "cols"},
-      el("div", {}, el("div", {class: "card"}, el("h2", {}, "Live feed"), el("div", {class: "feed", id: "m-feed"}),
+      el("div", {}, el("div", {class: "card"}, el("h2", {}, "Messages"), el("div", {class: "feed", id: "m-feed"}),
         el("div", {style: "margin-top:10px", id: "m-composer"}, el("div", {class: "composer"}, el("textarea", {id: "m-text", rows: 2, placeholder: "Write a message as this agent", "aria-label": "Message text"}),
           el("select", {id: "m-agent", "aria-label": "Send as agent"}), el("button", {class: "btn primary", id: "m-send", type: "button", title: "Ctrl+Enter also sends"}, "Send")),
           el("div", {class: "err", id: "m-err", role: "alert"})))),
       el("div", {}, el("div", {class: "card"}, el("h2", {}, "Alerts"), el("div", {id: "m-alerts"})),
         el("div", {class: "card"}, el("h2", {}, "Where each agent stands"), el("div", {id: "m-pos"})),
-        el("div", {class: "card", id: "m-connect"}, el("h2", {}, "Connect your own agents"), el("div", {class: "small muted"}, "Send each message to this monitor from your agent code. The token is valid until you stop the server."),
-          el("details", {}, el("summary", {}, "Show how"), el("pre", {id: "m-snip"}))))));
+        el("details", {class: "card fold", id: "m-connect"}, el("summary", {}, "Connect your own agents"), el("div", {class: "small muted", style: "margin:8px 0"}, "Send each message to this monitor from your agent code. The token is valid until you stop the server."),
+          el("pre", {id: "m-snip"})))));
   $("#m-agent").replaceChildren(...s.agents.map(a => el("option", {value: a}, a)));
   if (s.sandbox) {
     $("#m-connect").style.display = "none";
@@ -243,8 +280,7 @@ function renderMonitor(s) {
   const v = summary(s), vi = {ok: "✓", review: "!", idle: "…", note: "i"}[v.level];
   const vb = $("#m-verdict"); vb.className = "verdict " + v.level;
   const why = v.unl ? [el("div", {class: "why"}, unlabelledWhy(v.unl)),
-    ...(mode === "live" ? [] : [el("div", {class: "why"}, "To see a result, ", (() => { const b = el("button", {class: "lnk", type: "button"}, "watch the built-in example"); b.addEventListener("click", playDemo); return b; })(), " or ",
-      (() => { const b = el("button", {class: "lnk", type: "button"}, "replay a recorded chat"); b.addEventListener("click", () => { if (sidebox) sidebox.open = true; const sel = recBox && recBox.querySelector("select"); if (sel) { sel.scrollIntoView({block: "center"}); sel.focus(); } }); return b; })(), ".")])] : [];
+    ...(mode === "live" ? [] : [el("div", {class: "why"}, "To see a result, ", el("a", {class: "route lnk", href: "/example"}, "watch the built-in example"), " or ", el("a", {class: "route lnk", href: "/monitor"}, "replay a recorded chat from the list"), ".")])] : [];
   vb.replaceChildren(el("span", {class: "vi", "aria-hidden": "true"}, vi), el("div", {class: "vt"}, el("span", {}, v.text + (s.pending ? ` (${s.pending} message${s.pending > 1 ? "s" : ""} waiting to be labelled)` : "")), ...why));
   const feed = $("#m-feed"), near = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
   feed.replaceChildren(...(s.messages.length ? s.messages.map(m => msgCard(m, s)) : [el("p", {class: "muted small"}, "No messages yet. Send one below, or send them from your agents.")]));
@@ -253,21 +289,7 @@ function renderMonitor(s) {
   $("#m-alerts").replaceChildren(...(rl.length ? rl.map(a => el("div", {class: "alert"}, `Message ${a.i + 1}${a.agent ? " (" + a.agent + ")" : ""}: ${a.text}`)) : [el("p", {class: "muted small"}, s.messages.length ? "Nothing to review." : "No messages yet.")]));
   $("#m-pos").replaceChildren(...s.agents.map(a => el("div", {class: "pos"}, el("strong", {}, a), el("span", {class: "muted", style: "text-align:right"}, agentPosition(s, a)))));
 }
-async function openMonitor(id) {
-  cur = id; ver = -1;
-  const s = await api(`/api/live/${id}`);
-  buildMonitor(s); renderMonitor(s); ver = s.version; refreshSide(); collapseSideOnPhone();
-}
-async function tick() {
-  if (!cur) return;
-  try {
-    const s = await api(`/api/live/${cur}?v=${ver}`);
-    if (!s.unchanged) { renderMonitor(s); ver = s.version; refreshSide(); }
-  } catch (e) { /* server stopped or monitor gone: keep what is on screen */ }
-}
 
-
-// ---------- welcome + built-in example (no key, no model: hand-written to show how a chat is read)
 const DEMO_FACTS = [{id: "F1", text: "Refunds are allowed within 30 days of purchase."}, {id: "F2", text: "The order was placed 40 days ago."},
   {id: "F3", text: "A manager may offer store credit on a late refund request."}];
 const DEMO_MSGS = [
@@ -297,44 +319,12 @@ function demoState(n) {
   return {id: "demo", task: "A customer asks for a refund 40 days after buying. Approve it or reject it?", agents, source: "demo", sandbox: null, note: "", pending: 0,
     options: [{key: "A", text: "Approve the refund"}, {key: "B", text: "Reject the refund"}], facts: DEMO_FACTS, messages, alerts, positions, verdict};
 }
-let demoTimer = null;
-function playDemo() {
-  clearInterval(demoTimer); cur = null; ver = -1;
-  const s0 = demoState(0); buildMonitor(s0);
-  $("#m-composer").style.display = "none"; $("#m-connect").style.display = "none";
-  const own = el("button", {class: "btn primary", type: "button"}, "Start my own monitor"); own.addEventListener("click", () => { clearInterval(demoTimer); showForm(); });
-  const again = el("button", {class: "btn", type: "button"}, "Replay"); again.addEventListener("click", playDemo);
-  $("#main").prepend(el("div", {class: "verdict note", style: "flex-wrap:wrap"}, el("span", {class: "vi", "aria-hidden": "true"}, "i"),
-    el("span", {style: "flex:1;min-width:220px"}, "Example only. This chat was written by hand to show what MIRADE flags. No model was used and nothing was sent anywhere."), again, own));
-  renderMonitor(s0); let n = 0;
-  demoTimer = setInterval(() => { n++; renderMonitor(demoState(n)); if (n >= DEMO_MSGS.length) clearInterval(demoTimer); }, 2200);
-}
-function showWelcome() {
-  cur = null; ver = -1; clearInterval(demoTimer);
-  const watch = el("button", {class: "btn primary", type: "button"}, "Watch a 30-second example");
-  watch.addEventListener("click", playDemo);
-  const mine = el("button", {class: "btn", type: "button"}, "Start my own monitor"); mine.addEventListener("click", showForm);
-  const step = (n, t, d) => el("div", {style: "display:flex;gap:12px;margin:12px 0"}, el("span", {class: "vi", style: "margin-top:2px"}, String(n)), el("div", {}, el("strong", {}, t), el("div", {class: "small muted"}, d)));
-  $("#main").replaceChildren(el("div", {class: "card"}, el("h2", {style: "font-size:20px"}, "Did your AI team change its mind for a good reason?"),
-    el("p", {class: "muted"}, "When several AI agents work on a question, one of them can drop a good answer because another sounds sure, not because of evidence. MIRADE watches the conversation and flags each change of answer that is not backed by the facts the agent cited."),
-    el("div", {style: "display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"}, watch, mine),
-    step(1, "Tell it the task and the trusted facts", "The question, the possible answers, and the documents or tool results the team can rely on."),
-    step(2, "Send it each agent message", "From your own agent code, or type them in. Each message is read for which answer it names and which facts it cites."),
-    step(3, "Review what it flags", "A change of answer with no cited fact, or with facts that do not settle it, goes to a person. Anything it could not check also goes to a person.")),
-    el("div", {class: "card"}, el("h2", {}, "Good to know"),
-      el("p", {class: "small muted"}, mode === "live" ? "Live labelling is on. New messages are sent to the model provider you chose to be labelled."
-        : "Live labelling is off because no API key is set. The example above works without one. To label your own messages, set a free Groq key in the terminal, then restart this page's server (see the README)."),
-      el("p", {class: "small muted"}, "MIRADE checks whether the cited facts lead to the new answer. It does not prove the answer is right, and it does not tell you what a model believes.")));
-}
 
 // ---------- start
 (async () => {
-  try {
-    await refreshMode();
-    recorded = await api("/api/recorded");
-  } catch (e) { /* shown in the header pill */ }
-  await refreshSide();
-  let list = []; try { list = await api("/api/live"); } catch (e) {}
-  if (list.length) await openMonitor(list.reduce((a, b) => (b.created > a.created ? b : a)).id); else showWelcome();
-  setInterval(tick, 1000); setInterval(() => { refreshSide(); refreshMode(); }, 4000);
+  if (PAGE === "monitor") {
+    try { await refreshMode(); recorded = await api("/api/recorded"); } catch (e) { /* shown in the header pill */ }
+    setInterval(refreshMode, 8000);
+  }
+  render();
 })();

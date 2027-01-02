@@ -6,15 +6,19 @@
   var s = saved(); if (s === "light" || s === "dark") r.dataset.theme = s;
   function isDark() { var t = r.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
 
-  // Two ways to run: live server (monitor at "/", other pages under /dash/) or static (everything at the root).
-  // The monitor page carries a token meta tag; "/" without it is the static research page.
-  var isLiveMonitor = !!document.querySelector('meta[name="mirade-token"]');
-  var base = (isLiveMonitor || location.pathname.indexOf("/dash/") === 0) ? "/dash/" : "";
-  var page = location.pathname.split("/").pop() || "";
-  var items = [
-    {key: "home", label: "Home", href: base + "welcome.html", on: page === "welcome.html"},
-    {key: "monitor", label: "Monitor", href: "/", on: isLiveMonitor, live: true},
-    {key: "research", label: "Research", href: base + "index.html", on: page === "index.html" || page === "attribution.html" || (!isLiveMonitor && page === "")}
+  // Two ways to run. Live server: pages have clean addresses (/, /monitor, /research, /example) and assets sit under /dash/.
+  // Static (python -m http.server): plain files at the root. The server marks its pages with <meta name="mirade-mode" content="live">.
+  var m = document.querySelector('meta[name="mirade-mode"]');
+  var live = !!m && m.content === "live";
+  var base = live ? "/dash/" : "";
+  var path = location.pathname, file = path.split("/").pop() || "";
+  var items = live ? [
+    {key: "home", label: "Home", href: "/", on: path === "/" || path === "/example"},
+    {key: "monitor", label: "Monitor", href: "/monitor", on: path === "/monitor" || path.indexOf("/monitor/") === 0},
+    {key: "research", label: "Research", href: "/research", on: path === "/research" || path.indexOf("/research/") === 0}
+  ] : [
+    {key: "home", label: "Home", href: "welcome.html", on: file === "welcome.html"},
+    {key: "research", label: "Research", href: "index.html", on: file === "index.html" || file === ""}
   ];
 
   var css = document.createElement("style");
@@ -41,7 +45,7 @@
 
   var bar = document.createElement("header");
   bar.className = "sh";
-  var brand = document.createElement("a"); brand.className = "sb"; brand.href = base + "welcome.html";
+  var brand = document.createElement("a"); brand.className = "sb"; brand.href = live ? "/" : "welcome.html";
   var logo = document.createElement("img"); logo.src = base + "logo.png"; logo.alt = "";
   var name = document.createElement("span"); name.textContent = "MIRADE";
   brand.append(logo, name);
@@ -50,7 +54,6 @@
   items.forEach(function (it) {
     var a = document.createElement("a"); a.href = it.href; a.textContent = it.label;
     if (it.on) a.setAttribute("aria-current", "page");
-    if (it.live) a.hidden = !it.on;                   // shown only when the live server answers
     links[it.key] = a; nav.append(a);
   });
   var tg = document.createElement("button"); tg.type = "button"; tg.className = "tg"; tg.setAttribute("role", "switch");
@@ -67,12 +70,17 @@
   bar.append(brand, nav, tg);
   document.body.prepend(bar);
 
-  fetch("/api/health").then(function (x) {
-    if (!x.ok) return;
-    links.monitor.hidden = false;
-    document.documentElement.dataset.live = "1";
-    document.dispatchEvent(new Event("mirade-live"));
-  }).catch(function () {});
+  if (live) {
+    fetch("/api/auth/state").then(function (r) { return r.ok ? r.json() : null; }).then(function (u) {
+      if (!u || !u.signed_in || !u.login_required) return;
+      var st = document.createElement("style");
+      st.textContent = ".sh .lo{font:inherit;font-size:13.5px;font-weight:500;color:var(--ink2);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}.sh .lo:hover{color:var(--ink);background:var(--surface)}@media (max-width:560px){.sh .lo{font-size:12.5px;padding:4px 9px}.sh nav a{padding:6px 7px;font-size:13.5px}.sh .sb{margin-right:0}.sh .sb img{width:30px}}";
+      document.head.appendChild(st);
+      var lo = document.createElement("button"); lo.type = "button"; lo.className = "lo"; lo.textContent = "Sign out"; lo.title = "Signed in as " + u.name;
+      lo.addEventListener("click", function () { fetch("/api/auth/logout", {method: "POST"}).finally(function () { location.href = "/"; }); });
+      bar.append(lo);
+    }).catch(function () {});
+  }
 })();
 
 /* Safe markdown for agent text. Builds DOM nodes from text only (createElement + createTextNode),
